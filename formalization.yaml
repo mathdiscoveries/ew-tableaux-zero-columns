@@ -18,12 +18,12 @@ sources:
   - title: "Eulerian zero-columns and a set-valued law for EW-tableaux"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/ew-tableaux-zero-columns"
+    id: "https://doi.org/10.5281/zenodo.24727085"
     type: paper
-    location: "https://mathdiscoveries.org/results/ew-tableaux-zero-columns"
+    location: "https://doi.org/10.5281/zenodo.24727085"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ew-tableaux-zero-columns."
 
 related_formalizations: []
 
