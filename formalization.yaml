@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Eulerian zero-columns and a set-valued law for EW-tableaux"
+  description: "Selig, Smith, and Steingrímsson conjectured that EW-tableaux of size n with k columns containing a zero are counted by the Eulerian number A(n, k). This Lean 4 + Mathlib package formalizes unconditional proofs for every n >= 1: cutting their peeling word Psi(T) after each right-to-left minimum into cycles yields a bijection mapping non-top rows, zero-columns, and all-1 columns to deficiency values, excedance values, and fixed points. It also proves the set-valued joint law equating (zero-columns, one-rows) on EW-tableaux with (ascent tops, big-descent bottoms) on S_n, together with a self-contained deletion-contraction proof of Greene-Zaslavsky Theorem 7.2 and its nonadjacent dominated-source extension. All 4 of 4 main results and 4 of 4 abstract claims are formalized with zero sorry, zero native_decide, and standard axioms only. Companion page and archive: https://mathdiscoveries.org/results/ew-tableaux-zero-columns."
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05"]
+
+sources:
+  - title: "Eulerian zero-columns and a set-valued law for EW-tableaux"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/ew-tableaux-zero-columns"
+    type: paper
+    location: "https://mathdiscoveries.org/results/ew-tableaux-zero-columns"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research systems"
+      tool_setup: "AI research systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via EwTableauxEulerian/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "EwTableauxEulerian"
+  theorems:
+    - name: "card_ewTableau"
+      informal: "The total number of EW-tableaux of size n is n!."
+    - name: "card_perm_excCount_eq_eulerianNumber"
+      informal: "Permutations in S_n with k excedance values are counted by the Eulerian number A(n, k)."
+    - name: "conjecture53_all_n"
+      informal: "Conjecture 5.3: for all n >= 1 and k, EW-tableaux of size n with k columns containing a 0 are counted by the Eulerian number A(n, k)."
+    - name: "conjecture53_eq_excCount"
+      informal: "Direct permutation-excedance form of Conjecture 5.3 for all n, k."
+    - name: "ew_three_sets_bijection"
+      informal: "For every n >= 0, there exist bijections Psi and tau = F o Psi from EWTableau n onto S_n carrying nonTopRows, colsWithZero, and allOneCols to defValues, excValues, and fixedPoints."
+    - name: "ew_joint_row_col0_eq_def_exc"
+      informal: "The joint distribution of (nonTopRows.card, colsWithZero.card) on EWTableau n equals (defValues.card, excValues.card) on S_n."
+    - name: "ew_joint_row_col0_symm"
+      informal: "Symmetry of the joint distribution (nonTopRows.card, colsWithZero.card) on EWTableau n."
+    - name: "ew_derangement_count_eq_perm"
+      informal: "On any finite linear order alpha, EW-tableaux with prescribed nonTopRows = R and no all-1 columns are equinumerous with derangements having defValuesOn tau = R."
+    - name: "ew_sources_ordered"
+      informal: "Every all-1 column label of an EW-tableau is strictly smaller than every all-0 row label."
+    - name: "r23_2_2_set_valued_law"
+      informal: "Set-valued joint law: (XSet T, YSet T) on EWTableau n has the exact same set-valued distribution as (ascentTops s, bigDescentBottoms s) on S_n."
+    - name: "r23_2_2_count_law"
+      informal: "Count-level joint law: (|XSet T|, |YSet T|) on EWTableau n has the same joint distribution as (ascCount s, bigDesCount s) on S_n."
+    - name: "r23_2_2_perm_word_law"
+      informal: "Permutation-word counterpart of the set-valued joint law."
+    - name: "greene_zaslavsky_unique_source_sink"
+      informal: "For every connected finite simple graph G with at least 2 vertices and adjacent u, v, the bipolar orientation count equals Crapo's beta invariant."
+    - name: "unique_source_sink_nonadj_dom"
+      informal: "Nonadjacent dominated vertex extension: bipolarCount G d t = betaInv G + betaInv (deleteVertex G d)."

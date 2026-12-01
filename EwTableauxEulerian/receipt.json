@@ -1,0 +1,3084 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "EwTableauxEulerian/Verify.lean",
+  "declarations_verified": 163,
+  "axioms_stdout_sha256": "8eccdfdc702ee79e70dcf3013ef07a09312be200ce40f9f50c3f6e7100bc81b5",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 258,
+      "kind": "junk_value_api",
+      "declaration": "EwTableauxEulerian.chromPoly",
+      "api": "Nat.card",
+      "snippet": "Nat.card (SimpleGraph.fromEdgeSet (S : Set (Sym2 V))).ConnectedComponent",
+      "details": [
+        "Nat.card"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 239,
+      "kind": "nat_truncating_sub",
+      "declaration": "EwTableauxEulerian.eulerianNumber",
+      "snippet": "| m + 1, k + 1 => (k + 2) * eulerianNumber m (k + 1) + (m - k) * eulerianNumber m k",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 14,
+    "exact_lean_claims": 14,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 14,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "14 of 14 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "1c3ca8882cd1269728d864a9f90c61b7cdcc939a5c0dcd584a32c69572c40713",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "EwTableauxEulerian.Orientation.dir_eq_false_of_not_adj": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   Not (G.Adj u v) → Eq (O.dir u v) Bool.false",
+      "EwTableauxEulerian.Orientation.dir_self": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) (v : V), Eq (O.dir v v) Bool.false",
+      "EwTableauxEulerian.Orientation.dir_symm_eq_false": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   Eq (O.dir u v) Bool.true → Eq (O.dir v u) Bool.false",
+      "EwTableauxEulerian.Orientation.dir_or_dir_of_adj": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   G.Adj u v → Or (Eq (O.dir u v) Bool.true) (Eq (O.dir v u) Bool.true)",
+      "EwTableauxEulerian.Orientation.dir_eq_false_iff_rev_of_adj": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   G.Adj u v → Iff (Eq (O.dir u v) Bool.false) (Eq (O.dir v u) Bool.true)",
+      "EwTableauxEulerian.Orientation.not_isSource_of_dir": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {w u : V},   Eq (O.dir w u) Bool.true → Not (O.IsSource u)",
+      "EwTableauxEulerian.Orientation.not_isSink_of_dir": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {v w : V},   Eq (O.dir v w) Bool.true → Not (O.IsSink v)",
+      "EwTableauxEulerian.Orientation.exists_source_in_finset": "∀ {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic →     ∀ (S : Finset V),       S.Nonempty →         Exists fun u =>           And (SetLike.instMembership.mem S u) (∀ (w : V), SetLike.instMembership.mem S w → Eq (O.dir w u) Bool.false)",
+      "EwTableauxEulerian.Orientation.exists_sink_in_finset": "∀ {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic →     ∀ (S : Finset V),       S.Nonempty →         Exists fun v =>           And (SetLike.instMembership.mem S v) (∀ (w : V), SetLike.instMembership.mem S w → Eq (O.dir v w) Bool.false)",
+      "EwTableauxEulerian.Orientation.reachable_of_unique_source": "∀ {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic → ∀ {u : V}, (∀ (x : V), Iff (O.IsSource x) (Eq x u)) → ∀ (x : V), Ne x u → O.Reachable u x",
+      "EwTableauxEulerian.Orientation.reachable_of_unique_sink": "∀ {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic → ∀ {v : V}, (∀ (x : V), Iff (O.IsSink x) (Eq x v)) → ∀ (x : V), Ne x v → O.Reachable x v",
+      "EwTableauxEulerian.EWTableauOn.ext": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] {T₁ T₂ : EwTableauxEulerian.EWTableauOn α},   Eq T₁.nonTopRows T₂.nonTopRows →     (∀ (r : Option α) (c : α), EwTableauxEulerian.isCell T₁.nonTopRows r c → Eq (T₁.entry r c) (T₂.entry r c)) →       Eq T₁ T₂",
+      "EwTableauxEulerian.fin2_eq_zero_or_one": "∀ (x : Fin 2), Or (Eq x 0) (Eq x 1)",
+      "EwTableauxEulerian.fin2_ne_zero_iff": "∀ (x : Fin 2), Iff (Ne x 0) (Eq x 1)",
+      "EwTableauxEulerian.fin2_ne_one_iff": "∀ (x : Fin 2), Iff (Ne x 1) (Eq x 0)",
+      "EwTableauxEulerian.EWTableauOn.mem_cols_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (c : α),   Iff (SetLike.instMembership.mem T.cols c) (Not (SetLike.instMembership.mem T.nonTopRows c))",
+      "EwTableauxEulerian.EWTableauOn.mem_colsWithZero_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (c : α),   Iff (SetLike.instMembership.mem T.colsWithZero c)     (And (Not (SetLike.instMembership.mem T.nonTopRows c))       (Exists fun r =>         And (SetLike.instMembership.mem T.nonTopRows r)           (And (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c) (Eq (T.entry (Option.some r) c) 0))))",
+      "EwTableauxEulerian.EWTableauOn.mem_allOneCols_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (c : α),   Iff (SetLike.instMembership.mem T.allOneCols c)     (And (Not (SetLike.instMembership.mem T.nonTopRows c))       (∀ (r : α),         SetLike.instMembership.mem T.nonTopRows r →           instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c → Eq (T.entry (Option.some r) c) 1))",
+      "EwTableauxEulerian.EWTableauOn.mem_rowsWithOne_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (r : α),   Iff (SetLike.instMembership.mem T.rowsWithOne r)     (And (SetLike.instMembership.mem T.nonTopRows r)       (Exists fun c =>         And (Not (SetLike.instMembership.mem T.nonTopRows c))           (And (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c) (Eq (T.entry (Option.some r) c) 1))))",
+      "EwTableauxEulerian.EWTableauOn.mem_allZeroRows_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (r : α),   Iff (SetLike.instMembership.mem T.allZeroRows r)     (And (SetLike.instMembership.mem T.nonTopRows r)       (∀ (c : α),         Not (SetLike.instMembership.mem T.nonTopRows c) →           instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c → Eq (T.entry (Option.some r) c) 0))",
+      "EwTableauxEulerian.EWTableauOn.disjoint_colsWithZero_allOneCols": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   Disjoint T.colsWithZero T.allOneCols",
+      "EwTableauxEulerian.EWTableauOn.colsWithZero_union_allOneCols": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   Eq (Finset.instUnion.union T.colsWithZero T.allOneCols) T.cols",
+      "EwTableauxEulerian.EWTableauOn.disjoint_rowsWithOne_allZeroRows": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   Disjoint T.rowsWithOne T.allZeroRows",
+      "EwTableauxEulerian.EWTableauOn.rowsWithOne_union_allZeroRows": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   Eq (Finset.instUnion.union T.rowsWithOne T.allZeroRows) T.nonTopRows",
+      "EwTableauxEulerian.EWTableauOn.last_not_mem_nonTopRows": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau (instHAdd.hAdd n 1)),   Not (SetLike.instMembership.mem T.nonTopRows (Fin.last n))",
+      "EwTableauxEulerian.EWTableauOn.no_directed_four_cycle": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {r₁ r₂ c₁ c₂ : α},   SetLike.instMembership.mem T.nonTopRows r₁ →     SetLike.instMembership.mem T.nonTopRows r₂ →       Not (SetLike.instMembership.mem T.nonTopRows c₁) →         Not (SetLike.instMembership.mem T.nonTopRows c₂) →           Ne r₁ r₂ →             Ne c₁ c₂ →               instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r₁ c₁ →                 instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r₁ c₂ →                   instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r₂ c₁ →                     instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r₂ c₂ →                       Not                         (And (Eq (T.entry (Option.some r₁) c₁) 0)                           (And (Eq (T.entry (Option.some r₂) c₁) 1)                             (And (Eq (T.entry (Option.some r₂) c₂) 0) (Eq (T.entry (Option.some r₁) c₂) 1))))",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso_nonTopRows": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] {β : Type u_2} [inst_2 : Fintype β]   [inst_3 : LinearOrder β] (e : OrderIso α β) (T : EwTableauxEulerian.EWTableauOn α),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).nonTopRows     (Finset.map e.toEmbedding T.nonTopRows)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso_colsWithZero": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] {β : Type u_2} [inst_2 : Fintype β]   [inst_3 : LinearOrder β] (e : OrderIso α β) (T : EwTableauxEulerian.EWTableauOn α),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).colsWithZero     (Finset.map e.toEmbedding T.colsWithZero)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso_allOneCols": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] {β : Type u_2} [inst_2 : Fintype β]   [inst_3 : LinearOrder β] (e : OrderIso α β) (T : EwTableauxEulerian.EWTableauOn α),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).allOneCols     (Finset.map e.toEmbedding T.allOneCols)",
+      "EwTableauxEulerian.ewToOrientation_dir_row_col": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {r c : α},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c →         Eq ((EwTableauxEulerian.ewToOrientation T).dir (Option.some r) (Option.some c))           ((instDecidableEqFin 2 (T.entry (Option.some r) c) 0).decide (Eq (T.entry (Option.some r) c) 0))",
+      "EwTableauxEulerian.ewToOrientation_dir_col_row": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {r c : α},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c →         Eq ((EwTableauxEulerian.ewToOrientation T).dir (Option.some c) (Option.some r))           ((instDecidableEqFin 2 (T.entry (Option.some r) c) 1).decide (Eq (T.entry (Option.some r) c) 1))",
+      "EwTableauxEulerian.ewToOrientation_isSink_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (x : Option α),   Iff ((EwTableauxEulerian.ewToOrientation T).IsSink x) (Eq x Option.none)",
+      "EwTableauxEulerian.ewToOrientation_isSource_col_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {c : α},   Not (SetLike.instMembership.mem T.nonTopRows c) →     Iff ((EwTableauxEulerian.ewToOrientation T).IsSource (Option.some c)) (SetLike.instMembership.mem T.allOneCols c)",
+      "EwTableauxEulerian.ewToOrientation_isSource_row_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {r : α},   SetLike.instMembership.mem T.nonTopRows r →     Iff ((EwTableauxEulerian.ewToOrientation T).IsSource (Option.some r)) (SetLike.instMembership.mem T.allZeroRows r)",
+      "EwTableauxEulerian.ewToOrientation_isAcyclic": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   (EwTableauxEulerian.ewToOrientation T).IsAcyclic",
+      "EwTableauxEulerian.mem_descentBottoms_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms π) b)     (Exists fun h =>       instLTFin.lt b (EquivLike.toFunLike.coe π ⟨instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm π) b).val 1, ⋯⟩))",
+      "EwTableauxEulerian.mem_ascentTops_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.ascentTops π) b)     (Exists fun h =>       instLTFin.lt (EquivLike.toFunLike.coe π ⟨instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm π) b).val 1, ⋯⟩) b)",
+      "EwTableauxEulerian.mem_bigDescentBottoms_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.bigDescentBottoms π) b)     (Exists fun h =>       instLENat.le (instHAdd.hAdd b.val 2)         (EquivLike.toFunLike.coe π ⟨instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm π) b).val 1, ⋯⟩).val)",
+      "EwTableauxEulerian.mem_rtlMinima_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (c : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π) c)     (∀ (j : Fin n),       instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm π) c) j → instLTFin.lt c (EquivLike.toFunLike.coe π j))",
+      "EwTableauxEulerian.mem_rtlMaxima_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (r : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rtlMaxima π) r)     (∀ (j : Fin n),       instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm π) r) j → instLTFin.lt (EquivLike.toFunLike.coe π j) r)",
+      "EwTableauxEulerian.first_not_mem_descentBottoms": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (hn : instLTNat.lt 0 n),   Not (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms π) (EquivLike.toFunLike.coe π ⟨0, hn⟩))",
+      "EwTableauxEulerian.succ_mem_descentBottoms_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n) (hi : instLTNat.lt (instHAdd.hAdd i.val 1) n),   Iff     (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms π)       (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i.val 1, hi⟩))     (instLTFin.lt (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i.val 1, hi⟩) (EquivLike.toFunLike.coe π i))",
+      "EwTableauxEulerian.succ_not_mem_descentBottoms_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n) (hi : instLTNat.lt (instHAdd.hAdd i.val 1) n),   Iff     (Not       (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms π)         (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i.val 1, hi⟩)))     (instLTFin.lt (EquivLike.toFunLike.coe π i) (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i.val 1, hi⟩))",
+      "EwTableauxEulerian.disjoint_ascentTops_bigDescentBottoms": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Disjoint (EwTableauxEulerian.ascentTops π) (EwTableauxEulerian.bigDescentBottoms π)",
+      "EwTableauxEulerian.freeCols_subset": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   Finset.instPartialOrder.le (EwTableauxEulerian.freeCols T S) S",
+      "EwTableauxEulerian.freeRows_subset": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   Finset.instPartialOrder.le (EwTableauxEulerian.freeRows T S) S",
+      "EwTableauxEulerian.mem_freeCols_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)) (c : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.freeCols T S) c)     (And (SetLike.instMembership.mem S c)       (And (Not (SetLike.instMembership.mem T.nonTopRows c))         (∀ (r : Fin n),           SetLike.instMembership.mem S r →             SetLike.instMembership.mem T.nonTopRows r → instLTFin.lt r c → Eq (T.entry (Option.some r) c) 0)))",
+      "EwTableauxEulerian.mem_freeRows_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)) (r : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.freeRows T S) r)     (And (SetLike.instMembership.mem S r)       (And (SetLike.instMembership.mem T.nonTopRows r)         (∀ (c : Fin n),           SetLike.instMembership.mem S c →             Not (SetLike.instMembership.mem T.nonTopRows c) → instLTFin.lt r c → Eq (T.entry (Option.some r) c) 1)))",
+      "EwTableauxEulerian.validState_univ": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n), EwTableauxEulerian.ValidState T Bool.true Finset.univ",
+      "EwTableauxEulerian.freeCols_nonempty_of_valid": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {S : Finset (Fin n)},   S.Nonempty → EwTableauxEulerian.ValidState T Bool.true S → (EwTableauxEulerian.freeCols T S).Nonempty",
+      "EwTableauxEulerian.freeRows_nonempty_of_valid": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {S : Finset (Fin n)},   S.Nonempty → EwTableauxEulerian.ValidState T Bool.false S → (EwTableauxEulerian.freeRows T S).Nonempty",
+      "EwTableauxEulerian.validState_sdiff_freeCols": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T Bool.false (Finset.instSDiff.sdiff S (EwTableauxEulerian.freeCols T S))",
+      "EwTableauxEulerian.validState_sdiff_freeRows": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T Bool.true (Finset.instSDiff.sdiff S (EwTableauxEulerian.freeRows T S))",
+      "EwTableauxEulerian.psiStep_empty": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (colTurn : Bool),   Eq (EwTableauxEulerian.psiStep T colTurn Finset.instEmptyCollection.emptyCollection) List.nil",
+      "EwTableauxEulerian.psiStep_mem_and_nodup": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (k : Nat) (colTurn : Bool) (S : Finset (Fin n)),   Eq S.card k →     EwTableauxEulerian.ValidState T colTurn S →       And         (∀ (x : Fin n),           Iff (List.instMembership.mem (EwTableauxEulerian.psiStep T colTurn S) x) (SetLike.instMembership.mem S x))         (EwTableauxEulerian.psiStep T colTurn S).Nodup",
+      "EwTableauxEulerian.psiStep_length": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (colTurn : Bool) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T colTurn S → Eq (EwTableauxEulerian.psiStep T colTurn S).length S.card",
+      "EwTableauxEulerian.psiList_mem": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (x : Fin n), List.instMembership.mem (EwTableauxEulerian.psiList T) x",
+      "EwTableauxEulerian.psiList_nodup": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n), (EwTableauxEulerian.psiList T).Nodup",
+      "EwTableauxEulerian.psiList_length": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n), Eq (EwTableauxEulerian.psiList T).length n",
+      "EwTableauxEulerian.psiFun_apply": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (i : Fin n),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.psiFun T) i)     (List.instGetElemNatLtLength.getElem (EwTableauxEulerian.psiList T) i.val ⋯)",
+      "EwTableauxEulerian.psiFun_cell_one_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instLTFin.lt r c →         Iff (Eq (T.entry (Option.some r) c) 1)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) r)             (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) c))",
+      "EwTableauxEulerian.psiFun_cell_zero_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instLTFin.lt r c →         Iff (Eq (T.entry (Option.some r) c) 0)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) c)             (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) r))",
+      "EwTableauxEulerian.psiFun_nonTopRows": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq T.nonTopRows (EwTableauxEulerian.descentBottoms (EwTableauxEulerian.psiFun T))",
+      "EwTableauxEulerian.psiFun_injective": "∀ {n : Nat}, Function.Injective EwTableauxEulerian.psiFun",
+      "EwTableauxEulerian.psiFun_psiInvFun": "∀ {n : Nat} (π : Equiv.Perm (Fin n)), Eq (EwTableauxEulerian.psiFun (EwTableauxEulerian.psiInvFun π)) π",
+      "EwTableauxEulerian.psiInvFun_psiFun": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n), Eq (EwTableauxEulerian.psiInvFun (EwTableauxEulerian.psiFun T)) T",
+      "EwTableauxEulerian.card_ewTableau": "∀ (n : Nat), Eq (Fintype.card (EwTableauxEulerian.EWTableau n)) n.factorial",
+      "EwTableauxEulerian.psi_nonTopRows": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq T.nonTopRows (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))",
+      "EwTableauxEulerian.psi_cell_one_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instLTFin.lt r c →         Iff (Eq (T.entry (Option.some r) c) 1)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) r)             (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) c))",
+      "EwTableauxEulerian.psi_col_has_zero_iff_not_rtlMin": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {c : Fin n},   Not (SetLike.instMembership.mem T.nonTopRows c) →     Iff (SetLike.instMembership.mem (EwTableauxEulerian.EWTableauOn.colsWithZero T) c)       (Not         (SetLike.instMembership.mem           (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) c))",
+      "EwTableauxEulerian.psi_colsWithZero_eq": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)     (Finset.instSDiff.sdiff Finset.univ       (Finset.instUnion.union (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))         (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))))",
+      "EwTableauxEulerian.psi_allOneCols_eq": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)     (Finset.instSDiff.sdiff (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))       (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)))",
+      "EwTableauxEulerian.psi_rowsWithOne_eq": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.rowsWithOne T)     (Finset.instSDiff.sdiff (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))       (EwTableauxEulerian.rtlMaxima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)))",
+      "EwTableauxEulerian.mem_defValuesOn_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α) (y : α),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.defValuesOn τ) y)     (Exists fun x => And (Eq (EquivLike.toFunLike.coe τ x) y) (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt y x))",
+      "EwTableauxEulerian.mem_excValuesOn_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α) (y : α),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.excValuesOn τ) y)     (Exists fun x => And (Eq (EquivLike.toFunLike.coe τ x) y) (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x y))",
+      "EwTableauxEulerian.mem_fixedPointsOn_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α) (y : α),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.fixedPointsOn τ) y) (Eq (EquivLike.toFunLike.coe τ y) y)",
+      "EwTableauxEulerian.card_defValuesOn": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α),   Eq (EwTableauxEulerian.defValuesOn τ).card     (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt (EquivLike.toFunLike.coe τ x) x)         Finset.univ).card",
+      "EwTableauxEulerian.card_excValuesOn": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α),   Eq (EwTableauxEulerian.excValuesOn τ).card     (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x (EquivLike.toFunLike.coe τ x))         Finset.univ).card",
+      "EwTableauxEulerian.card_defValuesOn_symm": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α),   Eq (EwTableauxEulerian.defValuesOn (Equiv.symm τ)).card (EwTableauxEulerian.excValuesOn τ).card",
+      "EwTableauxEulerian.card_excValuesOn_symm": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α),   Eq (EwTableauxEulerian.excValuesOn (Equiv.symm τ)).card (EwTableauxEulerian.defValuesOn τ).card",
+      "EwTableauxEulerian.last_mem_rtlMinima": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (hn : instLTNat.lt 0 n),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π) (EquivLike.toFunLike.coe π ⟨instHSub.hSub n 1, ⋯⟩)",
+      "EwTableauxEulerian.pieceEnd_mem_rtlMinima": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π)     (EquivLike.toFunLike.coe π (EwTableauxEulerian.pieceEnd π i))",
+      "EwTableauxEulerian.le_pieceEnd": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n), instLEFin.le i (EwTableauxEulerian.pieceEnd π i)",
+      "EwTableauxEulerian.pieceEnd_le": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) {i q : Fin n},   instLEFin.le i q →     SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π) (EquivLike.toFunLike.coe π q) →       instLEFin.le (EwTableauxEulerian.pieceEnd π i) q",
+      "EwTableauxEulerian.pieceStart_le": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n), instLEFin.le (EwTableauxEulerian.pieceStart π i) i",
+      "EwTableauxEulerian.pieceStart_is_start": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n) (h : instLTNat.lt 0 (EwTableauxEulerian.pieceStart π i).val),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π)     (EquivLike.toFunLike.coe π ⟨instHSub.hSub (EwTableauxEulerian.pieceStart π i).val 1, ⋯⟩)",
+      "EwTableauxEulerian.pieceEnd_pieceStart": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) {i : Fin n},   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π) (EquivLike.toFunLike.coe π i) →     Eq (EwTableauxEulerian.pieceEnd π (EwTableauxEulerian.pieceStart π i)) i",
+      "EwTableauxEulerian.pieceStart_pieceEnd": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) {j : Fin n},   (∀ (h0 : instLTNat.lt 0 j.val),       SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π)         (EquivLike.toFunLike.coe π ⟨instHSub.hSub j.val 1, ⋯⟩)) →     Eq (EwTableauxEulerian.pieceStart π (EwTableauxEulerian.pieceEnd π j)) j",
+      "EwTableauxEulerian.foataPosInv_foataPosMap": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n),   Eq (EwTableauxEulerian.foataPosInv π (EwTableauxEulerian.foataPosMap π i)) i",
+      "EwTableauxEulerian.foataPosMap_foataPosInv": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (j : Fin n),   Eq (EwTableauxEulerian.foataPosMap π (EwTableauxEulerian.foataPosInv π j)) j",
+      "EwTableauxEulerian.foataCutFun_apply": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (x : Fin n),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCutFun π) x)     (EquivLike.toFunLike.coe π (EwTableauxEulerian.foataPosMap π (EquivLike.toFunLike.coe (Equiv.symm π) x)))",
+      "EwTableauxEulerian.foataCutFun_symm_apply": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (y : Fin n),   Eq (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.foataCutFun π)) y)     (EquivLike.toFunLike.coe π (EwTableauxEulerian.foataPosInv π (EquivLike.toFunLike.coe (Equiv.symm π) y)))",
+      "EwTableauxEulerian.pieceEnd_le_letter": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (j : Fin n),   instLEFin.le (EquivLike.toFunLike.coe π (EwTableauxEulerian.pieceEnd π j)) (EquivLike.toFunLike.coe π j)",
+      "EwTableauxEulerian.foataCutFun_defValues": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.defValues (EwTableauxEulerian.foataCutFun π)) (EwTableauxEulerian.descentBottoms π)",
+      "EwTableauxEulerian.foataCutFun_fixedPoints": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.fixedPoints (EwTableauxEulerian.foataCutFun π))     (Finset.instSDiff.sdiff (EwTableauxEulerian.rtlMinima π) (EwTableauxEulerian.descentBottoms π))",
+      "EwTableauxEulerian.foataCutFun_excValues": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.excValues (EwTableauxEulerian.foataCutFun π))     (Finset.instSDiff.sdiff Finset.univ       (Finset.instUnion.union (EwTableauxEulerian.descentBottoms π) (EwTableauxEulerian.rtlMinima π)))",
+      "EwTableauxEulerian.foataLe_antisymm": "∀ {n : Nat} (τ : Equiv.Perm (Fin n)), Std.Antisymm (EwTableauxEulerian.foataLe τ)",
+      "EwTableauxEulerian.foataLe_trans": "∀ {n : Nat} (τ : Equiv.Perm (Fin n)), IsTrans (Fin n) (EwTableauxEulerian.foataLe τ)",
+      "EwTableauxEulerian.foataLe_total": "∀ {n : Nat} (τ : Equiv.Perm (Fin n)), Std.Total (EwTableauxEulerian.foataLe τ)",
+      "EwTableauxEulerian.foataCutFun_foataUncutFun": "∀ {n : Nat} (τ : Equiv.Perm (Fin n)), Eq (EwTableauxEulerian.foataCutFun (EwTableauxEulerian.foataUncutFun τ)) τ",
+      "EwTableauxEulerian.foataCutFun_bijective": "∀ (n : Nat), Function.Bijective EwTableauxEulerian.foataCutFun",
+      "EwTableauxEulerian.foataCut_apply": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCut n) π) (EwTableauxEulerian.foataCutFun π)",
+      "EwTableauxEulerian.tauBij_three_sets": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   And (Eq T.nonTopRows (EwTableauxEulerian.defValues (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T)))     (And       (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)         (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T)))       (Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)         (EwTableauxEulerian.fixedPoints (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T))))",
+      "EwTableauxEulerian.ew_three_sets_bijection": "∀ (n : Nat),   Exists fun ψ =>     Exists fun τ =>       ∀ (T : EwTableauxEulerian.EWTableau n),         And (EwTableauxEulerian.IsPsiWord T (EquivLike.toFunLike.coe ψ T))           (And (EwTableauxEulerian.IsFoataCut (EquivLike.toFunLike.coe ψ T) (EquivLike.toFunLike.coe τ T))             (And (Eq T.nonTopRows (EwTableauxEulerian.defValues (EquivLike.toFunLike.coe τ T)))               (And                 (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)                   (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe τ T)))                 (Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)                   (EwTableauxEulerian.fixedPoints (EquivLike.toFunLike.coe τ T))))))",
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "∀ (n r c : Nat),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card r) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card c)))     (Fintype.card       (Subtype fun τ => And (Eq (EwTableauxEulerian.defValues τ).card r) (Eq (EwTableauxEulerian.excValues τ).card c)))",
+      "EwTableauxEulerian.ew_joint_row_col0_symm": "∀ (n r c : Nat),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card r) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card c)))     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card c) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card r)))",
+      "EwTableauxEulerian.card_descentBottoms_eq_card_descentPos": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.descentBottoms π).card (EwTableauxEulerian.descentPos π).card",
+      "EwTableauxEulerian.card_perm_desCount_eq_eulerianNumber": "∀ (n k : Nat),   Eq (Fintype.card (Subtype fun π => Eq (EwTableauxEulerian.descentBottoms π).card k))     (EwTableauxEulerian.eulerianNumber n k)",
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "∀ (n k : Nat),   Eq (Fintype.card (Subtype fun τ => Eq (EwTableauxEulerian.excValues τ).card k))     (EwTableauxEulerian.eulerianNumber n k)",
+      "EwTableauxEulerian.card_perm_ascCount_eq_eulerianNumber": "∀ (n k : Nat),   Eq (Fintype.card (Subtype fun π => Eq (EwTableauxEulerian.ascentTops π).card k))     (EwTableauxEulerian.eulerianNumber n k)",
+      "EwTableauxEulerian.conjecture53_all_n": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (k : Nat),       Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card k))         (EwTableauxEulerian.eulerianNumber n k)",
+      "EwTableauxEulerian.conjecture53_eq_excCount": "∀ (n k : Nat),   Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card k))     (Fintype.card       (Subtype fun τ => Eq (Finset.filter (fun x => instLTFin.lt x (EquivLike.toFunLike.coe τ x)) Finset.univ).card k))",
+      "EwTableauxEulerian.tauBijOn_three_sets": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   And (Eq T.nonTopRows (EwTableauxEulerian.defValuesOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn α) T)))     (And       (Eq T.colsWithZero (EwTableauxEulerian.excValuesOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn α) T)))       (Eq T.allOneCols (EwTableauxEulerian.fixedPointsOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn α) T))))",
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (R : Finset α),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows R) (Eq T.allOneCols Finset.instEmptyCollection.emptyCollection)))     (Fintype.card       (Subtype fun τ =>         And (Eq (EwTableauxEulerian.defValuesOn τ) R)           (Eq (EwTableauxEulerian.fixedPointsOn τ) Finset.instEmptyCollection.emptyCollection)))",
+      "EwTableauxEulerian.chromPoly_eval_nat": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (k : Nat),   Eq (Polynomial.eval k.cast (EwTableauxEulerian.chromPoly G)) (EwTableauxEulerian.properColoringCount G k).cast",
+      "EwTableauxEulerian.poly_eq_of_eval_nat": "∀ {P Q : Polynomial Int}, (∀ (k : Nat), Eq (Polynomial.eval k.cast P) (Polynomial.eval k.cast Q)) → Eq P Q",
+      "EwTableauxEulerian.chromPoly_congr": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype W]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj] (e : G.Iso H), Eq (EwTableauxEulerian.chromPoly G) (EwTableauxEulerian.chromPoly H)",
+      "EwTableauxEulerian.betaInv_congr": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype W]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj] (e : G.Iso H), Eq (EwTableauxEulerian.betaInv G) (EwTableauxEulerian.betaInv H)",
+      "EwTableauxEulerian.deleteEdge_addEdge_of_not_adj": "∀ {V : Type u_1} {G : SimpleGraph V} {x y : V},   Not (G.Adj x y) → Eq (EwTableauxEulerian.deleteEdge (EwTableauxEulerian.addEdge G x y) x y) G",
+      "EwTableauxEulerian.contractEdge_addEdge_of_dom": "∀ {V : Type u_1} {G : SimpleGraph V} {t d : V},   (∀ (w : V), G.Adj d w → G.Adj t w) →     Eq (EwTableauxEulerian.contractEdge (EwTableauxEulerian.addEdge G d t) t d) (EwTableauxEulerian.deleteVertex G d)",
+      "EwTableauxEulerian.properColoringCount_del_contr": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {x y : V},   G.Adj x y →     ∀ (k : Nat),       Eq (EwTableauxEulerian.properColoringCount (EwTableauxEulerian.deleteEdge G x y) k)         (instHAdd.hAdd (EwTableauxEulerian.properColoringCount G k)           (EwTableauxEulerian.properColoringCount (EwTableauxEulerian.contractEdge G x y) k))",
+      "EwTableauxEulerian.chromPoly_del_contr": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {x y : V},   G.Adj x y →     Eq (EwTableauxEulerian.chromPoly G)       (instHSub.hSub (EwTableauxEulerian.chromPoly (EwTableauxEulerian.deleteEdge G x y))         (EwTableauxEulerian.chromPoly (EwTableauxEulerian.contractEdge G x y)))",
+      "EwTableauxEulerian.betaInv_del_contr": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {x y : V},   G.Adj x y →     Eq (EwTableauxEulerian.betaInv G)       (instHAdd.hAdd (EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteEdge G x y))         (EwTableauxEulerian.betaInv (EwTableauxEulerian.contractEdge G x y)))",
+      "EwTableauxEulerian.chromPoly_eval_one_eq_zero_of_adj": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {u v : V}, G.Adj u v → Eq (Polynomial.eval 1 (EwTableauxEulerian.chromPoly G)) 0",
+      "EwTableauxEulerian.betaInv_two_vertices_adj": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   Eq (Fintype.card V) 2 → ∀ {u v : V}, G.Adj u v → Eq (EwTableauxEulerian.betaInv G) 1",
+      "EwTableauxEulerian.betaInv_leaf_eq_zero": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {w z : V},   G.Adj w z →     (∀ (x : V), G.Adj w x → Eq x z) →       (Exists fun a => Exists fun b => (EwTableauxEulerian.deleteVertex G w).Adj a b) →         Eq (EwTableauxEulerian.betaInv G) 0",
+      "EwTableauxEulerian.betaInv_disconnected_of_two_edges": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (P : V → Prop) [DecidablePred P],   (∀ (a b : V), P a → Not (P b) → Not (G.Adj a b)) →     (Exists fun a => Exists fun b => And (P a) (And (P b) (G.Adj a b))) →       (Exists fun a => Exists fun b => And (Not (P a)) (And (Not (P b)) (G.Adj a b))) →         Eq (EwTableauxEulerian.betaInv G) 0",
+      "EwTableauxEulerian.bipolarCount_del_contr": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {u v x y : V},   G.Adj u v →     G.Adj x y →       ∀ (hyu : Ne y u) (hyv : Ne y v),         (Exists fun z => (EwTableauxEulerian.deleteEdge G x y).Adj x z) →           (Exists fun z => (EwTableauxEulerian.deleteEdge G x y).Adj y z) →             Eq (EwTableauxEulerian.bipolarCount G u v)               (instHAdd.hAdd (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.deleteEdge G x y) u v)                 (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.contractEdge G x y) ⟨u, ⋯⟩ ⟨v, ⋯⟩))",
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "∀ (m : Nat) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)   [inst_2 : DecidableRel G.Adj],   Eq G.edgeFinset.card m →     G.Connected →       instLENat.le 2 (Fintype.card V) →         ∀ {u v : V}, G.Adj u v → Eq (EwTableauxEulerian.bipolarCount G u v).cast (EwTableauxEulerian.betaInv G)",
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   G.Connected →     ∀ {d t : V},       Ne d t →         Not (G.Adj d t) →           (Exists fun w => G.Adj d w) →             (∀ (w : V), G.Adj d w → G.Adj t w) →               Eq (EwTableauxEulerian.bipolarCount G d t).cast                 (instHAdd.hAdd (EwTableauxEulerian.betaInv G)                   (EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex G d)))",
+      "EwTableauxEulerian.mem_rowSub_iff": "∀ {n : Nat} {A B : Finset (Fin n)} (x : EwTableauxEulerian.LabelSub A B),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rowSub A B) x) (SetLike.instMembership.mem B x.val)",
+      "EwTableauxEulerian.not_mem_rowSub_iff": "∀ {n : Nat} {A B : Finset (Fin n)},   Disjoint A B →     ∀ (x : EwTableauxEulerian.LabelSub A B),       Iff (Not (SetLike.instMembership.mem (EwTableauxEulerian.rowSub A B) x)) (SetLike.instMembership.mem A x.val)",
+      "EwTableauxEulerian.ew_sources_ordered": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {z w : α},   SetLike.instMembership.mem T.allOneCols z →     SetLike.instMembership.mem T.allZeroRows w → instDistribLatticeOfLinearOrder.toSemilatticeInf.lt z w",
+      "EwTableauxEulerian.ew_has_source_of_nonempty": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) [Nonempty α],   Or T.allOneCols.Nonempty T.allZeroRows.Nonempty",
+      "EwTableauxEulerian.ew_four_way_partition": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   And (Disjoint T.colsWithZero T.rowsWithOne)     (Eq (Finset.instUnion.union T.allOneCols T.allZeroRows)       (Finset.booleanAlgebra.compl (Finset.instUnion.union T.colsWithZero T.rowsWithOne)))",
+      "EwTableauxEulerian.ew_count_last_mem_B": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   SetLike.instMembership.mem B (Fin.last m) →     Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B))) 0",
+      "EwTableauxEulerian.ew_count_last_mem_D": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     Not (SetLike.instMembership.mem (Finset.instUnion.union A B) (Fin.last m)) →       Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))         (EwTableauxEulerian.derCount A B)",
+      "EwTableauxEulerian.ew_count_last_mem_A": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     SetLike.instMembership.mem A (Fin.last m) →       Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))         ((Finset.booleanAlgebra.compl (Finset.instUnion.union A B)).sum fun d =>           instHAdd.hAdd (EwTableauxEulerian.c1Count A B d) (EwTableauxEulerian.c2Count A B d))",
+      "EwTableauxEulerian.rhoBij_apply": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))) (x : Fin (instHAdd.hAdd m 1)),   Eq (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) x)     (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCutFun s)       (EquivLike.toFunLike.coe (EwTableauxEulerian.shiftPerm m) x))",
+      "EwTableauxEulerian.zero_mem_rtlMinima": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))), SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima s) 0",
+      "EwTableauxEulerian.rhoBij_last": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) (Fin.last m))     (EquivLike.toFunLike.coe s 0)",
+      "EwTableauxEulerian.rhoBij_symm_apply": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))) (y : Fin (instHAdd.hAdd m 1)),   Eq (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s)) y)     (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m))       (EquivLike.toFunLike.coe s (EwTableauxEulerian.foataPosInv s (EquivLike.toFunLike.coe (Equiv.symm s) y))))",
+      "EwTableauxEulerian.shiftPerm_symm_val_of_pos": "∀ {m : Nat} {x' : Fin (instHAdd.hAdd m 1)},   instLTNat.lt 0 x'.val →     Eq (instHAdd.hAdd (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m)) x').val 1) x'.val",
+      "EwTableauxEulerian.shiftPerm_symm_ne_last_of_pos": "∀ {m : Nat} {x' : Fin (instHAdd.hAdd m 1)},   instLTNat.lt 0 x'.val → Ne (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m)) x') (Fin.last m)",
+      "EwTableauxEulerian.rhoBij_ascentTops": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EwTableauxEulerian.ascentTops s)     (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s))",
+      "EwTableauxEulerian.rhoBij_bigDescentBottoms": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EwTableauxEulerian.bigDescentBottoms s)     ((EwTableauxEulerian.defValues (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s)).erase       (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) (Fin.last m)))",
+      "EwTableauxEulerian.card_perm_exc_def_eq_derCount": "∀ {n : Nat} {C R : Finset (Fin n)},   Disjoint C R →     Eq       (Fintype.card         (Subtype fun ρ => And (Eq (EwTableauxEulerian.excValues ρ) C) (Eq (EwTableauxEulerian.defValues ρ) R)))       (EwTableauxEulerian.derCount C R)",
+      "EwTableauxEulerian.perm_count_last_mem_B": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   SetLike.instMembership.mem B (Fin.last m) →     Eq       (Fintype.card         (Subtype fun s => And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))       0",
+      "EwTableauxEulerian.perm_count_last_mem_D": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     Not (SetLike.instMembership.mem A (Fin.last m)) →       Eq         (Fintype.card           (Subtype fun s =>             And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))         (EwTableauxEulerian.derCount A B)",
+      "EwTableauxEulerian.perm_count_last_mem_A": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     SetLike.instMembership.mem A (Fin.last m) →       Eq         (Fintype.card           (Subtype fun s =>             And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))         ((Finset.booleanAlgebra.compl (Finset.instUnion.union A B)).sum fun d =>           instHAdd.hAdd             (instHAdd.hAdd (EwTableauxEulerian.derCount (Finset.instInsert.insert d (A.erase (Fin.last m))) B)               (EwTableauxEulerian.derCount (A.erase (Fin.last m)) (Finset.instInsert.insert d B)))             (EwTableauxEulerian.derCount (A.erase (Fin.last m)) B))",
+      "EwTableauxEulerian.ferrersGraphOn_connected_of_last_col": "∀ {m : Nat} {C R : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C R →     SetLike.instMembership.mem C (Fin.last m) →       And (EwTableauxEulerian.ferrersG C R).Connected         (instLENat.le 2 (Fintype.card (Option (EwTableauxEulerian.LabelSub C R))))",
+      "EwTableauxEulerian.c2Count_eq_bipolarCount": "∀ {m : Nat} {C' R' : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C' R' →     ∀ {d : Fin (instHAdd.hAdd m 1)},       Not (SetLike.instMembership.mem C' d) →         Not (SetLike.instMembership.mem R' d) →           Eq (EwTableauxEulerian.c2Count C' R' d)             (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG (Finset.instInsert.insert d C') R')               (Option.some ⟨d, ⋯⟩) Option.none)",
+      "EwTableauxEulerian.derCount_eq_bipolarCount_last": "∀ {m : Nat} {C' R' : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C' R' →     Not (SetLike.instMembership.mem C' (Fin.last m)) →       Not (SetLike.instMembership.mem R' (Fin.last m)) →         Eq (EwTableauxEulerian.derCount C' R')           (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG (Finset.instInsert.insert (Fin.last m) C') R')             (Option.some ⟨Fin.last m, ⋯⟩) Option.none)",
+      "EwTableauxEulerian.c1Count_eq_bipolarCount": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     SetLike.instMembership.mem A (Fin.last m) →       ∀ {d : Fin (instHAdd.hAdd m 1)},         Not (SetLike.instMembership.mem A d) →           Not (SetLike.instMembership.mem B d) →             Eq (EwTableauxEulerian.c1Count A B d)               (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG A (Finset.instInsert.insert d B))                 (Option.some ⟨d, ⋯⟩) Option.none)",
+      "EwTableauxEulerian.step4_term_identity": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     SetLike.instMembership.mem A (Fin.last m) →       ∀ {d : Fin (instHAdd.hAdd m 1)},         SetLike.instMembership.mem (Finset.booleanAlgebra.compl (Finset.instUnion.union A B)) d →           Eq (instHAdd.hAdd (EwTableauxEulerian.c1Count A B d) (EwTableauxEulerian.c2Count A B d))             (instHAdd.hAdd               (instHAdd.hAdd (EwTableauxEulerian.derCount (Finset.instInsert.insert d (A.erase (Fin.last m))) B)                 (EwTableauxEulerian.derCount (A.erase (Fin.last m)) (Finset.instInsert.insert d B)))               (EwTableauxEulerian.derCount (A.erase (Fin.last m)) B))",
+      "EwTableauxEulerian.r23_2_2_set_valued_law": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (A B : Finset (Fin n)),       Disjoint A B →         Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))           (Fintype.card             (Subtype fun s =>               And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))",
+      "EwTableauxEulerian.r23_2_2_count_law": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (j k : Nat),       Eq         (Fintype.card           (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T).card j) (Eq (EwTableauxEulerian.YSet T).card k)))         (Fintype.card           (Subtype fun s => And (Eq (EwTableauxEulerian.ascCount s) j) (Eq (EwTableauxEulerian.bigDesCount s) k)))",
+      "EwTableauxEulerian.r23_2_2_perm_word_law": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (A B : Finset (Fin n)),       Disjoint A B →         Eq           (Fintype.card             (Subtype fun π =>               And                 (Eq                   (Finset.instSDiff.sdiff Finset.univ                     (Finset.instUnion.union (EwTableauxEulerian.descentBottoms π) (EwTableauxEulerian.rtlMinima π)))                   A)                 (Eq (Finset.instSDiff.sdiff (EwTableauxEulerian.descentBottoms π) (EwTableauxEulerian.rtlMaxima π)) B)))           (Fintype.card             (Subtype fun s =>               And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))",
+      "EwTableauxEulerian.sanity_card_ewTableau_1_2_3_4": "And (Eq (Fintype.card (EwTableauxEulerian.EWTableau 1)) 1)   (And (Eq (Fintype.card (EwTableauxEulerian.EWTableau 2)) 2)     (And (Eq (Fintype.card (EwTableauxEulerian.EWTableau 3)) 6)       (Eq (Fintype.card (EwTableauxEulerian.EWTableau 4)) 24)))",
+      "EwTableauxEulerian.sanity_conjecture53_n3": "And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 0)) 1)   (And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 1)) 4)     (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 2)) 1))",
+      "EwTableauxEulerian.sanity_conjecture53_n4": "And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 0)) 1)   (And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 1)) 11)     (And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 2)) 11)       (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 3)) 1)))",
+      "EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous": "instLTNat.lt 0   (Fintype.card     (Subtype fun T =>       And         (Eq (EwTableauxEulerian.XSet T)           (Finset.instSingleton.singleton ⟨2, EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous._proof_1⟩))         (Eq (EwTableauxEulerian.YSet T)           (Finset.instSingleton.singleton ⟨0, EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous._proof_2⟩))))",
+      "EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous": "instLTNat.lt 0   (Fintype.card     (Subtype fun T =>       And         (Eq (EwTableauxEulerian.XSet T)           (Finset.instInsert.insert ⟨2, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_1⟩             (Finset.instSingleton.singleton ⟨3, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_2⟩)))         (Eq (EwTableauxEulerian.YSet T)           (Finset.instSingleton.singleton ⟨0, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_3⟩))))"
+    },
+    "trusted_definition_surface": [
+      "EwTableauxEulerian.EWTableau (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.allOneCols (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.allZeroRows (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.cols (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.colsWithZero (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.entry (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.instFintype (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.instFintype._proof_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.instFintype._proof_2 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.instFintype._proof_3 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.instFintype._proof_4 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.instFintype._proof_5 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.instFintype.match_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_10 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_11 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_12 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_15 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_16 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_17 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_18 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_2 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso._proof_9 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.mk (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.nonTopRows (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.EWTableauOn.rowsWithOne (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.IsFoataCut (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.IsPsiWord (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.LabelSub (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.Orientation (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.IsAcyclic (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.IsBipolar (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.IsSink (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.IsSource (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.Reachable (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.dir (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.instFintype (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.instFintype._proof_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.instFintype._proof_2 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.instFintype._proof_3 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.instFintype._proof_4 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.instFintype.match_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Orientation.mk (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.Psi (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.ValidState (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.XSet (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.YSet (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.addEdge (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.addEdge._proof_1 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.addEdge._proof_2 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.ascCount (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.ascentTops (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.betaInv (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.bigDesCount (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.bigDescentBottoms (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.bipolarCount (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.c1Count (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.c2Count (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.chromPoly (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.contractEdge (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.contractEdge._proof_1 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.contractEdge._proof_2 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.cycMin (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.cycMin._proof_1 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.defValues (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.defValuesOn (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.deleteEdge (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.deleteEdge._proof_1 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.deleteEdge._proof_2 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.deleteVertex (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.deleteVertex._proof_1 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.deleteVertex._proof_2 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.derCount (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.descentBottoms (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.descentPos (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.eulerianNumber (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.eulerianNumber._f (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.eulerianNumber.match_1 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.ewToOrientation (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.ewToOrientation._proof_5 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.ewToOrientation._proof_6 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.ewToOrientation.match_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.excValues (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.excValuesOn (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.ferrersG (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.ferrersGraphOn (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.ferrersGraphOn._proof_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.ferrersGraphOn._proof_2 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.ferrersGraphOn.match_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.fixedPoints (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.fixedPointsOn (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataCut (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataCutFun (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataLe (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataPosEquiv (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataPosInv (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataPosInv._proof_2 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataPosMap (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataPosMap._proof_3 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataUncutFun (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataUncutFun._proof_1 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.foataUncutFun._proof_2 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.freeCols (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.freeCols._proof_1 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.freeRows (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.instDecidableContractEdge (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.instDecidableDeleteEdge (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.instDecidableDeleteVertex (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.instDecidableDeleteVertex._aux_1 (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.instDecidableFerrersGraphOn (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.instDecidableFoataLe (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.instDecidableRowLt._proof_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.instDecidableRowLt._proof_2 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.instDecidableRowLt._proof_3 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.isCell (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.isCell.match_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.last_mem_rtlMinima._proof_2 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.mem_descentBottoms_iff._proof_2 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.pieceEnd (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.pieceEnd._proof_2 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.pieceStart (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.pieceStart._proof_2 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.pieceStart._proof_3 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.pieceStart_is_start._proof_2 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.pieceStart_pieceEnd._proof_2 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.properColoringCount (EwTableauxEulerian.GreeneZaslavsky)",
+      "EwTableauxEulerian.psiFun (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiFun._proof_1 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiFun._proof_2 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiInvFun (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiInvFun._proof_3 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiInvFun._proof_6 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiInvFun._proof_8 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiInvFun._proof_9 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiInvFun.match_1 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiList (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary._proof_1 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary._proof_2 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary._proof_3 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary._proof_4 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary._proof_5 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary._proof_6 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary._proof_7 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.psiStep._unary._proof_8 (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.reachSet (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.rhoBij (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.rhoBij._proof_1 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.rhoBij._proof_2 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.rowLt (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.rowLt._sparseCasesOn_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.rowLt.match_1 (EwTableauxEulerian.Defs)",
+      "EwTableauxEulerian.rowSub (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.rtlMaxima (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.rtlMinima (EwTableauxEulerian.Psi)",
+      "EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous._proof_1 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous._proof_2 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_1 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_2 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_3 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.shiftPerm (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.shiftPerm._proof_2 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.shiftPerm._proof_5 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.shiftPerm._proof_9 (EwTableauxEulerian.SetValuedLaw)",
+      "EwTableauxEulerian.stepsAfterMin (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.stepsAfterMin._proof_1 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.tauBij (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.tauBijOn (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.tauBijOn._proof_1 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.tauBijOn._proof_2 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.tauBijOn._proof_3 (EwTableauxEulerian.Conjecture53)",
+      "EwTableauxEulerian.uncutList (EwTableauxEulerian.Conjecture53)"
+    ],
+    "custom_definition_count": 175,
+    "spec_comparator_checked": 78,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "EwTableauxEulerian.card_ewTableau": "∀ (n : ℕ), Fintype.card (EwTableauxEulerian.EWTableau n) = n.factorial",
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "∀ (n k : ℕ), Fintype.card { τ : Equiv.Perm (Fin n) // (EwTableauxEulerian.excValues τ).card = k } = EwTableauxEulerian.eulerianNumber n k",
+      "EwTableauxEulerian.conjecture53_all_n": "∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = EwTableauxEulerian.eulerianNumber n k",
+      "EwTableauxEulerian.conjecture53_eq_excCount": "∀ (n k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = Fintype.card { τ : Equiv.Perm (Fin n) // {x : Fin n | x < τ x}.card = k }",
+      "EwTableauxEulerian.ew_three_sets_bijection": "∀ (n : ℕ), ∃ (ψ : EwTableauxEulerian.EWTableau n ≃ Equiv.Perm (Fin n)) (τ : EwTableauxEulerian.EWTableau n ≃ Equiv.Perm (Fin n)), ∀ (T : EwTableauxEulerian.EWTableau n), EwTableauxEulerian.IsPsiWord T (ψ T) ∧ EwTableauxEulerian.IsFoataCut (ψ T) (τ T) ∧ T.nonTopRows = EwTableauxEulerian.defValues (τ T) ∧ EwTableauxEulerian.EWTableauOn.colsWithZero T = EwTableauxEulerian.excValues (τ T) ∧ EwTableauxEulerian.EWTableauOn.allOneCols T = EwTableauxEulerian.fixedPoints (τ T)",
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "∀ (n r c : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { τ : Equiv.Perm (Fin n) // (EwTableauxEulerian.defValues τ).card = r ∧ (EwTableauxEulerian.excValues τ).card = c }",
+      "EwTableauxEulerian.ew_joint_row_col0_symm": "∀ (n r c : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = c ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = r }",
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (R : Finset α), Fintype.card { T : EwTableauxEulerian.EWTableauOn α // T.nonTopRows = R ∧ T.allOneCols = ∅ } = Fintype.card { τ : Equiv.Perm α // EwTableauxEulerian.defValuesOn τ = R ∧ EwTableauxEulerian.fixedPointsOn τ = ∅ }",
+      "EwTableauxEulerian.ew_sources_ordered": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {z w : α}, z ∈ T.allOneCols → w ∈ T.allZeroRows → z < w",
+      "EwTableauxEulerian.r23_2_2_set_valued_law": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { T : EwTableauxEulerian.EWTableau n // EwTableauxEulerian.XSet T = A ∧ EwTableauxEulerian.YSet T = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
+      "EwTableauxEulerian.r23_2_2_count_law": "∀ (n : ℕ), 1 ≤ n → ∀ (j k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.XSet T).card = j ∧ (EwTableauxEulerian.YSet T).card = k } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascCount s = j ∧ EwTableauxEulerian.bigDesCount s = k }",
+      "EwTableauxEulerian.r23_2_2_perm_word_law": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { π : Equiv.Perm (Fin n) // Finset.univ \\ (EwTableauxEulerian.descentBottoms π ∪ EwTableauxEulerian.rtlMinima π) = A ∧ EwTableauxEulerian.descentBottoms π \\ EwTableauxEulerian.rtlMaxima π = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "∀ (m : ℕ) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.edgeFinset.card = m → G.Connected → 2 ≤ Fintype.card V → ∀ {u v : V}, G.Adj u v → ↑(EwTableauxEulerian.bipolarCount G u v) = EwTableauxEulerian.betaInv G",
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.Connected → ∀ {d t : V}, d ≠ t → ¬G.Adj d t → (∃ (w : V), G.Adj d w) → (∀ (w : V), G.Adj d w → G.Adj t w) → ↑(EwTableauxEulerian.bipolarCount G d t) = EwTableauxEulerian.betaInv G + EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex G d)"
+    },
+    "statement_sha256": {
+      "EwTableauxEulerian.card_ewTableau": "e89c8a60e61d2133a8e2c7a16a5de642ca31fd2f19dcade86a9be8e78754868a",
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "5fd0da0189bd63013943d9dad0c1578d387260639910656d5d7e9535f9bc951c",
+      "EwTableauxEulerian.conjecture53_all_n": "d63171fe21a0376af967d0f23e6e721e19402976c1da329690611d64a34ceee2",
+      "EwTableauxEulerian.conjecture53_eq_excCount": "902d18318882a1d4979a6c9e781eb4ef9d6657575b626e8640c902bce5bdde8a",
+      "EwTableauxEulerian.ew_three_sets_bijection": "a85d5cbf82ec18d6fc9999efc104950bc7b5751cc6ef6ac294b1b7de1de1c588",
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "cbee314810fafc9a686f5554c95b29eae5ef39c64e7ae9cf9a4825c2bd5e615e",
+      "EwTableauxEulerian.ew_joint_row_col0_symm": "0dc3bf2a4bdddfddbf96c38284f4f76c56160c15db2c1435a495b35c20d9f952",
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": "1219ace60016ff3fc9d81191410d37703bc9416fa1184b346c226cac517e805e",
+      "EwTableauxEulerian.ew_sources_ordered": "e00920d768d55825db46677d4851970776d7a582afd20030c060335f5807c4fb",
+      "EwTableauxEulerian.r23_2_2_set_valued_law": "977df372cdf108c9c6875fbd76ba788dadee22a091edda880cf9b03ce897cee6",
+      "EwTableauxEulerian.r23_2_2_count_law": "4f0db0767ead863bc70e935a14d545981c746ef57faae47eef3f472d3517b15a",
+      "EwTableauxEulerian.r23_2_2_perm_word_law": "57ad1af1dd1bd6c77a81dd3c7cfb044cdbd418c5a10e1793904244446a790982",
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "061bb59bb0c841c9f56828133776f3c5572cb342635a0f5c57818cb701dd8dd2",
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "cdd2efad6e91db89e861fd3f8a0b1b8eaa21598c37b5a2b4ad80d612b4b0b2c1"
+    },
+    "binders": {
+      "EwTableauxEulerian.card_ewTableau": 1,
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": 2,
+      "EwTableauxEulerian.conjecture53_all_n": 3,
+      "EwTableauxEulerian.conjecture53_eq_excCount": 2,
+      "EwTableauxEulerian.ew_three_sets_bijection": 1,
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": 3,
+      "EwTableauxEulerian.ew_joint_row_col0_symm": 3,
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": 4,
+      "EwTableauxEulerian.ew_sources_ordered": 8,
+      "EwTableauxEulerian.r23_2_2_set_valued_law": 5,
+      "EwTableauxEulerian.r23_2_2_count_law": 4,
+      "EwTableauxEulerian.r23_2_2_perm_word_law": 5,
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": 12,
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": 12
+    },
+    "nonvacuity": {
+      "EwTableauxEulerian.card_ewTableau": "∃ (n : ℕ), True",
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "∃ (n : ℕ) (k : ℕ), True",
+      "EwTableauxEulerian.conjecture53_all_n": "∃ (n : ℕ) (_ : 1 ≤ n) (k : ℕ), True",
+      "EwTableauxEulerian.conjecture53_eq_excCount": "∃ (n : ℕ) (k : ℕ), True",
+      "EwTableauxEulerian.ew_three_sets_bijection": "∃ (n : ℕ), True",
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "∃ (n : ℕ) (r : ℕ) (c : ℕ), True",
+      "EwTableauxEulerian.ew_joint_row_col0_symm": "∃ (n : ℕ) (r : ℕ) (c : ℕ), True",
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": "∃ (α : Type u_1) (inst : Fintype α) (inst : LinearOrder α) (R : Finset α), True",
+      "EwTableauxEulerian.ew_sources_ordered": "∃ (α : Type u_1) (inst : Fintype α) (inst_1 : LinearOrder α) (T : EwTableauxEulerian.EWTableauOn α) (z : α) (w : α) (_ : z ∈ T.allOneCols) (_ : w ∈ T.allZeroRows), True",
+      "EwTableauxEulerian.r23_2_2_set_valued_law": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True",
+      "EwTableauxEulerian.r23_2_2_count_law": "∃ (n : ℕ) (_ : 1 ≤ n) (j : ℕ) (k : ℕ), True",
+      "EwTableauxEulerian.r23_2_2_perm_word_law": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True",
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "∃ (m : ℕ) (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (G : SimpleGraph V) (inst_2 : DecidableRel G.Adj) (_ : G.edgeFinset.card = m) (_ : G.Connected) (_ : 2 ≤ Fintype.card V) (u : V) (v : V) (_ : G.Adj u v), True",
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "∃ (V : Type u_1) (inst : Fintype V) (inst : DecidableEq V) (G : SimpleGraph V) (inst : DecidableRel G.Adj) (_ : G.Connected) (d : V) (t : V) (_ : d ≠ t) (_ : ¬G.Adj d t) (_ : ∃ (w : V), G.Adj d w) (_ : ∀ (w : V), G.Adj d w → G.Adj t w), True"
+    },
+    "witnesses": {
+      "EwTableauxEulerian.card_ewTableau": [
+        "EwTableauxEulerian.Sanity.card_ewTableau_nonvacuous",
+        "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous"
+      ],
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": [
+        "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
+        "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous"
+      ],
+      "EwTableauxEulerian.conjecture53_all_n": [
+        "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous"
+      ],
+      "EwTableauxEulerian.conjecture53_eq_excCount": [
+        "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
+        "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous"
+      ],
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": [
+        "EwTableauxEulerian.Sanity.ew_derangement_count_eq_perm_nonvacuous"
+      ],
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": [
+        "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
+        "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous"
+      ],
+      "EwTableauxEulerian.ew_joint_row_col0_symm": [
+        "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
+        "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous"
+      ],
+      "EwTableauxEulerian.ew_sources_ordered": [
+        "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous"
+      ],
+      "EwTableauxEulerian.ew_three_sets_bijection": [
+        "EwTableauxEulerian.Sanity.card_ewTableau_nonvacuous",
+        "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous"
+      ],
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": [
+        "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous"
+      ],
+      "EwTableauxEulerian.r23_2_2_count_law": [
+        "EwTableauxEulerian.Sanity.r23_2_2_count_law_nonvacuous"
+      ],
+      "EwTableauxEulerian.r23_2_2_perm_word_law": [
+        "EwTableauxEulerian.Sanity.r23_2_2_perm_word_law_nonvacuous",
+        "EwTableauxEulerian.Sanity.r23_2_2_set_valued_law_nonvacuous"
+      ],
+      "EwTableauxEulerian.r23_2_2_set_valued_law": [
+        "EwTableauxEulerian.Sanity.r23_2_2_perm_word_law_nonvacuous",
+        "EwTableauxEulerian.Sanity.r23_2_2_set_valued_law_nonvacuous"
+      ],
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": [
+        "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous"
+      ]
+    },
+    "surface": [
+      "EwTableauxEulerian.EWTableauOn.instFintype",
+      "EwTableauxEulerian.EWTableauOn.mk",
+      "EwTableauxEulerian.EWTableauOn",
+      "EwTableauxEulerian.rowLt",
+      "EwTableauxEulerian.isCell",
+      "EwTableauxEulerian.EWTableau",
+      "EwTableauxEulerian.eulerianNumber",
+      "EwTableauxEulerian.excValues",
+      "EwTableauxEulerian.excValuesOn",
+      "EwTableauxEulerian.EWTableauOn.colsWithZero",
+      "EwTableauxEulerian.EWTableauOn.cols",
+      "EwTableauxEulerian.fixedPoints",
+      "EwTableauxEulerian.fixedPointsOn",
+      "EwTableauxEulerian.EWTableauOn.allOneCols",
+      "EwTableauxEulerian.defValues",
+      "EwTableauxEulerian.defValuesOn",
+      "EwTableauxEulerian.IsFoataCut",
+      "EwTableauxEulerian.rtlMinima",
+      "EwTableauxEulerian.IsPsiWord",
+      "EwTableauxEulerian.descentBottoms",
+      "EwTableauxEulerian.EWTableauOn.allZeroRows",
+      "EwTableauxEulerian.bigDescentBottoms",
+      "EwTableauxEulerian.ascentTops",
+      "EwTableauxEulerian.YSet",
+      "EwTableauxEulerian.EWTableauOn.rowsWithOne",
+      "EwTableauxEulerian.XSet",
+      "EwTableauxEulerian.bigDesCount",
+      "EwTableauxEulerian.ascCount",
+      "EwTableauxEulerian.rtlMaxima",
+      "EwTableauxEulerian.betaInv",
+      "EwTableauxEulerian.chromPoly",
+      "EwTableauxEulerian.bipolarCount",
+      "EwTableauxEulerian.Orientation.instFintype",
+      "EwTableauxEulerian.Orientation.mk",
+      "EwTableauxEulerian.Orientation",
+      "EwTableauxEulerian.Orientation.IsBipolar",
+      "EwTableauxEulerian.Orientation.IsSink",
+      "EwTableauxEulerian.Orientation.IsSource",
+      "EwTableauxEulerian.Orientation.IsAcyclic",
+      "EwTableauxEulerian.Orientation.Reachable",
+      "EwTableauxEulerian.instDecidableDeleteVertex",
+      "EwTableauxEulerian.deleteVertex"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "EwTableauxEulerian.chromPoly",
+        "details": [
+          "Nat.card"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4",
+          "EwTableauxEulerian.deleteVertex",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5",
+          "EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
+          "EwTableauxEulerian.Sanity.deleteVertex_pos._proof_2"
+        ],
+        "name": "EwTableauxEulerian.Sanity.deleteVertex_pos",
+        "statement": "(EwTableauxEulerian.deleteVertex ⊤ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩).Adj ⟨⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1⟩ ⟨⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_2⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.card_ewTableau_nonvacuous",
+        "statement": "∃ (_n : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.IsBipolar",
+          "EwTableauxEulerian.Sanity.k2Ori",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isBipolar_neg",
+        "statement": "¬EwTableauxEulerian.Sanity.k2Ori.IsBipolar ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.IsPsiWord",
+          "EwTableauxEulerian.Sanity.sampleTab",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isPsiWord_pos",
+        "statement": "EwTableauxEulerian.IsPsiWord EwTableauxEulerian.Sanity.sampleTab (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous",
+        "statement": "∃ (_n : ℕ) (_r : ℕ) (_c : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.rtlMaxima",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.rtlMaxima_pos",
+        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∈ EwTableauxEulerian.rtlMaxima EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.excValuesOn",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.excValuesOn_neg",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.excValuesOn EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.eulerianNumber"
+        ],
+        "name": "EwTableauxEulerian.Sanity.eulerianNumber_neg",
+        "statement": "EwTableauxEulerian.eulerianNumber 3 3 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.bipolarCount",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
+        ],
+        "name": "EwTableauxEulerian.Sanity.bipolarCount_neg",
+        "statement": "EwTableauxEulerian.bipolarCount ⊤ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn",
+          "EwTableauxEulerian.EWTableauOn.instFintype"
+        ],
+        "name": "EwTableauxEulerian.Sanity.card_ewTableauOn_neg",
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableauOn (Fin 3)) ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.cols",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.cols_neg",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.EWTableauOn.cols EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.bigDesCount",
+          "EwTableauxEulerian.Sanity.samplePerm"
+        ],
+        "name": "EwTableauxEulerian.Sanity.bigDesCount_pos",
+        "statement": "EwTableauxEulerian.bigDesCount EwTableauxEulerian.Sanity.samplePerm = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.Orientation"
+        ],
+        "name": "EwTableauxEulerian.Sanity.orientation_neg",
+        "statement": "¬IsEmpty (EwTableauxEulerian.Orientation ⊤)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous",
+        "statement": "∃ (_n : ℕ) (_k : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.XSet",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.xSet_neg",
+        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∉ EwTableauxEulerian.XSet EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.ew_derangement_count_eq_perm_nonvacuous",
+        "statement": "∃ (α : Type) (x : Fintype α) (x : LinearOrder α) (_R : Finset α), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.rowLt",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.rowLt_not_some_none",
+        "statement": "¬EwTableauxEulerian.rowLt (some ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩) none"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.YSet",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.ySet_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.YSet EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.r23_2_2_count_law_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_j : ℕ) (_k : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.ascentTops",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.ascentTops_pos",
+        "statement": "EwTableauxEulerian.ascentTops EwTableauxEulerian.Sanity.samplePerm = {⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.defValuesOn",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.defValuesOn_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.defValuesOn EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.excValuesOn",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.excValuesOn_pos",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.excValuesOn EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.IsSource",
+          "EwTableauxEulerian.Sanity.k2Ori",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isSource_neg",
+        "statement": "¬EwTableauxEulerian.Sanity.k2Ori.IsSource ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.betaInv"
+        ],
+        "name": "EwTableauxEulerian.Sanity.betaInv_neg",
+        "statement": "EwTableauxEulerian.betaInv ⊤ ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn",
+          "EwTableauxEulerian.EWTableauOn.allOneCols",
+          "EwTableauxEulerian.EWTableauOn.allZeroRows"
+        ],
+        "name": "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
+        "statement": "∃ (α : Type) (x : Fintype α) (x_1 : LinearOrder α) (T : EwTableauxEulerian.EWTableauOn α) (z : α) (w : α) (_ : z ∈ T.allOneCols) (_ : w ∈ T.allZeroRows), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn",
+          "EwTableauxEulerian.EWTableauOn.instFintype"
+        ],
+        "name": "EwTableauxEulerian.Sanity.card_ewTableauOn_pos",
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableauOn (Fin 3)) = 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.allZeroRows",
+          "EwTableauxEulerian.Sanity.sampleTab",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.allZeroRows_pos",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.EWTableauOn.allZeroRows EwTableauxEulerian.Sanity.sampleTab"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.bigDescentBottoms",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.bigDescentBottoms_pos",
+        "statement": "EwTableauxEulerian.bigDescentBottoms EwTableauxEulerian.Sanity.samplePerm = {⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.Reachable",
+          "EwTableauxEulerian.Sanity.k2Ori",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1"
+        ],
+        "name": "EwTableauxEulerian.Sanity.reachable_neg",
+        "statement": "¬EwTableauxEulerian.Sanity.k2Ori.Reachable ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.allOneCols",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.allOneCols_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.EWTableauOn.allOneCols EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableau",
+          "EwTableauxEulerian.XSet",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4",
+          "EwTableauxEulerian.YSet",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5",
+          "EwTableauxEulerian.EWTableauOn.instFintype"
+        ],
+        "name": "EwTableauxEulerian.Sanity.r23_2_2_n3_strict_positive",
+        "statement": "0 < Fintype.card { T : EwTableauxEulerian.EWTableau 3 // EwTableauxEulerian.XSet T = {⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩} ∧ EwTableauxEulerian.YSet T = {⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩} }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.ascCount",
+          "EwTableauxEulerian.Sanity.samplePerm"
+        ],
+        "name": "EwTableauxEulerian.Sanity.ascCount_neg",
+        "statement": "EwTableauxEulerian.ascCount EwTableauxEulerian.Sanity.samplePerm ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableau",
+          "EwTableauxEulerian.EWTableauOn.instFintype"
+        ],
+        "name": "EwTableauxEulerian.Sanity.card_ewTableau_concrete",
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableau 3) = 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.rowsWithOne",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.rowsWithOne_pos",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.EWTableauOn.rowsWithOne EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.rtlMinima",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.rtlMinima_pos",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.rtlMinima EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.Orientation"
+        ],
+        "name": "EwTableauxEulerian.Sanity.orientation_pos",
+        "statement": "Nonempty (EwTableauxEulerian.Orientation ⊤)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.r23_2_2_set_valued_law_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.fixedPointsOn",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.fixedPointsOn_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.fixedPointsOn (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.descentBottoms",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.descentBottoms_neg",
+        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∉ EwTableauxEulerian.descentBottoms EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.excValues",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.excValues_neg",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.excValues EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.bipolarCount",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
+        ],
+        "name": "EwTableauxEulerian.Sanity.bipolarCount_pos",
+        "statement": "EwTableauxEulerian.bipolarCount ⊤ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.IsSink",
+          "EwTableauxEulerian.Sanity.k2Ori",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isSink_pos",
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsSink ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_k : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.bigDescentBottoms",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.bigDescentBottoms_neg",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.bigDescentBottoms (Equiv.swap ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.allOneCols",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.allOneCols_pos",
+        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∈ EwTableauxEulerian.EWTableauOn.allOneCols EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableau",
+          "EwTableauxEulerian.Sanity.sampleTab",
+          "EwTableauxEulerian.EWTableauOn.mk",
+          "EwTableauxEulerian.Sanity.sampleTab._proof_5",
+          "EwTableauxEulerian.Sanity.sampleTab._proof_6",
+          "EwTableauxEulerian.Sanity.sampleTab._proof_1",
+          "EwTableauxEulerian.Sanity.sampleTab._proof_2",
+          "EwTableauxEulerian.isCell",
+          "EwTableauxEulerian.rowLt",
+          "EwTableauxEulerian.Sanity.sampleTab._proof_3",
+          "EwTableauxEulerian.Sanity.sampleTab._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.sampleTab.eq_1",
+        "statement": "EwTableauxEulerian.Sanity.sampleTab = { nonTopRows := {1}, entry := fun (r : Option (Fin 3)) (c : Fin 3) => if r = none ∧ c ≠ 1 then 1 else 0, top_row_ones := ⋯, nonTop_row_has_zero := ⋯, no_forbidden_rect := ⋯, entry_default := ⋯ }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
+        "statement": "∃ (_n : ℕ) (_r : ℕ) (_c : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.rowLt",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.rowLt_none_some",
+        "statement": "EwTableauxEulerian.rowLt none (some ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.fixedPointsOn",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.fixedPointsOn_pos",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.fixedPointsOn (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.Reachable",
+          "EwTableauxEulerian.Sanity.k2Ori",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
+        ],
+        "name": "EwTableauxEulerian.Sanity.reachable_pos",
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.Reachable ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.ascCount",
+          "EwTableauxEulerian.ascentTops"
+        ],
+        "name": "EwTableauxEulerian.ascCount.eq_1",
+        "statement": "∀ {n : ℕ} (s : Equiv.Perm (Fin n)), EwTableauxEulerian.ascCount s = (EwTableauxEulerian.ascentTops s).card"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.descentBottoms",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.descentBottoms_pos",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.descentBottoms EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
+        "statement": "∃ (_n : ℕ) (_k : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.ascCount",
+          "EwTableauxEulerian.Sanity.samplePerm"
+        ],
+        "name": "EwTableauxEulerian.Sanity.ascCount_pos",
+        "statement": "EwTableauxEulerian.ascCount EwTableauxEulerian.Sanity.samplePerm = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.cols",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.cols_pos",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.EWTableauOn.cols EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.bigDesCount",
+          "EwTableauxEulerian.Sanity.samplePerm"
+        ],
+        "name": "EwTableauxEulerian.Sanity.bigDesCount_neg",
+        "statement": "EwTableauxEulerian.bigDesCount EwTableauxEulerian.Sanity.samplePerm ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.betaInv"
+        ],
+        "name": "EwTableauxEulerian.Sanity.betaInv_pos",
+        "statement": "EwTableauxEulerian.betaInv ⊤ = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.defValues",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.defValues_pos",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.defValues EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.EWTableau",
+          "EwTableauxEulerian.EWTableauOn.instFintype"
+        ],
+        "name": "EwTableauxEulerian.Sanity.card_ewTableau_neg",
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableau 3) ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.bigDesCount",
+          "EwTableauxEulerian.bigDescentBottoms"
+        ],
+        "name": "EwTableauxEulerian.bigDesCount.eq_1",
+        "statement": "∀ {n : ℕ} (s : Equiv.Perm (Fin n)), EwTableauxEulerian.bigDesCount s = (EwTableauxEulerian.bigDescentBottoms s).card"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.IsAcyclic",
+          "EwTableauxEulerian.Sanity.c3Ori"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isAcyclic_neg",
+        "statement": "¬EwTableauxEulerian.Sanity.c3Ori.IsAcyclic"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.rtlMaxima",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.rtlMaxima_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.rtlMaxima EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.XSet",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.xSet_pos",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.XSet EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.r23_2_2_perm_word_law_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.colsWithZero",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.colsWithZero_pos",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.EWTableauOn.colsWithZero EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.allZeroRows",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.allZeroRows_neg",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.EWTableauOn.allZeroRows EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.IsBipolar",
+          "EwTableauxEulerian.Sanity.k2Ori",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isBipolar_pos",
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsBipolar ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.chromPoly"
+        ],
+        "name": "EwTableauxEulerian.Sanity.chromPoly_neg",
+        "statement": "Polynomial.eval 1 (EwTableauxEulerian.chromPoly ⊤) ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.YSet",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.ySet_pos",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.YSet EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.IsSource",
+          "EwTableauxEulerian.Sanity.k2Ori",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isSource_pos",
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsSource ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.eulerianNumber"
+        ],
+        "name": "EwTableauxEulerian.Sanity.eulerianNumber_values",
+        "statement": "EwTableauxEulerian.eulerianNumber 3 0 = 1 ∧ EwTableauxEulerian.eulerianNumber 3 1 = 4 ∧ EwTableauxEulerian.eulerianNumber 3 2 = 1 ∧ EwTableauxEulerian.eulerianNumber 4 1 = 11"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4",
+          "EwTableauxEulerian.deleteVertex",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5",
+          "EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1"
+        ],
+        "name": "EwTableauxEulerian.Sanity.deleteVertex_neg",
+        "statement": "¬(EwTableauxEulerian.deleteVertex ⊤ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩).Adj ⟨⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1⟩ ⟨⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
+        "statement": "∃ (m : ℕ) (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (_ : G.edgeFinset.card = m) (_ : G.Connected) (_ : 2 ≤ Fintype.card V) (u : V) (v : V) (_ : G.Adj u v), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.defValues",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.defValues_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.defValues EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.ascentTops",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.ascentTops_neg",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.ascentTops EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.isCell",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isCell_positive",
+        "statement": "EwTableauxEulerian.isCell {⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩} (some ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩) ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.rtlMinima",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.rtlMinima_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.rtlMinima EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.rowsWithOne",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.rowsWithOne_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.EWTableauOn.rowsWithOne EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.fixedPoints",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.fixedPoints_neg",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.fixedPoints (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.IsSink",
+          "EwTableauxEulerian.Sanity.k2Ori",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isSink_neg",
+        "statement": "¬EwTableauxEulerian.Sanity.k2Ori.IsSink ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous",
+        "statement": "∃ (V : Type) (x : Fintype V) (x : DecidableEq V) (G : SimpleGraph V) (x : DecidableRel G.Adj) (_ : G.Connected) (d : V) (t : V) (_ : d ≠ t) (_ : ¬G.Adj d t) (_ : ∃ (w : V), G.Adj d w) (_ : ∀ (w : V), G.Adj d w → G.Adj t w), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.chromPoly"
+        ],
+        "name": "EwTableauxEulerian.Sanity.chromPoly_pos",
+        "statement": "Polynomial.eval 1 (EwTableauxEulerian.chromPoly ⊤) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.EWTableauOn.colsWithZero",
+          "EwTableauxEulerian.Sanity.sampleTabOne",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4"
+        ],
+        "name": "EwTableauxEulerian.Sanity.colsWithZero_neg",
+        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∉ EwTableauxEulerian.EWTableauOn.colsWithZero EwTableauxEulerian.Sanity.sampleTabOne"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous",
+        "statement": "∃ (_n : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.excValues",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3"
+        ],
+        "name": "EwTableauxEulerian.Sanity.excValues_pos",
+        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.excValues EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.IsFoataCut",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm",
+        "statement": "¬EwTableauxEulerian.IsFoataCut (Equiv.refl (Fin 2)) (Equiv.swap ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.isCell",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isCell_negative_row_ge_col",
+        "statement": "¬EwTableauxEulerian.isCell {⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩} (some ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩) ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.IsFoataCut"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isFoataCut_pos",
+        "statement": "EwTableauxEulerian.IsFoataCut (Equiv.refl (Fin 2)) (Equiv.refl (Fin 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.Orientation.IsAcyclic",
+          "EwTableauxEulerian.Sanity.k2Ori"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isAcyclic_pos",
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsAcyclic"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.defValuesOn",
+          "EwTableauxEulerian.Sanity.samplePerm",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.defValuesOn_pos",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.defValuesOn EwTableauxEulerian.Sanity.samplePerm"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EwTableauxEulerian.IsPsiWord",
+          "EwTableauxEulerian.Sanity.sampleTab"
+        ],
+        "name": "EwTableauxEulerian.Sanity.isPsiWord_neg",
+        "statement": "¬EwTableauxEulerian.IsPsiWord EwTableauxEulerian.Sanity.sampleTab (Equiv.refl (Fin 3))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.fixedPoints",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+        ],
+        "name": "EwTableauxEulerian.Sanity.fixedPoints_pos",
+        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.fixedPoints (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "3ada7c4cbdfc858bd295be1bb27c2a9d83da3fbe0d0d5f52f7d2260b4db9538c"
+  },
+  "target": "EwTableauxEulerian",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "EwTableauxEulerian/Sanity.lean",
+  "source_doc": "/work/in/pod/lean/sources/claims.md",
+  "source_files": 8,
+  "sources_sha256": "32208fdd80c162c1eb962000b850de6bd37e65ec2d963563b12ba68feedd9731",
+  "per_file_sha256": {
+    "EwTableauxEulerian.lean": "6214b5423f66771762c495c4b919313aa9c65727c83969e17b0be6d78d1705ed",
+    "EwTableauxEulerian/Conjecture53.lean": "8e7901b158836f01607c06ca86ede71535d158fd95f0b956ddf02d92d89ef48b",
+    "EwTableauxEulerian/Defs.lean": "0c60db3efe16687bedcb43f0a3b36cbd5d988cdbad28e4134a453213d34af987",
+    "EwTableauxEulerian/GreeneZaslavsky.lean": "64ae1ef318f00de09d5fcbbe48e20cc63a43c641942da0ea93334477f9429263",
+    "EwTableauxEulerian/Psi.lean": "56b6ea33c5a619d002d9c35550af61844950ef3a9f74535240e38c4706036d77",
+    "EwTableauxEulerian/Sanity.lean": "2e2b4c6488e9a2b52029ce44898f98669077f3d4d3cea965b4005e0ab6e3174a",
+    "EwTableauxEulerian/SetValuedLaw.lean": "f63558fb7604833303a59a77d57ea6645db9e51ddc8e08a0b7779c309d3debb0",
+    "EwTableauxEulerian/Verify.lean": "e9db8be84f7855b093a621c66d89c585c3d33906753c38fb85709b6fb385a646"
+  },
+  "per_file_code_signatures": {
+    "EwTableauxEulerian.lean": {
+      "code_sha256": "d79d338ea1dd02e98500c8fe54a624d67c79982153b2b9c5fb3e2c67ae0e6acc",
+      "code_lines": 6,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EwTableauxEulerian/Conjecture53.lean": {
+      "code_sha256": "a74281185dd3bdb3e98ceaf5d26fe408f25334b4b497c2dd63db00866c35b996",
+      "code_lines": 1787,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "mod_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "mod_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          888,
+          false,
+          "decl_doc"
+        ],
+        [
+          892,
+          false,
+          "mod_doc"
+        ],
+        [
+          892,
+          false,
+          "decl_doc"
+        ],
+        [
+          894,
+          false,
+          "decl_doc"
+        ],
+        [
+          902,
+          false,
+          "decl_doc"
+        ],
+        [
+          906,
+          false,
+          "decl_doc"
+        ],
+        [
+          941,
+          false,
+          "decl_doc"
+        ],
+        [
+          954,
+          false,
+          "decl_doc"
+        ],
+        [
+          969,
+          false,
+          "decl_doc"
+        ],
+        [
+          980,
+          false,
+          "mod_doc"
+        ],
+        [
+          980,
+          false,
+          "decl_doc"
+        ],
+        [
+          985,
+          false,
+          "decl_doc"
+        ],
+        [
+          1044,
+          false,
+          "decl_doc"
+        ],
+        [
+          1151,
+          false,
+          "decl_doc"
+        ],
+        [
+          1176,
+          false,
+          "decl_doc"
+        ],
+        [
+          1475,
+          false,
+          "decl_doc"
+        ],
+        [
+          1637,
+          false,
+          "decl_doc"
+        ],
+        [
+          1656,
+          false,
+          "decl_doc"
+        ],
+        [
+          1701,
+          false,
+          "decl_doc"
+        ],
+        [
+          1712,
+          false,
+          "decl_doc"
+        ],
+        [
+          1727,
+          false,
+          "mod_doc"
+        ],
+        [
+          1727,
+          false,
+          "decl_doc"
+        ],
+        [
+          1736,
+          false,
+          "decl_doc"
+        ],
+        [
+          1771,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EwTableauxEulerian/Defs.lean": {
+      "code_sha256": "35a9ad15825341eda752978fee57c80fefdd8f3a9f6378d89bd4d93c99eee7ac",
+      "code_lines": 1161,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "mod_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ],
+        [
+          554,
+          false,
+          "mod_doc"
+        ],
+        [
+          554,
+          false,
+          "decl_doc"
+        ],
+        [
+          574,
+          false,
+          "decl_doc"
+        ],
+        [
+          745,
+          false,
+          "decl_doc"
+        ],
+        [
+          1001,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EwTableauxEulerian/GreeneZaslavsky.lean": {
+      "code_sha256": "89b371c75fea5e4b2d12cf8ce3de8f6d2481b2b074023605c6ff6ee3ff3686ed",
+      "code_lines": 2487,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "mod_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          524,
+          false,
+          "decl_doc"
+        ],
+        [
+          577,
+          false,
+          "mod_doc"
+        ],
+        [
+          1108,
+          false,
+          "decl_doc"
+        ],
+        [
+          1809,
+          false,
+          "mod_doc"
+        ],
+        [
+          2107,
+          false,
+          "decl_doc"
+        ],
+        [
+          2295,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EwTableauxEulerian/Psi.lean": {
+      "code_sha256": "6b298962e89896b2b3620ccedbf744a283d2fbb6db8c1aafea4d54ad5dc76e34",
+      "code_lines": 1493,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "mod_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "mod_doc"
+        ],
+        [
+          505,
+          false,
+          "decl_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          537,
+          false,
+          "mod_doc"
+        ],
+        [
+          772,
+          false,
+          "decl_doc"
+        ],
+        [
+          806,
+          false,
+          "decl_doc"
+        ],
+        [
+          828,
+          false,
+          "mod_doc"
+        ],
+        [
+          828,
+          false,
+          "decl_doc"
+        ],
+        [
+          1338,
+          false,
+          "decl_doc"
+        ],
+        [
+          1343,
+          false,
+          "decl_doc"
+        ],
+        [
+          1345,
+          false,
+          "decl_doc"
+        ],
+        [
+          1348,
+          false,
+          "decl_doc"
+        ],
+        [
+          1352,
+          false,
+          "mod_doc"
+        ],
+        [
+          1352,
+          false,
+          "decl_doc"
+        ],
+        [
+          1410,
+          false,
+          "decl_doc"
+        ],
+        [
+          1421,
+          false,
+          "decl_doc"
+        ],
+        [
+          1440,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EwTableauxEulerian/Sanity.lean": {
+      "code_sha256": "04fb28f42fbcc94d43405b7fe0047722d2bd18c1eb41c82c40b52ad294f40998",
+      "code_lines": 419,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "mod_doc"
+        ],
+        [
+          322,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EwTableauxEulerian/SetValuedLaw.lean": {
+      "code_sha256": "eb248c1770c10b04cf74b0eb24aa7e3fbdcd1ad7782d9e43402c8aebc91beeaa",
+      "code_lines": 2992,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "mod_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          1027,
+          false,
+          "mod_doc"
+        ],
+        [
+          1027,
+          false,
+          "decl_doc"
+        ],
+        [
+          1053,
+          false,
+          "decl_doc"
+        ],
+        [
+          1109,
+          false,
+          "decl_doc"
+        ],
+        [
+          1128,
+          false,
+          "decl_doc"
+        ],
+        [
+          1202,
+          false,
+          "decl_doc"
+        ],
+        [
+          1279,
+          false,
+          "decl_doc"
+        ],
+        [
+          1422,
+          false,
+          "decl_doc"
+        ],
+        [
+          1431,
+          false,
+          "decl_doc"
+        ],
+        [
+          1469,
+          false,
+          "decl_doc"
+        ],
+        [
+          1471,
+          false,
+          "decl_doc"
+        ],
+        [
+          1526,
+          false,
+          "decl_doc"
+        ],
+        [
+          1832,
+          false,
+          "mod_doc"
+        ],
+        [
+          1832,
+          false,
+          "decl_doc"
+        ],
+        [
+          1834,
+          false,
+          "decl_doc"
+        ],
+        [
+          1863,
+          false,
+          "decl_doc"
+        ],
+        [
+          1937,
+          false,
+          "decl_doc"
+        ],
+        [
+          2012,
+          false,
+          "decl_doc"
+        ],
+        [
+          2354,
+          false,
+          "decl_doc"
+        ],
+        [
+          2372,
+          false,
+          "decl_doc"
+        ],
+        [
+          2665,
+          false,
+          "decl_doc"
+        ],
+        [
+          2853,
+          false,
+          "mod_doc"
+        ],
+        [
+          2853,
+          false,
+          "decl_doc"
+        ],
+        [
+          2867,
+          false,
+          "decl_doc"
+        ],
+        [
+          2913,
+          false,
+          "decl_doc"
+        ],
+        [
+          2930,
+          false,
+          "mod_doc"
+        ],
+        [
+          2954,
+          false,
+          "decl_doc"
+        ],
+        [
+          2970,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EwTableauxEulerian/Verify.lean": {
+      "code_sha256": "4bf15b9a2d0091527227a99bfb3d088d172553a6a374bc6792e604a9d8483325",
+      "code_lines": 165,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "a41bbf4ebea653b4414997b7545a993aea9fb399f958009e2e7f68d13c06edcd"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "EwTableauxEulerian.Sanity.eulerianNumber_values",
+      "EwTableauxEulerian.Sanity.eulerianNumber_neg",
+      "EwTableauxEulerian.Sanity.isCell_positive",
+      "EwTableauxEulerian.Sanity.isCell_negative_row_ge_col",
+      "EwTableauxEulerian.Sanity.rowLt_none_some",
+      "EwTableauxEulerian.Sanity.rowLt_not_some_none",
+      "EwTableauxEulerian.Sanity.card_ewTableau_concrete",
+      "EwTableauxEulerian.Sanity.card_ewTableau_neg",
+      "EwTableauxEulerian.Sanity.card_ewTableauOn_pos",
+      "EwTableauxEulerian.Sanity.card_ewTableauOn_neg",
+      "EwTableauxEulerian.Sanity.cols_pos",
+      "EwTableauxEulerian.Sanity.cols_neg",
+      "EwTableauxEulerian.Sanity.colsWithZero_pos",
+      "EwTableauxEulerian.Sanity.colsWithZero_neg",
+      "EwTableauxEulerian.Sanity.xSet_pos",
+      "EwTableauxEulerian.Sanity.xSet_neg",
+      "EwTableauxEulerian.Sanity.allOneCols_pos",
+      "EwTableauxEulerian.Sanity.allOneCols_neg",
+      "EwTableauxEulerian.Sanity.rowsWithOne_pos",
+      "EwTableauxEulerian.Sanity.rowsWithOne_neg",
+      "EwTableauxEulerian.Sanity.ySet_pos",
+      "EwTableauxEulerian.Sanity.ySet_neg",
+      "EwTableauxEulerian.Sanity.allZeroRows_pos",
+      "EwTableauxEulerian.Sanity.allZeroRows_neg",
+      "EwTableauxEulerian.Sanity.descentBottoms_pos",
+      "EwTableauxEulerian.Sanity.descentBottoms_neg",
+      "EwTableauxEulerian.Sanity.ascentTops_pos",
+      "EwTableauxEulerian.Sanity.ascentTops_neg",
+      "EwTableauxEulerian.Sanity.ascCount_pos",
+      "EwTableauxEulerian.Sanity.ascCount_neg",
+      "EwTableauxEulerian.Sanity.bigDescentBottoms_pos",
+      "EwTableauxEulerian.Sanity.bigDescentBottoms_neg",
+      "EwTableauxEulerian.Sanity.bigDesCount_pos",
+      "EwTableauxEulerian.Sanity.bigDesCount_neg",
+      "EwTableauxEulerian.Sanity.rtlMinima_pos",
+      "EwTableauxEulerian.Sanity.rtlMinima_neg",
+      "EwTableauxEulerian.Sanity.rtlMaxima_pos",
+      "EwTableauxEulerian.Sanity.rtlMaxima_neg",
+      "EwTableauxEulerian.Sanity.defValues_pos",
+      "EwTableauxEulerian.Sanity.defValues_neg",
+      "EwTableauxEulerian.Sanity.defValuesOn_pos",
+      "EwTableauxEulerian.Sanity.defValuesOn_neg",
+      "EwTableauxEulerian.Sanity.excValues_pos",
+      "EwTableauxEulerian.Sanity.excValues_neg",
+      "EwTableauxEulerian.Sanity.excValuesOn_pos",
+      "EwTableauxEulerian.Sanity.excValuesOn_neg",
+      "EwTableauxEulerian.Sanity.fixedPoints_pos",
+      "EwTableauxEulerian.Sanity.fixedPoints_neg",
+      "EwTableauxEulerian.Sanity.fixedPointsOn_pos",
+      "EwTableauxEulerian.Sanity.fixedPointsOn_neg",
+      "EwTableauxEulerian.Sanity.isPsiWord_pos",
+      "EwTableauxEulerian.Sanity.isPsiWord_neg",
+      "EwTableauxEulerian.Sanity.isFoataCut_pos",
+      "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm",
+      "EwTableauxEulerian.Sanity.orientation_pos",
+      "EwTableauxEulerian.Sanity.orientation_neg",
+      "EwTableauxEulerian.Sanity.reachable_pos",
+      "EwTableauxEulerian.Sanity.reachable_neg",
+      "EwTableauxEulerian.Sanity.isAcyclic_pos",
+      "EwTableauxEulerian.Sanity.isAcyclic_neg",
+      "EwTableauxEulerian.Sanity.isSource_pos",
+      "EwTableauxEulerian.Sanity.isSource_neg",
+      "EwTableauxEulerian.Sanity.isSink_pos",
+      "EwTableauxEulerian.Sanity.isSink_neg",
+      "EwTableauxEulerian.Sanity.isBipolar_pos",
+      "EwTableauxEulerian.Sanity.isBipolar_neg",
+      "EwTableauxEulerian.Sanity.chromPoly_pos",
+      "EwTableauxEulerian.Sanity.chromPoly_neg",
+      "EwTableauxEulerian.Sanity.betaInv_pos",
+      "EwTableauxEulerian.Sanity.betaInv_neg",
+      "EwTableauxEulerian.Sanity.bipolarCount_pos",
+      "EwTableauxEulerian.Sanity.bipolarCount_neg",
+      "EwTableauxEulerian.Sanity.deleteVertex_pos",
+      "EwTableauxEulerian.Sanity.deleteVertex_neg",
+      "EwTableauxEulerian.Sanity.r23_2_2_n3_strict_positive",
+      "EwTableauxEulerian.Sanity.card_ewTableau_nonvacuous",
+      "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
+      "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
+      "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous",
+      "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous",
+      "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
+      "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous",
+      "EwTableauxEulerian.Sanity.ew_derangement_count_eq_perm_nonvacuous",
+      "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
+      "EwTableauxEulerian.Sanity.r23_2_2_set_valued_law_nonvacuous",
+      "EwTableauxEulerian.Sanity.r23_2_2_count_law_nonvacuous",
+      "EwTableauxEulerian.Sanity.r23_2_2_perm_word_law_nonvacuous",
+      "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
+      "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 14,
+    "positive_tests": 56,
+    "negative_tests": 19,
+    "errors": []
+  },
+  "blind_spec": null
+}

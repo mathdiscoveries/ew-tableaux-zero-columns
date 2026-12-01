@@ -1,0 +1,191 @@
+{
+  "schema_version": 2,
+  "target": "EwTableauxEulerian",
+  "sources_sha256": "32208fdd80c162c1eb962000b850de6bd37e65ec2d963563b12ba68feedd9731",
+  "packet_sha256": "3ada7c4cbdfc858bd295be1bb27c2a9d83da3fbe0d0d5f52f7d2260b4db9538c",
+  "first_reading_sha256": "8be9a2c1997706693f972f7ebc4a7a2eb63f53af9ee081a6d6506433baf66c59",
+  "spec_author": {
+    "model": "antigravity-gemini",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "8be9a2c1997706693f972f7ebc4a7a2eb63f53af9ee081a6d6506433baf66c59"
+    }
+  ],
+  "scope": "Pure-kernel Lean 4 + Mathlib formalization of all 14 compared theorems of EwTableauxEulerian (Challenge.lean / Solution.lean / comparator.json): 14 of 14 statement-exact, covering 4 of 4 main results (C3 conjecture53_all_n, C5 ew_three_sets_bijection, C10 r23_2_2_set_valued_law, C11 r23_2_2_count_law) and 4 of 4 abstract claims (C3, C5, C10, C13 greene_zaslavsky_unique_source_sink); 0 sorry outside Challenge.lean theorem bodies, 0 native_decide, 0 external hypotheses, axioms within {propext, Classical.choice, Quot.sound}; Verify.lean prints axioms for 163 of 163 public theorems.",
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": false,
+      "informal_statement": "For every integer n >= 0, the total number of EW-tableaux of size n equals n!.",
+      "lean_theorem": "EwTableauxEulerian.card_ewTableau",
+      "lean_statement_sha256": "e89c8a60e61d2133a8e2c7a16a5de642ca31fd2f19dcade86a9be8e78754868a",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.card_ewTableau_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading (\"for every n, including 0, the number of EW tableaux on Fin n is n!\") matches C1 clause by clause. Lean: Fintype.card (EWTableau n) = n.factorial for all n : Nat. The structure fixes the top row to 1 off R, demands a 0 in every non-top row, forbids both diagonal 2x2 rectangle patterns, and normalizes every non-cell entry to 0, so the count is of genuine (R, filling) pairs with no junk multiplicity; this matches Definition 1 of the source and the claims.md encoding (Fin n labels 0..n-1, top row none, cell (r, c) iff r in R, c not in R, r < c). The auditor's brute-force mirror gives 1, 1, 2, 6, 24, 120, 720 for n = 0..6."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": false,
+      "informal_statement": "For all integers n, k >= 0, the number of permutations tau of [n] with |Exc(tau)| = k equals the Eulerian number A(n, k).",
+      "lean_theorem": "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber",
+      "lean_statement_sha256": "5fd0da0189bd63013943d9dad0c1578d387260639910656d5d7e9535f9bc951c",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C2: for all n, k (no restriction), |{tau in S_n : |Exc(tau)| = k}| = eulerianNumber n k, with Exc the excedance VALUE set {y : tau^-1(y) < y} exactly as claims.md defines it. This theorem pins eulerianNumber to the true Eulerian numbers for every n, k, so the truncating-subtraction footgun cannot reach C3. Exact."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "For every integer n >= 1 and every integer k >= 0, the number of EW-tableaux T of size n with exactly k columns containing a 0, that is, with |X(T)| = k, equals the Eulerian number A(n, k).",
+      "lean_theorem": "EwTableauxEulerian.conjecture53_all_n",
+      "lean_statement_sha256": "d63171fe21a0376af967d0f23e6e721e19402976c1da329690611d64a34ceee2",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C3: for n >= 1 (hypothesis _hn : 1 <= n) and every k : Nat, the number of T : EWTableau n with |colsWithZero T| = k equals eulerianNumber n k. colsWithZero is X(T), the columns CONTAINING a 0 (Phase 1 flagged the naming trap; claims.md defines X(T) the same way, and no column is all-0 because the top cell is 1). Index shift [n] -> Fin n is order-preserving and the statement is order-only. Exact; brute force agrees for n <= 6."
+    },
+    {
+      "claim_id": "C4",
+      "is_main": false,
+      "informal_statement": "For all integers n, k >= 0, the number of EW-tableaux T of size n with |X(T)| = k equals the number of permutations tau of [n] with exactly k indices x such that x < tau(x).",
+      "lean_theorem": "EwTableauxEulerian.conjecture53_eq_excCount",
+      "lean_statement_sha256": "902d18318882a1d4979a6c9e781eb4ef9d6657575b626e8640c902bce5bdde8a",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C4: the permutation side counts the POSITION set {x : x < tau x}, exactly the claims.md wording \"exactly k indices x such that x < tau(x)\"; n, k unrestricted (n = 0 included). Exact."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "For every integer n >= 0, there exist bijections Psi and tau = F o Psi from EW-tableaux of size n onto permutations of [n] such that for every EW-tableau T of size n, Psi(T) satisfies the row-descent and cell-order rule of the Selig-Smith-Steingrimsson word, tau(T) is obtained from Psi(T) by cutting after each right-to-left minimum into cycles, the non-top row labels of T equal Def(tau(T)), the zero-column labels X(T) equal Exc(tau(T)), and the all-1 column labels Z(T) equal Fix(tau(T)).",
+      "lean_theorem": "EwTableauxEulerian.ew_three_sets_bijection",
+      "lean_statement_sha256": "a85d5cbf82ec18d6fc9999efc104950bc7b5751cc6ef6ac294b1b7de1de1c588",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C5: there exist bijections psi, tau : EWTableau n ~= Perm (Fin n) with IsPsiWord T (psi T) (rows = descent bottoms of the word; cell (r, c) is 1 iff r precedes c), IsFoataCut (psi T) (tau T) (cut after each right-to-left minimum, each block a cycle), R = Def(tau T), X(T) = Exc(tau T), Z(T) = Fix(tau T). Adversarial check of the relational encoding: IsPsiWord T pi determines T from pi (rows, cell entries, zero off-cell entries), so with psi surjective any word satisfying the rule for T equals psi T; psi is therefore forced to be the SSS word map Psi, which satisfies the rule by the source lemmas. IsFoataCut forces s to be the block start, so tau = F o Psi. Brute force n <= 6: exactly one rule word per tableau, both maps bijective, all three set identities hold. Exact."
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "For all integers n, r, c >= 0, the number of EW-tableaux T of size n with |R(T)| = r and |X(T)| = c equals the number of permutations tau of [n] with |Def(tau)| = r and |Exc(tau)| = c.",
+      "lean_theorem": "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
+      "lean_statement_sha256": "cbee314810fafc9a686f5554c95b29eae5ef39c64e7ae9cf9a4825c2bd5e615e",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C6: for all n, r, c, the number of T with |R(T)| = r and |X(T)| = c equals the number of tau with |Def(tau)| = r and |Exc(tau)| = c, with Def and Exc as the value sets of claims.md. Exact; brute force agrees for n <= 6."
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "For all integers n, r, c >= 0, the number of EW-tableaux T of size n with |R(T)| = r and |X(T)| = c equals the number with |R(T)| = c and |X(T)| = r.",
+      "lean_theorem": "EwTableauxEulerian.ew_joint_row_col0_symm",
+      "lean_statement_sha256": "0dc3bf2a4bdddfddbf96c38284f4f76c56160c15db2c1435a495b35c20d9f952",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C7: card{T : |R| = r, |X| = c} = card{T : |R| = c, |X| = r} for all n, r, c; counts only, no involution claimed (claims.md claims none). Exact."
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "On any finite totally ordered label set alpha and any subset R of alpha, the number of EW-tableaux on alpha with non-top row set R and no all-1 columns equals the number of derangements tau of alpha with Def(tau) = R and Fix(tau) = empty.",
+      "lean_theorem": "EwTableauxEulerian.ew_derangement_count_eq_perm",
+      "lean_statement_sha256": "1219ace60016ff3fc9d81191410d37703bc9416fa1184b346c226cac517e805e",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_derangement_count_eq_perm_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C8: any finite linear order alpha (universe polymorphic) and any R subset of alpha; tableaux with nonTopRows = R and allOneCols = empty versus permutations with defValuesOn = R and fixedPointsOn = empty (derangements). A column with no labelled-row cell counts as all-1, consistent with claims.md Z(T) = C \\ X(T). Exact; brute force agrees on Fin n for n <= 6."
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "Let T be an EW-tableau on a finite totally ordered set of labels. If z is an all-1 column label in Z(T) and w is an all-0 non-top row label in W(T), then z < w.",
+      "lean_theorem": "EwTableauxEulerian.ew_sources_ordered",
+      "lean_statement_sha256": "e00920d768d55825db46677d4851970776d7a582afd20030c060335f5807c4fb",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C9: for any EW-tableau on a finite linear order, z in allOneCols (Z(T)) and w in allZeroRows (W(T)) imply z < w. Hypotheses are satisfiable (Sanity witness uses sampleTab with z = 0, w = 1). Exact."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": true,
+      "informal_statement": "For every integer n >= 1 and all disjoint subsets A and B of [n], the number of EW-tableaux T of size n with X(T) = A and Y(T) = B equals the number of permutations s of [n] whose set of ascent tops is A and whose set of big-descent bottoms is B.",
+      "lean_theorem": "EwTableauxEulerian.r23_2_2_set_valued_law",
+      "lean_statement_sha256": "977df372cdf108c9c6875fbd76ba788dadee22a091edda880cf9b03ce897cee6",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.r23_2_2_set_valued_law_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C10: n >= 1, Disjoint A B, card{T : XSet T = A and YSet T = B} = card{s : ascentTops s = A and bigDescentBottoms s = B}. XSet/YSet are X(T)/Y(T); big descent b.val + 2 <= (pi i).val is the claims.md pi(i) >= pi(i+1) + 2 and is invariant under the order-preserving shift [n] -> Fin n. The disjointness hypothesis is in claims.md and only removes cases where both sides are 0. Exact; brute force agrees on every (A, B) for n <= 6."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": true,
+      "informal_statement": "For every integer n >= 1 and all integers j, k >= 0, the number of EW-tableaux T of size n with |X(T)| = j and |Y(T)| = k equals the number of permutations of [n] with j ascents and k big descents.",
+      "lean_theorem": "EwTableauxEulerian.r23_2_2_count_law",
+      "lean_statement_sha256": "4f0db0767ead863bc70e935a14d545981c746ef57faae47eef3f472d3517b15a",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.r23_2_2_count_law_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C11: n >= 1, all j, k; ascCount = |ascentTops| = number of ascents and bigDesCount = |bigDescentBottoms| = number of big descents (distinct positions give distinct bottom values). Exact; brute force agrees for n <= 6."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "For every integer n >= 1 and all disjoint subsets A and B of [n], the number of permutations pi of [n] with [n] \\ (DB(pi) u RLmin(pi)) = A and DB(pi) \\ RLmax(pi) = B equals the number of permutations s of [n] with ascent tops A and big-descent bottoms B.",
+      "lean_theorem": "EwTableauxEulerian.r23_2_2_perm_word_law",
+      "lean_statement_sha256": "57ad1af1dd1bd6c77a81dd3c7cfb044cdbd418c5a10e1793904244446a790982",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.r23_2_2_perm_word_law_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C12: n >= 1, Disjoint A B, univ \\ (DB(pi) u RLmin(pi)) = A and DB(pi) \\ RLmax(pi) = B versus ascent tops A and big-descent bottoms B; set expressions are literally those of claims.md, with value-set definitions of DB, RLmin, RLmax. Exact; brute force agrees for n <= 6."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "For every natural number m, every connected finite simple graph G with m edges and at least 2 vertices, and any adjacent vertices u and v of G, the number U(G; u, v) of acyclic orientations of G with unique source u and unique sink v equals b(G) = (-1)^|V(G)| chi'_G(1).",
+      "lean_theorem": "EwTableauxEulerian.greene_zaslavsky_unique_source_sink",
+      "lean_statement_sha256": "061bb59bb0c841c9f56828133776f3c5572cb342635a0f5c57818cb701dd8dd2",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C13: for every m, every finite V, every G with |E(G)| = m, connected, |V| >= 2, and every adjacent u, v, (bipolarCount G u v : Int) = betaInv G. The free m mirrors the claims.md wording; |V| >= 2 is redundant given Adj u v. IsBipolar uses \"IsSource x iff x = u\" and \"IsSink x iff x = v\", so source and sink uniqueness are exact; acyclicity is TransGen-irreflexivity. betaInv = (-1)^|V| chi'(1) with chi the Whitney expansion. Brute force agrees on all connected graphs with <= 5 vertices."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "Let G be a connected finite simple graph and let d != t be non-adjacent vertices such that d has at least one neighbour and every neighbour of d is a neighbour of t. Then U(G; d, t) = b(G) + b(G - d), where G - d is G with vertex d deleted.",
+      "lean_theorem": "EwTableauxEulerian.unique_source_sink_nonadj_dom",
+      "lean_statement_sha256": "cdd2efad6e91db89e861fd3f8a0b1b8eaa21598c37b5a2b4ad80d612b4b0b2c1",
+      "nonvacuous_witness": "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Phase 1 reading matches C14: G connected, d != t, not Adj d t, d has a neighbour, N(d) subset of N(t); (bipolarCount G d t : Int) = betaInv G + betaInv (deleteVertex G d), with deleteVertex the induced subgraph on V \\ {d}. Under these hypotheses G - d is connected (any path through d reroutes through t), so b(G - d) is a genuine beta invariant and the |V|-based sign convention is harmless. Exact; brute force agrees on all connected graphs with <= 5 vertices."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "EwTableauxEulerian.eulerianNumber",
+      "justification": "The only subtraction is (m - k) in A(m+1, k+1) = (k+2) A(m, k+1) + (m - k) A(m, k). Truncation fires only when k > m, and there A(m, k) = 0 (A(0, k) = 0 for k >= 1; inductively A(m, k) = 0 for k >= m >= 1), so the truncated product equals the true integer product 0; at k = m the coefficient is exactly 0 with no truncation. claims.md documents the truncation. Independently, the kernel-proved C2 (card_perm_excCount_eq_eulerianNumber) pins eulerianNumber n k to the number of permutations of [n] with k excedances for every n, k, so no definition quirk can affect C3. Sanity tests check A(3, 0..2) = 1, 4, 1, A(4, 1) = 11 and A(3, 3) != 1; the auditor's literal mirror of the recurrence equals the standard Eulerian numbers for n <= 12, k <= 15."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "EwTableauxEulerian.chromPoly",
+      "justification": "Nat.card returns its junk value 0 only on infinite types. Here it is applied to the ConnectedComponent type of SimpleGraph.fromEdgeSet S on the vertex type V under [Fintype V]; that type is a quotient of the finite V, hence Finite, and Nat.card equals the true number c(S) of components of the spanning subgraph (V, S). chromPoly is therefore exactly Whitney's sum over S of (-1)^|S| X^c(S). Every use has V nonempty (C13: |V| >= 2; C14: d, t in V, and t in V \\ {d}). Junk would be detectable: with c(S) = 0, chi(K2) would be 0 and betaInv K2 = 0, contradicting the Sanity tests chromPoly(K2)(1) = 0 and betaInv K2 = 1 and the kernel-proved C13 instance bipolarCount K2 = 1. The auditor's Python mirror of the Whitney expansion reproduces C13 and C14 on all connected graphs with at most 5 vertices."
+    }
+  ]
+}

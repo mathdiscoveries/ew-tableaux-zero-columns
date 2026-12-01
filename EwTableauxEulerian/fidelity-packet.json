@@ -1,0 +1,510 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.EWTableau",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => EwTableauxEulerian.EWTableauOn (Fin n)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "nonTopRows",
+              "type": "Finset α"
+            },
+            {
+              "binder": "explicit",
+              "name": "entry",
+              "type": "Option α → α → Fin 2"
+            },
+            {
+              "binder": "explicit",
+              "name": "top_row_ones",
+              "type": "∀ c ∉ nonTopRows, entry none c = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "nonTop_row_has_zero",
+              "type": "∀ r ∈ nonTopRows, ∃ c ∉ nonTopRows, r < c ∧ entry (some r) c = 0"
+            },
+            {
+              "binder": "explicit",
+              "name": "no_forbidden_rect",
+              "type": "∀ (r₁ r₂ : Option α) (c₁ c₂ : α), EwTableauxEulerian.isCell nonTopRows r₁ c₁ → EwTableauxEulerian.isCell nonTopRows r₁ c₂ → EwTableauxEulerian.isCell nonTopRows r₂ c₁ → EwTableauxEulerian.isCell nonTopRows r₂ c₂ → EwTableauxEulerian.rowLt r₁ r₂ → c₁ < c₂ → ¬(entry r₁ c₁ = 0 ∧ entry r₂ c₂ = 0 ∧ entry r₁ c₂ = 1 ∧ entry r₂ c₁ = 1 ∨ entry r₁ c₁ = 1 ∧ entry r₂ c₂ = 1 ∧ entry r₁ c₂ = 0 ∧ entry r₂ c₁ = 0)"
+            },
+            {
+              "binder": "explicit",
+              "name": "entry_default",
+              "type": "∀ (r : Option α) (c : α), ¬EwTableauxEulerian.isCell nonTopRows r c → entry r c = 0"
+            }
+          ],
+          "name": "EwTableauxEulerian.EWTableauOn.mk",
+          "type": "{α : Type u_1} →\n  [inst : Fintype α] →\n    [inst_1 : LinearOrder α] →\n      (nonTopRows : Finset α) →\n        (entry : Option α → α → Fin 2) →\n          (∀ c ∉ nonTopRows, entry none c = 1) →\n            (∀ r ∈ nonTopRows, ∃ c ∉ nonTopRows, r < c ∧ entry (some r) c = 0) →\n              (∀ (r₁ r₂ : Option α) (c₁ c₂ : α),\n                  EwTableauxEulerian.isCell nonTopRows r₁ c₁ →\n                    EwTableauxEulerian.isCell nonTopRows r₁ c₂ →\n                      EwTableauxEulerian.isCell nonTopRows r₂ c₁ →\n                        EwTableauxEulerian.isCell nonTopRows r₂ c₂ →\n                          EwTableauxEulerian.rowLt r₁ r₂ →\n                            c₁ < c₂ →\n                              ¬(entry r₁ c₁ = 0 ∧ entry r₂ c₂ = 0 ∧ entry r₁ c₂ = 1 ∧ entry r₂ c₁ = 1 ∨\n                                  entry r₁ c₁ = 1 ∧ entry r₂ c₂ = 1 ∧ entry r₁ c₂ = 0 ∧ entry r₂ c₁ = 0)) →\n                (∀ (r : Option α) (c : α), ¬EwTableauxEulerian.isCell nonTopRows r c → entry r c = 0) →\n                  EwTableauxEulerian.EWTableauOn α"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "nonTopRows",
+          "projection": "EwTableauxEulerian.EWTableauOn.nonTopRows",
+          "type": "Finset α"
+        },
+        {
+          "binder": "explicit",
+          "name": "entry",
+          "projection": "EwTableauxEulerian.EWTableauOn.entry",
+          "type": "Option α → α → Fin 2"
+        },
+        {
+          "binder": "explicit",
+          "name": "top_row_ones",
+          "projection": "EwTableauxEulerian.EWTableauOn.top_row_ones",
+          "type": "∀ c ∉ nonTopRows, entry none c = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "nonTop_row_has_zero",
+          "projection": "EwTableauxEulerian.EWTableauOn.nonTop_row_has_zero",
+          "type": "∀ r ∈ nonTopRows, ∃ c ∉ nonTopRows, r < c ∧ entry (some r) c = 0"
+        },
+        {
+          "binder": "explicit",
+          "name": "no_forbidden_rect",
+          "projection": "EwTableauxEulerian.EWTableauOn.no_forbidden_rect",
+          "type": "∀ (r₁ r₂ : Option α) (c₁ c₂ : α), EwTableauxEulerian.isCell nonTopRows r₁ c₁ → EwTableauxEulerian.isCell nonTopRows r₁ c₂ → EwTableauxEulerian.isCell nonTopRows r₂ c₁ → EwTableauxEulerian.isCell nonTopRows r₂ c₂ → EwTableauxEulerian.rowLt r₁ r₂ → c₁ < c₂ → ¬(entry r₁ c₁ = 0 ∧ entry r₂ c₂ = 0 ∧ entry r₁ c₂ = 1 ∧ entry r₂ c₁ = 1 ∨ entry r₁ c₁ = 1 ∧ entry r₂ c₂ = 1 ∧ entry r₁ c₂ = 0 ∧ entry r₂ c₁ = 0)"
+        },
+        {
+          "binder": "explicit",
+          "name": "entry_default",
+          "projection": "EwTableauxEulerian.EWTableauOn.entry_default",
+          "type": "∀ (r : Option α) (c : α), ¬EwTableauxEulerian.isCell nonTopRows r c → entry r c = 0"
+        }
+      ],
+      "kind": "structure",
+      "name": "EwTableauxEulerian.EWTableauOn",
+      "type": "(α : Type u_1) → [Fintype α] → [LinearOrder α] → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.EWTableauOn.allOneCols",
+      "type": "{α : Type u_1} → [inst : Fintype α] → [inst_1 : LinearOrder α] → EwTableauxEulerian.EWTableauOn α → Finset α",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) =>\n  {c ∈ T.cols | ∀ r ∈ T.nonTopRows, r < c → T.entry (some r) c = 1}"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.EWTableauOn.allZeroRows",
+      "type": "{α : Type u_1} → [inst : Fintype α] → [inst_1 : LinearOrder α] → EwTableauxEulerian.EWTableauOn α → Finset α",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) =>\n  {r ∈ T.nonTopRows | ∀ c ∈ T.cols, r < c → T.entry (some r) c = 0}"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.EWTableauOn.cols",
+      "type": "{α : Type u_1} → [inst : Fintype α] → [inst_1 : LinearOrder α] → EwTableauxEulerian.EWTableauOn α → Finset α",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) => T.nonTopRowsᶜ"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.EWTableauOn.colsWithZero",
+      "type": "{α : Type u_1} → [inst : Fintype α] → [inst_1 : LinearOrder α] → EwTableauxEulerian.EWTableauOn α → Finset α",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) =>\n  {c ∈ T.cols | ∃ r ∈ T.nonTopRows, r < c ∧ T.entry (some r) c = 0}"
+    },
+    {
+      "equations": [
+        {
+          "name": "EwTableauxEulerian.EWTableauOn.instFintype.eq_1",
+          "statement": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α],\n  EwTableauxEulerian.EWTableauOn.instFintype =\n    Fintype.ofEquiv { p : Finset α × (Option α → α → Fin 2) // (∀ c ∉ p.1, p.2 none c = 1) ∧ (∀ r ∈ p.1, ∃ c ∉ p.1, r < c ∧ p.2 (some r) c = 0) ∧ (∀ (r₁ r₂ : Option α) (c₁ c₂ : α), EwTableauxEulerian.isCell p.1 r₁ c₁ → EwTableauxEulerian.isCell p.1 r₁ c₂ → EwTableauxEulerian.isCell p.1 r₂ c₁ → EwTableauxEulerian.isCell p.1 r₂ c₂ → EwTableauxEulerian.rowLt r₁ r₂ → c₁ < c₂ → ¬(p.2 r₁ c₁ = 0 ∧ p.2 r₂ c₂ = 0 ∧ p.2 r₁ c₂ = 1 ∧ p.2 r₂ c₁ = 1 ∨ p.2 r₁ c₁ = 1 ∧ p.2 r₂ c₂ = 1 ∧ p.2 r₁ c₂ = 0 ∧ p.2 r₂ c₁ = 0)) ∧ ∀ (r : Option α) (c : α), ¬EwTableauxEulerian.isCell p.1 r c → p.2 r c = 0 }\n      {\n        toFun := fun (x : { p : Finset α × (Option α → α → Fin 2) // (∀ c ∉ p.1, p.2 none c = 1) ∧ (∀ r ∈ p.1, ∃ c ∉ p.1, r < c ∧ p.2 (some r) c = 0) ∧ (∀ (r₁ r₂ : Option α) (c₁ c₂ : α), EwTableauxEulerian.isCell p.1 r₁ c₁ → EwTableauxEulerian.isCell p.1 r₁ c₂ → EwTableauxEulerian.isCell p.1 r₂ c₁ → EwTableauxEulerian.isCell p.1 r₂ c₂ → EwTableauxEulerian.rowLt r₁ r₂ → c₁ < c₂ → ¬(p.2 r₁ c₁ = 0 ∧ p.2 r₂ c₂ = 0 ∧ p.2 r₁ c₂ = 1 ∧ p.2 r₂ c₁ = 1 ∨ p.2 r₁ c₁ = 1 ∧ p.2 r₂ c₂ = 1 ∧ p.2 r₁ c₂ = 0 ∧ p.2 r₂ c₁ = 0)) ∧ ∀ (r : Option α) (c : α), ¬EwTableauxEulerian.isCell p.1 r c → p.2 r c = 0 }) =>\n          match x with\n          | ⟨(R, e), ⋯⟩ => { nonTopRows := R, entry := e, top_row_ones := h1, nonTop_row_has_zero := h2, no_forbidden_rect := h3, entry_default := h4 },\n        invFun := fun (T : EwTableauxEulerian.EWTableauOn α) => ⟨(T.nonTopRows, T.entry), ⋯⟩, left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "EwTableauxEulerian.EWTableauOn.instFintype",
+      "type": "{α : Type u_1} → [inst : Fintype α] → [inst_1 : LinearOrder α] → Fintype (EwTableauxEulerian.EWTableauOn α)",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] =>\n  Fintype.ofEquiv\n    { p : Finset α × (Option α → α → Fin 2) //\n      (∀ c ∉ p.1, p.2 none c = 1) ∧\n        (∀ r ∈ p.1, ∃ c ∉ p.1, r < c ∧ p.2 (some r) c = 0) ∧\n          (∀ (r₁ r₂ : Option α) (c₁ c₂ : α),\n              EwTableauxEulerian.isCell p.1 r₁ c₁ →\n                EwTableauxEulerian.isCell p.1 r₁ c₂ →\n                  EwTableauxEulerian.isCell p.1 r₂ c₁ →\n                    EwTableauxEulerian.isCell p.1 r₂ c₂ →\n                      EwTableauxEulerian.rowLt r₁ r₂ →\n                        c₁ < c₂ →\n                          ¬(p.2 r₁ c₁ = 0 ∧ p.2 r₂ c₂ = 0 ∧ p.2 r₁ c₂ = 1 ∧ p.2 r₂ c₁ = 1 ∨\n                              p.2 r₁ c₁ = 1 ∧ p.2 r₂ c₂ = 1 ∧ p.2 r₁ c₂ = 0 ∧ p.2 r₂ c₁ = 0)) ∧\n            ∀ (r : Option α) (c : α), ¬EwTableauxEulerian.isCell p.1 r c → p.2 r c = 0 }\n    {\n      toFun :=\n        fun\n          (x :\n            { p : Finset α × (Option α → α → Fin 2) //\n              (∀ c ∉ p.1, p.2 none c = 1) ∧\n                (∀ r ∈ p.1, ∃ c ∉ p.1, r < c ∧ p.2 (some r) c = 0) ∧\n                  (∀ (r₁ r₂ : Option α) (c₁ c₂ : α),\n                      EwTableauxEulerian.isCell p.1 r₁ c₁ →\n                        EwTableauxEulerian.isCell p.1 r₁ c₂ →\n                          EwTableauxEulerian.isCell p.1 r₂ c₁ →\n                            EwTableauxEulerian.isCell p.1 r₂ c₂ →\n                              EwTableauxEulerian.rowLt r₁ r₂ →\n                                c₁ < c₂ →\n                                  ¬(p.2 r₁ c₁ = 0 ∧ p.2 r₂ c₂ = 0 ∧ p.2 r₁ c₂ = 1 ∧ p.2 r₂ c₁ = 1 ∨\n                                      p.2 r₁ c₁ = 1 ∧ p.2 r₂ c₂ = 1 ∧ p.2 r₁ c₂ = 0 ∧ p.2 r₂ c₁ = 0)) ∧\n                    ∀ (r : Option α) (c : α), ¬EwTableauxEulerian.isCell p.1 r c → p.2 r c = 0 }) =>\n        match x with\n        | ⟨(R, e), ⋯⟩ =>\n          { nonTopRows := R, entry := e, top_row_ones := h1, nonTop_row_has_zero := h2, no_forbidden_rect := h3,\n            entry_default := h4 },\n      invFun := fun (T : EwTableauxEulerian.EWTableauOn α) => ⟨(T.nonTopRows, T.entry), ⋯⟩, left_inv := ⋯,\n      right_inv := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.EWTableauOn.rowsWithOne",
+      "type": "{α : Type u_1} → [inst : Fintype α] → [inst_1 : LinearOrder α] → EwTableauxEulerian.EWTableauOn α → Finset α",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) =>\n  {r ∈ T.nonTopRows | ∃ c ∈ T.cols, r < c ∧ T.entry (some r) c = 1}"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.IsFoataCut",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Prop",
+      "value": "fun {n : ℕ} (π τ : Equiv.Perm (Fin n)) =>\n  (∀ (i : Fin n) (hi : ↑i + 1 < n), π i ∉ EwTableauxEulerian.rtlMinima π → τ (π i) = π ⟨↑i + 1, hi⟩) ∧\n    ∀ (i : Fin n),\n      π i ∈ EwTableauxEulerian.rtlMinima π →\n        ∃ s ≤ i,\n          (∀ (q : Fin n), s ≤ q → q < i → π q ∉ EwTableauxEulerian.rtlMinima π) ∧\n            (↑s = 0 ∨ ∃ (q : Fin n), ↑q + 1 = ↑s ∧ π q ∈ EwTableauxEulerian.rtlMinima π) ∧ τ (π i) = π s",
+      "value_typed": "fun {n : ℕ} (π τ : Equiv.Perm (Fin n)) =>\n  (∀ (i : Fin n) (hi : (↑i : ℕ) + 1 < n),\n      (π : Fin n → Fin n) i ∉ EwTableauxEulerian.rtlMinima π →\n        (τ : Fin n → Fin n) ((π : Fin n → Fin n) i) = (π : Fin n → Fin n) ⟨(↑i : ℕ) + 1, hi⟩) ∧\n    ∀ (i : Fin n),\n      (π : Fin n → Fin n) i ∈ EwTableauxEulerian.rtlMinima π →\n        ∃ s ≤ i,\n          (∀ (q : Fin n), s ≤ q → q < i → (π : Fin n → Fin n) q ∉ EwTableauxEulerian.rtlMinima π) ∧\n            ((↑s : ℕ) = 0 ∨\n                ∃ (q : Fin n), (↑q : ℕ) + 1 = (↑s : ℕ) ∧ (π : Fin n → Fin n) q ∈ EwTableauxEulerian.rtlMinima π) ∧\n              (τ : Fin n → Fin n) ((π : Fin n → Fin n) i) = (π : Fin n → Fin n) s"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.IsPsiWord",
+      "type": "{n : ℕ} → EwTableauxEulerian.EWTableau n → Equiv.Perm (Fin n) → Prop",
+      "value": "fun {n : ℕ} (T : EwTableauxEulerian.EWTableau n) (π : Equiv.Perm (Fin n)) =>\n  T.nonTopRows = EwTableauxEulerian.descentBottoms π ∧\n    ∀ r ∈ T.nonTopRows, ∀ c ∉ T.nonTopRows, r < c → (↑(T.entry (some r) c) = 1 ↔ (Equiv.symm π) r < (Equiv.symm π) c)",
+      "value_typed": "fun {n : ℕ} (T : EwTableauxEulerian.EWTableau n) (π : Equiv.Perm (Fin n)) =>\n  T.nonTopRows = EwTableauxEulerian.descentBottoms π ∧\n    ∀ r ∈ T.nonTopRows,\n      ∀ c ∉ T.nonTopRows,\n        r < c → ((↑(T.entry (some r) c) : ℕ) = 1 ↔ (Equiv.symm π : Fin n → Fin n) r < (Equiv.symm π : Fin n → Fin n) c)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "dir",
+              "type": "V → V → Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj_of_dir",
+              "type": "∀ (u v : V), dir u v = true → G.Adj u v"
+            },
+            {
+              "binder": "explicit",
+              "name": "antisymm_of_adj",
+              "type": "∀ (u v : V), G.Adj u v → dir u v = !dir v u"
+            }
+          ],
+          "name": "EwTableauxEulerian.Orientation.mk",
+          "type": "{V : Type u_1} →\n  {G : SimpleGraph V} →\n    (dir : V → V → Bool) →\n      (∀ (u v : V), dir u v = true → G.Adj u v) →\n        (∀ (u v : V), G.Adj u v → dir u v = !dir v u) → EwTableauxEulerian.Orientation G"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "dir",
+          "projection": "EwTableauxEulerian.Orientation.dir",
+          "type": "V → V → Bool"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj_of_dir",
+          "projection": "EwTableauxEulerian.Orientation.adj_of_dir",
+          "type": "∀ (u v : V), dir u v = true → G.Adj u v"
+        },
+        {
+          "binder": "explicit",
+          "name": "antisymm_of_adj",
+          "projection": "EwTableauxEulerian.Orientation.antisymm_of_adj",
+          "type": "∀ (u v : V), G.Adj u v → dir u v = !dir v u"
+        }
+      ],
+      "kind": "structure",
+      "name": "EwTableauxEulerian.Orientation",
+      "type": "{V : Type u_1} → SimpleGraph V → Type u_1"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.Orientation.IsAcyclic",
+      "type": "{V : Type u_1} → {G : SimpleGraph V} → EwTableauxEulerian.Orientation G → Prop",
+      "value": "fun {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) => ∀ (v : V), ¬O.Reachable v v"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.Orientation.IsBipolar",
+      "type": "{V : Type u_1} → {G : SimpleGraph V} → EwTableauxEulerian.Orientation G → V → V → Prop",
+      "value": "fun {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) (u v : V) =>\n  O.IsAcyclic ∧ (∀ (x : V), O.IsSource x ↔ x = u) ∧ ∀ (x : V), O.IsSink x ↔ x = v"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.Orientation.IsSink",
+      "type": "{V : Type u_1} → {G : SimpleGraph V} → EwTableauxEulerian.Orientation G → V → Prop",
+      "value": "fun {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) (v : V) => ∀ (w : V), O.dir v w = false"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.Orientation.IsSource",
+      "type": "{V : Type u_1} → {G : SimpleGraph V} → EwTableauxEulerian.Orientation G → V → Prop",
+      "value": "fun {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) (u : V) => ∀ (w : V), O.dir w u = false"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.Orientation.Reachable",
+      "type": "{V : Type u_1} → {G : SimpleGraph V} → EwTableauxEulerian.Orientation G → V → V → Prop",
+      "value": "fun {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) (u v : V) =>\n  Relation.TransGen (fun (x y : V) => O.dir x y = true) u v"
+    },
+    {
+      "equations": [
+        {
+          "name": "EwTableauxEulerian.Orientation.instFintype.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  EwTableauxEulerian.Orientation.instFintype G =\n    Fintype.ofEquiv { d : V → V → Bool // (∀ (u v : V), d u v = true → G.Adj u v) ∧ ∀ (u v : V), G.Adj u v → d u v = !d v u }\n      {\n        toFun := fun (x : { d : V → V → Bool // (∀ (u v : V), d u v = true → G.Adj u v) ∧ ∀ (u v : V), G.Adj u v → d u v = !d v u }) =>\n          match x with\n          | ⟨d, ⋯⟩ => { dir := d, adj_of_dir := h1, antisymm_of_adj := h2 },\n        invFun := fun (O : EwTableauxEulerian.Orientation G) => ⟨O.dir, ⋯⟩, left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "EwTableauxEulerian.Orientation.instFintype",
+      "type": "{V : Type u_1} →\n  [Fintype V] →\n    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Fintype (EwTableauxEulerian.Orientation G)",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  Fintype.ofEquiv\n    { d : V → V → Bool // (∀ (u v : V), d u v = true → G.Adj u v) ∧ ∀ (u v : V), G.Adj u v → d u v = !d v u }\n    {\n      toFun :=\n        fun\n          (x :\n            { d : V → V → Bool //\n              (∀ (u v : V), d u v = true → G.Adj u v) ∧ ∀ (u v : V), G.Adj u v → d u v = !d v u }) =>\n        match x with\n        | ⟨d, ⋯⟩ => { dir := d, adj_of_dir := h1, antisymm_of_adj := h2 },\n      invFun := fun (O : EwTableauxEulerian.Orientation G) => ⟨O.dir, ⋯⟩, left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.XSet",
+      "type": "{n : ℕ} → EwTableauxEulerian.EWTableau n → Finset (Fin n)",
+      "value": "fun {n : ℕ} (T : EwTableauxEulerian.EWTableau n) => EwTableauxEulerian.EWTableauOn.colsWithZero T"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.YSet",
+      "type": "{n : ℕ} → EwTableauxEulerian.EWTableau n → Finset (Fin n)",
+      "value": "fun {n : ℕ} (T : EwTableauxEulerian.EWTableau n) => EwTableauxEulerian.EWTableauOn.rowsWithOne T"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.ascCount",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → ℕ",
+      "value": "fun {n : ℕ} (s : Equiv.Perm (Fin n)) => (EwTableauxEulerian.ascentTops s).card"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.ascentTops",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) => {b : Fin n | ∃ (i : Fin n) (hi : ↑i + 1 < n), π ⟨↑i + 1, hi⟩ = b ∧ π i < b}",
+      "value_typed": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) =>\n  {b : Fin n |\n    ∃ (i : Fin n) (hi : (↑i : ℕ) + 1 < n), (π : Fin n → Fin n) ⟨(↑i : ℕ) + 1, hi⟩ = b ∧ (π : Fin n → Fin n) i < b}"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.betaInv",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℤ",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  (-1) ^ Fintype.card V * Polynomial.eval 1 (Polynomial.derivative (EwTableauxEulerian.chromPoly G))",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  (-1) ^ Fintype.card V *\n    Polynomial.eval 1 ((Polynomial.derivative : Polynomial ℤ → Polynomial ℤ) (EwTableauxEulerian.chromPoly G))"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.bigDesCount",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → ℕ",
+      "value": "fun {n : ℕ} (s : Equiv.Perm (Fin n)) => (EwTableauxEulerian.bigDescentBottoms s).card"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.bigDescentBottoms",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) =>\n  {b : Fin n | ∃ (i : Fin n) (hi : ↑i + 1 < n), π ⟨↑i + 1, hi⟩ = b ∧ ↑b + 2 ≤ ↑(π i)}",
+      "value_typed": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) =>\n  {b : Fin n |\n    ∃ (i : Fin n) (hi : (↑i : ℕ) + 1 < n),\n      (π : Fin n → Fin n) ⟨(↑i : ℕ) + 1, hi⟩ = b ∧ (↑b : ℕ) + 2 ≤ (↑((π : Fin n → Fin n) i) : ℕ)}"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.bipolarCount",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → V → ℕ",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (u v : V) =>\n  Fintype.card { O : EwTableauxEulerian.Orientation G // O.IsBipolar u v }"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.chromPoly",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Polynomial ℤ",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  ∑ S ∈ G.edgeFinset.powerset, (-1) ^ S.card • Polynomial.X ^ Nat.card (SimpleGraph.fromEdgeSet ↑S).ConnectedComponent",
+      "value_typed": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n  ∑ S ∈ G.edgeFinset.powerset,\n    (-1) ^ S.card • Polynomial.X ^ Nat.card (SimpleGraph.fromEdgeSet (↑S : Set (Sym2 V))).ConnectedComponent"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.defValues",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (τ : Equiv.Perm (Fin n)) => EwTableauxEulerian.defValuesOn τ"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.defValuesOn",
+      "type": "{α : Type u_1} → [Fintype α] → [LinearOrder α] → Equiv.Perm α → Finset α",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (τ : Equiv.Perm α) => {y : α | y < (Equiv.symm τ) y}",
+      "value_typed": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (τ : Equiv.Perm α) => {y : α | y < (Equiv.symm τ : α → α) y}"
+    },
+    {
+      "equations": [
+        {
+          "name": "EwTableauxEulerian.deleteVertex.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (w : V), EwTableauxEulerian.deleteVertex G w = { Adj := fun (a b : { v : V // v ≠ w }) => G.Adj (↑a : V) (↑b : V), symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "EwTableauxEulerian.deleteVertex",
+      "type": "{V : Type u_1} → SimpleGraph V → (w : V) → SimpleGraph { v : V // v ≠ w }",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (w : V) =>\n  { Adj := fun (a b : { v : V // v ≠ w }) => G.Adj ↑a ↑b, symm := ⋯, loopless := ⋯ }",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (w : V) =>\n  { Adj := fun (a b : { v : V // v ≠ w }) => G.Adj (↑a : V) (↑b : V), symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.descentBottoms",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) => {b : Fin n | ∃ (i : Fin n) (hi : ↑i + 1 < n), π ⟨↑i + 1, hi⟩ = b ∧ b < π i}",
+      "value_typed": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) =>\n  {b : Fin n |\n    ∃ (i : Fin n) (hi : (↑i : ℕ) + 1 < n), (π : Fin n → Fin n) ⟨(↑i : ℕ) + 1, hi⟩ = b ∧ b < (π : Fin n → Fin n) i}"
+    },
+    {
+      "equations": [
+        {
+          "name": "EwTableauxEulerian.eulerianNumber.eq_1",
+          "statement": "EwTableauxEulerian.eulerianNumber 0 0 = 1"
+        },
+        {
+          "name": "EwTableauxEulerian.eulerianNumber.eq_2",
+          "statement": "∀ (n : ℕ), EwTableauxEulerian.eulerianNumber 0 n.succ = 0"
+        },
+        {
+          "name": "EwTableauxEulerian.eulerianNumber.eq_3",
+          "statement": "∀ (n : ℕ), EwTableauxEulerian.eulerianNumber n.succ 0 = 1"
+        },
+        {
+          "name": "EwTableauxEulerian.eulerianNumber.eq_4",
+          "statement": "∀ (m k : ℕ), EwTableauxEulerian.eulerianNumber m.succ k.succ = (k + 2) * EwTableauxEulerian.eulerianNumber m (k + 1) + (m - k) * EwTableauxEulerian.eulerianNumber m k"
+        }
+      ],
+      "kind": "def",
+      "name": "EwTableauxEulerian.eulerianNumber",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x EwTableauxEulerian.eulerianNumber._f x_1"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.excValues",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (τ : Equiv.Perm (Fin n)) => EwTableauxEulerian.excValuesOn τ"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.excValuesOn",
+      "type": "{α : Type u_1} → [Fintype α] → [LinearOrder α] → Equiv.Perm α → Finset α",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (τ : Equiv.Perm α) => {y : α | (Equiv.symm τ) y < y}",
+      "value_typed": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (τ : Equiv.Perm α) => {y : α | (Equiv.symm τ : α → α) y < y}"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.fixedPoints",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (τ : Equiv.Perm (Fin n)) => EwTableauxEulerian.fixedPointsOn τ"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.fixedPointsOn",
+      "type": "{α : Type u_1} → [Fintype α] → [LinearOrder α] → Equiv.Perm α → Finset α",
+      "value": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (τ : Equiv.Perm α) => {y : α | τ y = y}",
+      "value_typed": "fun {α : Type u_1} [Fintype α] [LinearOrder α] (τ : Equiv.Perm α) => {y : α | (τ : α → α) y = y}"
+    },
+    {
+      "equations": [
+        {
+          "name": "EwTableauxEulerian.instDecidableDeleteVertex.eq_1",
+          "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj] (w : V) (a b : { v : V // v ≠ w }), EwTableauxEulerian.instDecidableDeleteVertex G w a b = EwTableauxEulerian.instDecidableDeleteVertex._aux_1 G w a b"
+        }
+      ],
+      "kind": "instance",
+      "name": "EwTableauxEulerian.instDecidableDeleteVertex",
+      "type": "{V : Type u_1} →\n  [DecidableEq V] →\n    (G : SimpleGraph V) → [DecidableRel G.Adj] → (w : V) → DecidableRel (EwTableauxEulerian.deleteVertex G w).Adj",
+      "value": "fun {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (w : V) (a b : { v : V // v ≠ w }) =>\n  EwTableauxEulerian.instDecidableDeleteVertex._aux_1 G w a b"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.isCell",
+      "type": "{α : Type u_1} → [LinearOrder α] → Finset α → Option α → α → Prop",
+      "value": "fun {α : Type u_1} [LinearOrder α] (R : Finset α) (r : Option α) (c : α) =>\n  c ∉ R ∧\n    match r with\n    | none => True\n    | some r' => r' ∈ R ∧ r' < c"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.rowLt",
+      "type": "{α : Type u_1} → [LinearOrder α] → Option α → Option α → Prop",
+      "value": "fun {α : Type u_1} [LinearOrder α] (x x_1 : Option α) =>\n  match x, x_1 with\n  | none, some val => True\n  | some r₁, some r₂ => r₁ < r₂\n  | x, x_2 => False"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.rtlMaxima",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) => {r : Fin n | ∀ (j : Fin n), (Equiv.symm π) r < j → π j < r}",
+      "value_typed": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) =>\n  {r : Fin n | ∀ (j : Fin n), (Equiv.symm π : Fin n → Fin n) r < j → (π : Fin n → Fin n) j < r}"
+    },
+    {
+      "kind": "def",
+      "name": "EwTableauxEulerian.rtlMinima",
+      "type": "{n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n)",
+      "value": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) => {c : Fin n | ∀ (j : Fin n), (Equiv.symm π) c < j → c < π j}",
+      "value_typed": "fun {n : ℕ} (π : Equiv.Perm (Fin n)) =>\n  {c : Fin n | ∀ (j : Fin n), (Equiv.symm π : Fin n → Fin n) c < j → c < (π : Fin n → Fin n) j}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "EwTableauxEulerian.chromPoly",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "EwTableauxEulerian.card_ewTableau",
+      "statement": "∀ (n : ℕ), Fintype.card (EwTableauxEulerian.EWTableau n) = n.factorial",
+      "statement_sha256": "e89c8a60e61d2133a8e2c7a16a5de642ca31fd2f19dcade86a9be8e78754868a"
+    },
+    {
+      "name": "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber",
+      "statement": "∀ (n k : ℕ), Fintype.card { τ : Equiv.Perm (Fin n) // (EwTableauxEulerian.excValues τ).card = k } = EwTableauxEulerian.eulerianNumber n k",
+      "statement_sha256": "5fd0da0189bd63013943d9dad0c1578d387260639910656d5d7e9535f9bc951c"
+    },
+    {
+      "name": "EwTableauxEulerian.conjecture53_all_n",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = EwTableauxEulerian.eulerianNumber n k",
+      "statement_sha256": "d63171fe21a0376af967d0f23e6e721e19402976c1da329690611d64a34ceee2"
+    },
+    {
+      "name": "EwTableauxEulerian.conjecture53_eq_excCount",
+      "statement": "∀ (n k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = Fintype.card { τ : Equiv.Perm (Fin n) // {x : Fin n | x < τ x}.card = k }",
+      "statement_sha256": "902d18318882a1d4979a6c9e781eb4ef9d6657575b626e8640c902bce5bdde8a",
+      "statement_typed": "∀ (n k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = Fintype.card { τ : Equiv.Perm (Fin n) // {x : Fin n | x < (τ : Fin n → Fin n) x}.card = k }"
+    },
+    {
+      "name": "EwTableauxEulerian.ew_derangement_count_eq_perm",
+      "statement": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (R : Finset α), Fintype.card { T : EwTableauxEulerian.EWTableauOn α // T.nonTopRows = R ∧ T.allOneCols = ∅ } = Fintype.card { τ : Equiv.Perm α // EwTableauxEulerian.defValuesOn τ = R ∧ EwTableauxEulerian.fixedPointsOn τ = ∅ }",
+      "statement_sha256": "1219ace60016ff3fc9d81191410d37703bc9416fa1184b346c226cac517e805e"
+    },
+    {
+      "name": "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
+      "statement": "∀ (n r c : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { τ : Equiv.Perm (Fin n) // (EwTableauxEulerian.defValues τ).card = r ∧ (EwTableauxEulerian.excValues τ).card = c }",
+      "statement_sha256": "cbee314810fafc9a686f5554c95b29eae5ef39c64e7ae9cf9a4825c2bd5e615e"
+    },
+    {
+      "name": "EwTableauxEulerian.ew_joint_row_col0_symm",
+      "statement": "∀ (n r c : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = c ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = r }",
+      "statement_sha256": "0dc3bf2a4bdddfddbf96c38284f4f76c56160c15db2c1435a495b35c20d9f952"
+    },
+    {
+      "name": "EwTableauxEulerian.ew_sources_ordered",
+      "statement": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {z w : α}, z ∈ T.allOneCols → w ∈ T.allZeroRows → z < w",
+      "statement_sha256": "e00920d768d55825db46677d4851970776d7a582afd20030c060335f5807c4fb"
+    },
+    {
+      "name": "EwTableauxEulerian.ew_three_sets_bijection",
+      "statement": "∀ (n : ℕ), ∃ (ψ : EwTableauxEulerian.EWTableau n ≃ Equiv.Perm (Fin n)) (τ : EwTableauxEulerian.EWTableau n ≃ Equiv.Perm (Fin n)), ∀ (T : EwTableauxEulerian.EWTableau n), EwTableauxEulerian.IsPsiWord T (ψ T) ∧ EwTableauxEulerian.IsFoataCut (ψ T) (τ T) ∧ T.nonTopRows = EwTableauxEulerian.defValues (τ T) ∧ EwTableauxEulerian.EWTableauOn.colsWithZero T = EwTableauxEulerian.excValues (τ T) ∧ EwTableauxEulerian.EWTableauOn.allOneCols T = EwTableauxEulerian.fixedPoints (τ T)",
+      "statement_sha256": "a85d5cbf82ec18d6fc9999efc104950bc7b5751cc6ef6ac294b1b7de1de1c588",
+      "statement_typed": "∀ (n : ℕ), ∃ (ψ : EwTableauxEulerian.EWTableau n ≃ Equiv.Perm (Fin n)) (τ : EwTableauxEulerian.EWTableau n ≃ Equiv.Perm (Fin n)), ∀ (T : EwTableauxEulerian.EWTableau n), EwTableauxEulerian.IsPsiWord T ((ψ : EwTableauxEulerian.EWTableau n → Equiv.Perm (Fin n)) T) ∧ EwTableauxEulerian.IsFoataCut ((ψ : EwTableauxEulerian.EWTableau n → Equiv.Perm (Fin n)) T) ((τ : EwTableauxEulerian.EWTableau n → Equiv.Perm (Fin n)) T) ∧ T.nonTopRows = EwTableauxEulerian.defValues ((τ : EwTableauxEulerian.EWTableau n → Equiv.Perm (Fin n)) T) ∧ EwTableauxEulerian.EWTableauOn.colsWithZero T = EwTableauxEulerian.excValues ((τ : EwTableauxEulerian.EWTableau n → Equiv.Perm (Fin n)) T) ∧ EwTableauxEulerian.EWTableauOn.allOneCols T = EwTableauxEulerian.fixedPoints ((τ : EwTableauxEulerian.EWTableau n → Equiv.Perm (Fin n)) T)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "EwTableauxEulerian.greene_zaslavsky_unique_source_sink",
+      "statement": "∀ (m : ℕ) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.edgeFinset.card = m → G.Connected → 2 ≤ Fintype.card V → ∀ {u v : V}, G.Adj u v → ↑(EwTableauxEulerian.bipolarCount G u v) = EwTableauxEulerian.betaInv G",
+      "statement_sha256": "061bb59bb0c841c9f56828133776f3c5572cb342635a0f5c57818cb701dd8dd2",
+      "statement_typed": "∀ (m : ℕ) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.edgeFinset.card = m → G.Connected → 2 ≤ Fintype.card V → ∀ {u v : V}, G.Adj u v → (↑(EwTableauxEulerian.bipolarCount G u v) : ℤ) = EwTableauxEulerian.betaInv G"
+    },
+    {
+      "name": "EwTableauxEulerian.r23_2_2_count_law",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (j k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.XSet T).card = j ∧ (EwTableauxEulerian.YSet T).card = k } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascCount s = j ∧ EwTableauxEulerian.bigDesCount s = k }",
+      "statement_sha256": "4f0db0767ead863bc70e935a14d545981c746ef57faae47eef3f472d3517b15a"
+    },
+    {
+      "name": "EwTableauxEulerian.r23_2_2_perm_word_law",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { π : Equiv.Perm (Fin n) // Finset.univ \\ (EwTableauxEulerian.descentBottoms π ∪ EwTableauxEulerian.rtlMinima π) = A ∧ EwTableauxEulerian.descentBottoms π \\ EwTableauxEulerian.rtlMaxima π = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
+      "statement_sha256": "57ad1af1dd1bd6c77a81dd3c7cfb044cdbd418c5a10e1793904244446a790982"
+    },
+    {
+      "name": "EwTableauxEulerian.r23_2_2_set_valued_law",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { T : EwTableauxEulerian.EWTableau n // EwTableauxEulerian.XSet T = A ∧ EwTableauxEulerian.YSet T = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
+      "statement_sha256": "977df372cdf108c9c6875fbd76ba788dadee22a091edda880cf9b03ce897cee6"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "EwTableauxEulerian.unique_source_sink_nonadj_dom",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.Connected → ∀ {d t : V}, d ≠ t → ¬G.Adj d t → (∃ (w : V), G.Adj d w) → (∀ (w : V), G.Adj d w → G.Adj t w) → ↑(EwTableauxEulerian.bipolarCount G d t) = EwTableauxEulerian.betaInv G + EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex G d)",
+      "statement_sha256": "cdd2efad6e91db89e861fd3f8a0b1b8eaa21598c37b5a2b4ad80d612b4b0b2c1",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.Connected → ∀ {d t : V}, d ≠ t → ¬G.Adj d t → (∃ (w : V), G.Adj d w) → (∀ (w : V), G.Adj d w → G.Adj t w) → (↑(EwTableauxEulerian.bipolarCount G d t) : ℤ) = EwTableauxEulerian.betaInv G + EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex G d)"
+    }
+  ]
+}

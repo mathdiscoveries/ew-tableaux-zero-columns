@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EwTableauxEulerian.card_ewTableau",
+    "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber",
+    "EwTableauxEulerian.conjecture53_all_n",
+    "EwTableauxEulerian.conjecture53_eq_excCount",
+    "EwTableauxEulerian.ew_three_sets_bijection",
+    "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
+    "EwTableauxEulerian.ew_joint_row_col0_symm",
+    "EwTableauxEulerian.ew_derangement_count_eq_perm",
+    "EwTableauxEulerian.ew_sources_ordered",
+    "EwTableauxEulerian.r23_2_2_set_valued_law",
+    "EwTableauxEulerian.r23_2_2_count_law",
+    "EwTableauxEulerian.r23_2_2_perm_word_law",
+    "EwTableauxEulerian.greene_zaslavsky_unique_source_sink",
+    "EwTableauxEulerian.unique_source_sink_nonadj_dom"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
