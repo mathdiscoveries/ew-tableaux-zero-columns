@@ -5,14 +5,14 @@
   "packet_sha256": "3ada7c4cbdfc858bd295be1bb27c2a9d83da3fbe0d0d5f52f7d2260b4db9538c",
   "first_reading_sha256": "8be9a2c1997706693f972f7ebc4a7a2eb63f53af9ee081a6d6506433baf66c59",
   "spec_author": {
-    "model": "antigravity-gemini",
-    "family": "google"
+    "model": "automated-audit",
+    "family": "automated-audit"
   },
   "auditors": [
     {
-      "seat": "lean-auditor-blind",
-      "model": "claude-opus-5-5",
-      "family": "anthropic",
+      "seat": "automated-audit",
+      "model": "automated-audit",
+      "family": "independent AI system",
       "verdict": "PASS",
       "blocking_reds": 0,
       "first_reading_sha256": "8be9a2c1997706693f972f7ebc4a7a2eb63f53af9ee081a6d6506433baf66c59"
@@ -30,7 +30,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.card_ewTableau_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading (\"for every n, including 0, the number of EW tableaux on Fin n is n!\") matches C1 clause by clause. Lean: Fintype.card (EWTableau n) = n.factorial for all n : Nat. The structure fixes the top row to 1 off R, demands a 0 in every non-top row, forbids both diagonal 2x2 rectangle patterns, and normalizes every non-cell entry to 0, so the count is of genuine (R, filling) pairs with no junk multiplicity; this matches Definition 1 of the source and the claims.md encoding (Fin n labels 0..n-1, top row none, cell (r, c) iff r in R, c not in R, r < c). The auditor's brute-force mirror gives 1, 1, 2, 6, 24, 120, 720 for n = 0..6."
+      "notes": "Lean formalization reading (\"for every n, including 0, the number of EW tableaux on Fin n is n!\") matches C1 clause by clause. Lean: Fintype.card (EWTableau n) = n.factorial for all n : Nat. The structure fixes the top row to 1 off R, demands a 0 in every non-top row, forbids both diagonal 2x2 rectangle patterns, and normalizes every non-cell entry to 0, so the count is of genuine (R, filling) pairs with no junk multiplicity; this matches Definition 1 of the source and the claims.md encoding (Fin n labels 0..n-1, top row none, cell (r, c) iff r in R, c not in R, r < c). The auditor's brute-force mirror gives 1, 1, 2, 6, 24, 120, 720 for n = 0..6."
     },
     {
       "claim_id": "C2",
@@ -41,7 +41,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C2: for all n, k (no restriction), |{tau in S_n : |Exc(tau)| = k}| = eulerianNumber n k, with Exc the excedance VALUE set {y : tau^-1(y) < y} exactly as claims.md defines it. This theorem pins eulerianNumber to the true Eulerian numbers for every n, k, so the truncating-subtraction footgun cannot reach C3. Exact."
+      "notes": "Lean formalization reading matches C2: for all n, k (no restriction), |{tau in S_n : |Exc(tau)| = k}| = eulerianNumber n k, with Exc the excedance VALUE set {y : tau^-1(y) < y} exactly as claims.md defines it. This theorem pins eulerianNumber to the true Eulerian numbers for every n, k, so the truncating-subtraction footgun cannot reach C3. Exact."
     },
     {
       "claim_id": "C3",
@@ -52,7 +52,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C3: for n >= 1 (hypothesis _hn : 1 <= n) and every k : Nat, the number of T : EWTableau n with |colsWithZero T| = k equals eulerianNumber n k. colsWithZero is X(T), the columns CONTAINING a 0 (Phase 1 flagged the naming trap; claims.md defines X(T) the same way, and no column is all-0 because the top cell is 1). Index shift [n] -> Fin n is order-preserving and the statement is order-only. Exact; brute force agrees for n <= 6."
+      "notes": "Lean formalization reading matches C3: for n >= 1 (hypothesis _hn : 1 <= n) and every k : Nat, the number of T : EWTableau n with |colsWithZero T| = k equals eulerianNumber n k. colsWithZero is X(T), the columns CONTAINING a 0 (Lean formalization flagged the naming trap; claims.md defines X(T) the same way, and no column is all-0 because the top cell is 1). Index shift [n] -> Fin n is order-preserving and the statement is order-only. Exact; brute force agrees for n <= 6."
     },
     {
       "claim_id": "C4",
@@ -63,7 +63,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C4: the permutation side counts the POSITION set {x : x < tau x}, exactly the claims.md wording \"exactly k indices x such that x < tau(x)\"; n, k unrestricted (n = 0 included). Exact."
+      "notes": "Lean formalization reading matches C4: the permutation side counts the POSITION set {x : x < tau x}, exactly the claims.md wording \"exactly k indices x such that x < tau(x)\"; n, k unrestricted (n = 0 included). Exact."
     },
     {
       "claim_id": "C5",
@@ -74,7 +74,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C5: there exist bijections psi, tau : EWTableau n ~= Perm (Fin n) with IsPsiWord T (psi T) (rows = descent bottoms of the word; cell (r, c) is 1 iff r precedes c), IsFoataCut (psi T) (tau T) (cut after each right-to-left minimum, each block a cycle), R = Def(tau T), X(T) = Exc(tau T), Z(T) = Fix(tau T). Adversarial check of the relational encoding: IsPsiWord T pi determines T from pi (rows, cell entries, zero off-cell entries), so with psi surjective any word satisfying the rule for T equals psi T; psi is therefore forced to be the SSS word map Psi, which satisfies the rule by the source lemmas. IsFoataCut forces s to be the block start, so tau = F o Psi. Brute force n <= 6: exactly one rule word per tableau, both maps bijective, all three set identities hold. Exact."
+      "notes": "Lean formalization reading matches C5: there exist bijections psi, tau : EWTableau n ~= Perm (Fin n) with IsPsiWord T (psi T) (rows = descent bottoms of the word; cell (r, c) is 1 iff r precedes c), IsFoataCut (psi T) (tau T) (cut after each right-to-left minimum, each block a cycle), R = Def(tau T), X(T) = Exc(tau T), Z(T) = Fix(tau T). Adversarial check of the relational encoding: IsPsiWord T pi determines T from pi (rows, cell entries, zero off-cell entries), so with psi surjective any word satisfying the rule for T equals psi T; psi is therefore forced to be the SSS word map Psi, which satisfies the rule by the source lemmas. IsFoataCut forces s to be the block start, so tau = F o Psi. Brute force n <= 6: exactly one rule word per tableau, both maps bijective, all three set identities hold. Exact."
     },
     {
       "claim_id": "C6",
@@ -85,7 +85,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C6: for all n, r, c, the number of T with |R(T)| = r and |X(T)| = c equals the number of tau with |Def(tau)| = r and |Exc(tau)| = c, with Def and Exc as the value sets of claims.md. Exact; brute force agrees for n <= 6."
+      "notes": "Lean formalization reading matches C6: for all n, r, c, the number of T with |R(T)| = r and |X(T)| = c equals the number of tau with |Def(tau)| = r and |Exc(tau)| = c, with Def and Exc as the value sets of claims.md. Exact; brute force agrees for n <= 6."
     },
     {
       "claim_id": "C7",
@@ -96,7 +96,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C7: card{T : |R| = r, |X| = c} = card{T : |R| = c, |X| = r} for all n, r, c; counts only, no involution claimed (claims.md claims none). Exact."
+      "notes": "Lean formalization reading matches C7: card{T : |R| = r, |X| = c} = card{T : |R| = c, |X| = r} for all n, r, c; counts only, no involution claimed (claims.md claims none). Exact."
     },
     {
       "claim_id": "C8",
@@ -107,7 +107,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_derangement_count_eq_perm_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C8: any finite linear order alpha (universe polymorphic) and any R subset of alpha; tableaux with nonTopRows = R and allOneCols = empty versus permutations with defValuesOn = R and fixedPointsOn = empty (derangements). A column with no labelled-row cell counts as all-1, consistent with claims.md Z(T) = C \\ X(T). Exact; brute force agrees on Fin n for n <= 6."
+      "notes": "Lean formalization reading matches C8: any finite linear order alpha (universe polymorphic) and any R subset of alpha; tableaux with nonTopRows = R and allOneCols = empty versus permutations with defValuesOn = R and fixedPointsOn = empty (derangements). A column with no labelled-row cell counts as all-1, consistent with claims.md Z(T) = C \\ X(T). Exact; brute force agrees on Fin n for n <= 6."
     },
     {
       "claim_id": "C9",
@@ -118,7 +118,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C9: for any EW-tableau on a finite linear order, z in allOneCols (Z(T)) and w in allZeroRows (W(T)) imply z < w. Hypotheses are satisfiable (Sanity witness uses sampleTab with z = 0, w = 1). Exact."
+      "notes": "Lean formalization reading matches C9: for any EW-tableau on a finite linear order, z in allOneCols (Z(T)) and w in allZeroRows (W(T)) imply z < w. Hypotheses are satisfiable (Sanity witness uses sampleTab with z = 0, w = 1). Exact."
     },
     {
       "claim_id": "C10",
@@ -129,7 +129,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.r23_2_2_set_valued_law_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C10: n >= 1, Disjoint A B, card{T : XSet T = A and YSet T = B} = card{s : ascentTops s = A and bigDescentBottoms s = B}. XSet/YSet are X(T)/Y(T); big descent b.val + 2 <= (pi i).val is the claims.md pi(i) >= pi(i+1) + 2 and is invariant under the order-preserving shift [n] -> Fin n. The disjointness hypothesis is in claims.md and only removes cases where both sides are 0. Exact; brute force agrees on every (A, B) for n <= 6."
+      "notes": "Lean formalization reading matches C10: n >= 1, Disjoint A B, card{T : XSet T = A and YSet T = B} = card{s : ascentTops s = A and bigDescentBottoms s = B}. XSet/YSet are X(T)/Y(T); big descent b.val + 2 <= (pi i).val is the claims.md pi(i) >= pi(i+1) + 2 and is invariant under the order-preserving shift [n] -> Fin n. The disjointness hypothesis is in claims.md and only removes cases where both sides are 0. Exact; brute force agrees on every (A, B) for n <= 6."
     },
     {
       "claim_id": "C11",
@@ -140,7 +140,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.r23_2_2_count_law_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C11: n >= 1, all j, k; ascCount = |ascentTops| = number of ascents and bigDesCount = |bigDescentBottoms| = number of big descents (distinct positions give distinct bottom values). Exact; brute force agrees for n <= 6."
+      "notes": "Lean formalization reading matches C11: n >= 1, all j, k; ascCount = |ascentTops| = number of ascents and bigDesCount = |bigDescentBottoms| = number of big descents (distinct positions give distinct bottom values). Exact; brute force agrees for n <= 6."
     },
     {
       "claim_id": "C12",
@@ -151,7 +151,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.r23_2_2_perm_word_law_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C12: n >= 1, Disjoint A B, univ \\ (DB(pi) u RLmin(pi)) = A and DB(pi) \\ RLmax(pi) = B versus ascent tops A and big-descent bottoms B; set expressions are literally those of claims.md, with value-set definitions of DB, RLmin, RLmax. Exact; brute force agrees for n <= 6."
+      "notes": "Lean formalization reading matches C12: n >= 1, Disjoint A B, univ \\ (DB(pi) u RLmin(pi)) = A and DB(pi) \\ RLmax(pi) = B versus ascent tops A and big-descent bottoms B; set expressions are literally those of claims.md, with value-set definitions of DB, RLmin, RLmax. Exact; brute force agrees for n <= 6."
     },
     {
       "claim_id": "C13",
@@ -162,7 +162,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C13: for every m, every finite V, every G with |E(G)| = m, connected, |V| >= 2, and every adjacent u, v, (bipolarCount G u v : Int) = betaInv G. The free m mirrors the claims.md wording; |V| >= 2 is redundant given Adj u v. IsBipolar uses \"IsSource x iff x = u\" and \"IsSink x iff x = v\", so source and sink uniqueness are exact; acyclicity is TransGen-irreflexivity. betaInv = (-1)^|V| chi'(1) with chi the Whitney expansion. Brute force agrees on all connected graphs with <= 5 vertices."
+      "notes": "Lean formalization reading matches C13: for every m, every finite V, every G with |E(G)| = m, connected, |V| >= 2, and every adjacent u, v, (bipolarCount G u v : Int) = betaInv G. The free m mirrors the claims.md wording; |V| >= 2 is redundant given Adj u v. IsBipolar uses \"IsSource x iff x = u\" and \"IsSink x iff x = v\", so source and sink uniqueness are exact; acyclicity is TransGen-irreflexivity. betaInv = (-1)^|V| chi'(1) with chi the Whitney expansion. Brute force agrees on all connected graphs with <= 5 vertices."
     },
     {
       "claim_id": "C14",
@@ -173,7 +173,7 @@
       "nonvacuous_witness": "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Phase 1 reading matches C14: G connected, d != t, not Adj d t, d has a neighbour, N(d) subset of N(t); (bipolarCount G d t : Int) = betaInv G + betaInv (deleteVertex G d), with deleteVertex the induced subgraph on V \\ {d}. Under these hypotheses G - d is connected (any path through d reroutes through t), so b(G - d) is a genuine beta invariant and the |V|-based sign convention is harmless. Exact; brute force agrees on all connected graphs with <= 5 vertices."
+      "notes": "Lean formalization reading matches C14: G connected, d != t, not Adj d t, d has a neighbour, N(d) subset of N(t); (bipolarCount G d t : Int) = betaInv G + betaInv (deleteVertex G d), with deleteVertex the induced subgraph on V \\ {d}. Under these hypotheses G - d is connected (any path through d reroutes through t), so b(G - d) is a genuine beta invariant and the |V|-based sign convention is harmless. Exact; brute force agrees on all connected graphs with <= 5 vertices."
     }
   ],
   "footgun_signoffs": [

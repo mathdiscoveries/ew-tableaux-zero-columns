@@ -49,7 +49,6 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "14 of 14 claims exact in Lean",
     "auditors_count": 1,
     "errors": []
   },
@@ -57,169 +56,169 @@
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
-      "EwTableauxEulerian.Orientation.dir_eq_false_of_not_adj": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   Not (G.Adj u v) → Eq (O.dir u v) Bool.false",
-      "EwTableauxEulerian.Orientation.dir_self": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) (v : V), Eq (O.dir v v) Bool.false",
-      "EwTableauxEulerian.Orientation.dir_symm_eq_false": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   Eq (O.dir u v) Bool.true → Eq (O.dir v u) Bool.false",
-      "EwTableauxEulerian.Orientation.dir_or_dir_of_adj": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   G.Adj u v → Or (Eq (O.dir u v) Bool.true) (Eq (O.dir v u) Bool.true)",
-      "EwTableauxEulerian.Orientation.dir_eq_false_iff_rev_of_adj": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   G.Adj u v → Iff (Eq (O.dir u v) Bool.false) (Eq (O.dir v u) Bool.true)",
-      "EwTableauxEulerian.Orientation.not_isSource_of_dir": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {w u : V},   Eq (O.dir w u) Bool.true → Not (O.IsSource u)",
-      "EwTableauxEulerian.Orientation.not_isSink_of_dir": "∀ {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {v w : V},   Eq (O.dir v w) Bool.true → Not (O.IsSink v)",
-      "EwTableauxEulerian.Orientation.exists_source_in_finset": "∀ {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic →     ∀ (S : Finset V),       S.Nonempty →         Exists fun u =>           And (SetLike.instMembership.mem S u) (∀ (w : V), SetLike.instMembership.mem S w → Eq (O.dir w u) Bool.false)",
-      "EwTableauxEulerian.Orientation.exists_sink_in_finset": "∀ {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic →     ∀ (S : Finset V),       S.Nonempty →         Exists fun v =>           And (SetLike.instMembership.mem S v) (∀ (w : V), SetLike.instMembership.mem S w → Eq (O.dir v w) Bool.false)",
-      "EwTableauxEulerian.Orientation.reachable_of_unique_source": "∀ {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic → ∀ {u : V}, (∀ (x : V), Iff (O.IsSource x) (Eq x u)) → ∀ (x : V), Ne x u → O.Reachable u x",
-      "EwTableauxEulerian.Orientation.reachable_of_unique_sink": "∀ {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic → ∀ {v : V}, (∀ (x : V), Iff (O.IsSink x) (Eq x v)) → ∀ (x : V), Ne x v → O.Reachable x v",
-      "EwTableauxEulerian.EWTableauOn.ext": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] {T₁ T₂ : EwTableauxEulerian.EWTableauOn α},   Eq T₁.nonTopRows T₂.nonTopRows →     (∀ (r : Option α) (c : α), EwTableauxEulerian.isCell T₁.nonTopRows r c → Eq (T₁.entry r c) (T₂.entry r c)) →       Eq T₁ T₂",
-      "EwTableauxEulerian.fin2_eq_zero_or_one": "∀ (x : Fin 2), Or (Eq x 0) (Eq x 1)",
-      "EwTableauxEulerian.fin2_ne_zero_iff": "∀ (x : Fin 2), Iff (Ne x 0) (Eq x 1)",
-      "EwTableauxEulerian.fin2_ne_one_iff": "∀ (x : Fin 2), Iff (Ne x 1) (Eq x 0)",
-      "EwTableauxEulerian.EWTableauOn.mem_cols_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (c : α),   Iff (SetLike.instMembership.mem T.cols c) (Not (SetLike.instMembership.mem T.nonTopRows c))",
-      "EwTableauxEulerian.EWTableauOn.mem_colsWithZero_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (c : α),   Iff (SetLike.instMembership.mem T.colsWithZero c)     (And (Not (SetLike.instMembership.mem T.nonTopRows c))       (Exists fun r =>         And (SetLike.instMembership.mem T.nonTopRows r)           (And (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c) (Eq (T.entry (Option.some r) c) 0))))",
-      "EwTableauxEulerian.EWTableauOn.mem_allOneCols_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (c : α),   Iff (SetLike.instMembership.mem T.allOneCols c)     (And (Not (SetLike.instMembership.mem T.nonTopRows c))       (∀ (r : α),         SetLike.instMembership.mem T.nonTopRows r →           instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c → Eq (T.entry (Option.some r) c) 1))",
-      "EwTableauxEulerian.EWTableauOn.mem_rowsWithOne_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (r : α),   Iff (SetLike.instMembership.mem T.rowsWithOne r)     (And (SetLike.instMembership.mem T.nonTopRows r)       (Exists fun c =>         And (Not (SetLike.instMembership.mem T.nonTopRows c))           (And (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c) (Eq (T.entry (Option.some r) c) 1))))",
-      "EwTableauxEulerian.EWTableauOn.mem_allZeroRows_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (r : α),   Iff (SetLike.instMembership.mem T.allZeroRows r)     (And (SetLike.instMembership.mem T.nonTopRows r)       (∀ (c : α),         Not (SetLike.instMembership.mem T.nonTopRows c) →           instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c → Eq (T.entry (Option.some r) c) 0))",
-      "EwTableauxEulerian.EWTableauOn.disjoint_colsWithZero_allOneCols": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   Disjoint T.colsWithZero T.allOneCols",
-      "EwTableauxEulerian.EWTableauOn.colsWithZero_union_allOneCols": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   Eq (Finset.instUnion.union T.colsWithZero T.allOneCols) T.cols",
-      "EwTableauxEulerian.EWTableauOn.disjoint_rowsWithOne_allZeroRows": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   Disjoint T.rowsWithOne T.allZeroRows",
-      "EwTableauxEulerian.EWTableauOn.rowsWithOne_union_allZeroRows": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   Eq (Finset.instUnion.union T.rowsWithOne T.allZeroRows) T.nonTopRows",
-      "EwTableauxEulerian.EWTableauOn.last_not_mem_nonTopRows": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau (instHAdd.hAdd n 1)),   Not (SetLike.instMembership.mem T.nonTopRows (Fin.last n))",
-      "EwTableauxEulerian.EWTableauOn.no_directed_four_cycle": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {r₁ r₂ c₁ c₂ : α},   SetLike.instMembership.mem T.nonTopRows r₁ →     SetLike.instMembership.mem T.nonTopRows r₂ →       Not (SetLike.instMembership.mem T.nonTopRows c₁) →         Not (SetLike.instMembership.mem T.nonTopRows c₂) →           Ne r₁ r₂ →             Ne c₁ c₂ →               instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r₁ c₁ →                 instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r₁ c₂ →                   instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r₂ c₁ →                     instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r₂ c₂ →                       Not                         (And (Eq (T.entry (Option.some r₁) c₁) 0)                           (And (Eq (T.entry (Option.some r₂) c₁) 1)                             (And (Eq (T.entry (Option.some r₂) c₂) 0) (Eq (T.entry (Option.some r₁) c₂) 1))))",
-      "EwTableauxEulerian.EWTableauOn.mapOrderIso_nonTopRows": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] {β : Type u_2} [inst_2 : Fintype β]   [inst_3 : LinearOrder β] (e : OrderIso α β) (T : EwTableauxEulerian.EWTableauOn α),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).nonTopRows     (Finset.map e.toEmbedding T.nonTopRows)",
-      "EwTableauxEulerian.EWTableauOn.mapOrderIso_colsWithZero": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] {β : Type u_2} [inst_2 : Fintype β]   [inst_3 : LinearOrder β] (e : OrderIso α β) (T : EwTableauxEulerian.EWTableauOn α),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).colsWithZero     (Finset.map e.toEmbedding T.colsWithZero)",
-      "EwTableauxEulerian.EWTableauOn.mapOrderIso_allOneCols": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] {β : Type u_2} [inst_2 : Fintype β]   [inst_3 : LinearOrder β] (e : OrderIso α β) (T : EwTableauxEulerian.EWTableauOn α),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).allOneCols     (Finset.map e.toEmbedding T.allOneCols)",
-      "EwTableauxEulerian.ewToOrientation_dir_row_col": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {r c : α},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c →         Eq ((EwTableauxEulerian.ewToOrientation T).dir (Option.some r) (Option.some c))           ((instDecidableEqFin 2 (T.entry (Option.some r) c) 0).decide (Eq (T.entry (Option.some r) c) 0))",
-      "EwTableauxEulerian.ewToOrientation_dir_col_row": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {r c : α},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c →         Eq ((EwTableauxEulerian.ewToOrientation T).dir (Option.some c) (Option.some r))           ((instDecidableEqFin 2 (T.entry (Option.some r) c) 1).decide (Eq (T.entry (Option.some r) c) 1))",
-      "EwTableauxEulerian.ewToOrientation_isSink_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) (x : Option α),   Iff ((EwTableauxEulerian.ewToOrientation T).IsSink x) (Eq x Option.none)",
-      "EwTableauxEulerian.ewToOrientation_isSource_col_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {c : α},   Not (SetLike.instMembership.mem T.nonTopRows c) →     Iff ((EwTableauxEulerian.ewToOrientation T).IsSource (Option.some c)) (SetLike.instMembership.mem T.allOneCols c)",
-      "EwTableauxEulerian.ewToOrientation_isSource_row_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {r : α},   SetLike.instMembership.mem T.nonTopRows r →     Iff ((EwTableauxEulerian.ewToOrientation T).IsSource (Option.some r)) (SetLike.instMembership.mem T.allZeroRows r)",
-      "EwTableauxEulerian.ewToOrientation_isAcyclic": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   (EwTableauxEulerian.ewToOrientation T).IsAcyclic",
-      "EwTableauxEulerian.mem_descentBottoms_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms π) b)     (Exists fun h =>       instLTFin.lt b (EquivLike.toFunLike.coe π ⟨instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm π) b).val 1, ⋯⟩))",
-      "EwTableauxEulerian.mem_ascentTops_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.ascentTops π) b)     (Exists fun h =>       instLTFin.lt (EquivLike.toFunLike.coe π ⟨instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm π) b).val 1, ⋯⟩) b)",
-      "EwTableauxEulerian.mem_bigDescentBottoms_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.bigDescentBottoms π) b)     (Exists fun h =>       instLENat.le (instHAdd.hAdd b.val 2)         (EquivLike.toFunLike.coe π ⟨instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm π) b).val 1, ⋯⟩).val)",
-      "EwTableauxEulerian.mem_rtlMinima_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (c : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π) c)     (∀ (j : Fin n),       instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm π) c) j → instLTFin.lt c (EquivLike.toFunLike.coe π j))",
-      "EwTableauxEulerian.mem_rtlMaxima_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (r : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rtlMaxima π) r)     (∀ (j : Fin n),       instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm π) r) j → instLTFin.lt (EquivLike.toFunLike.coe π j) r)",
-      "EwTableauxEulerian.first_not_mem_descentBottoms": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (hn : instLTNat.lt 0 n),   Not (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms π) (EquivLike.toFunLike.coe π ⟨0, hn⟩))",
-      "EwTableauxEulerian.succ_mem_descentBottoms_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n) (hi : instLTNat.lt (instHAdd.hAdd i.val 1) n),   Iff     (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms π)       (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i.val 1, hi⟩))     (instLTFin.lt (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i.val 1, hi⟩) (EquivLike.toFunLike.coe π i))",
-      "EwTableauxEulerian.succ_not_mem_descentBottoms_iff": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n) (hi : instLTNat.lt (instHAdd.hAdd i.val 1) n),   Iff     (Not       (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms π)         (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i.val 1, hi⟩)))     (instLTFin.lt (EquivLike.toFunLike.coe π i) (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i.val 1, hi⟩))",
-      "EwTableauxEulerian.disjoint_ascentTops_bigDescentBottoms": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Disjoint (EwTableauxEulerian.ascentTops π) (EwTableauxEulerian.bigDescentBottoms π)",
-      "EwTableauxEulerian.freeCols_subset": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   Finset.instPartialOrder.le (EwTableauxEulerian.freeCols T S) S",
-      "EwTableauxEulerian.freeRows_subset": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   Finset.instPartialOrder.le (EwTableauxEulerian.freeRows T S) S",
-      "EwTableauxEulerian.mem_freeCols_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)) (c : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.freeCols T S) c)     (And (SetLike.instMembership.mem S c)       (And (Not (SetLike.instMembership.mem T.nonTopRows c))         (∀ (r : Fin n),           SetLike.instMembership.mem S r →             SetLike.instMembership.mem T.nonTopRows r → instLTFin.lt r c → Eq (T.entry (Option.some r) c) 0)))",
-      "EwTableauxEulerian.mem_freeRows_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)) (r : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.freeRows T S) r)     (And (SetLike.instMembership.mem S r)       (And (SetLike.instMembership.mem T.nonTopRows r)         (∀ (c : Fin n),           SetLike.instMembership.mem S c →             Not (SetLike.instMembership.mem T.nonTopRows c) → instLTFin.lt r c → Eq (T.entry (Option.some r) c) 1)))",
-      "EwTableauxEulerian.validState_univ": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n), EwTableauxEulerian.ValidState T Bool.true Finset.univ",
-      "EwTableauxEulerian.freeCols_nonempty_of_valid": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {S : Finset (Fin n)},   S.Nonempty → EwTableauxEulerian.ValidState T Bool.true S → (EwTableauxEulerian.freeCols T S).Nonempty",
-      "EwTableauxEulerian.freeRows_nonempty_of_valid": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {S : Finset (Fin n)},   S.Nonempty → EwTableauxEulerian.ValidState T Bool.false S → (EwTableauxEulerian.freeRows T S).Nonempty",
-      "EwTableauxEulerian.validState_sdiff_freeCols": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T Bool.false (Finset.instSDiff.sdiff S (EwTableauxEulerian.freeCols T S))",
-      "EwTableauxEulerian.validState_sdiff_freeRows": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T Bool.true (Finset.instSDiff.sdiff S (EwTableauxEulerian.freeRows T S))",
-      "EwTableauxEulerian.psiStep_empty": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (colTurn : Bool),   Eq (EwTableauxEulerian.psiStep T colTurn Finset.instEmptyCollection.emptyCollection) List.nil",
-      "EwTableauxEulerian.psiStep_mem_and_nodup": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (k : Nat) (colTurn : Bool) (S : Finset (Fin n)),   Eq S.card k →     EwTableauxEulerian.ValidState T colTurn S →       And         (∀ (x : Fin n),           Iff (List.instMembership.mem (EwTableauxEulerian.psiStep T colTurn S) x) (SetLike.instMembership.mem S x))         (EwTableauxEulerian.psiStep T colTurn S).Nodup",
-      "EwTableauxEulerian.psiStep_length": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (colTurn : Bool) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T colTurn S → Eq (EwTableauxEulerian.psiStep T colTurn S).length S.card",
-      "EwTableauxEulerian.psiList_mem": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (x : Fin n), List.instMembership.mem (EwTableauxEulerian.psiList T) x",
-      "EwTableauxEulerian.psiList_nodup": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n), (EwTableauxEulerian.psiList T).Nodup",
-      "EwTableauxEulerian.psiList_length": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n), Eq (EwTableauxEulerian.psiList T).length n",
-      "EwTableauxEulerian.psiFun_apply": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) (i : Fin n),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.psiFun T) i)     (List.instGetElemNatLtLength.getElem (EwTableauxEulerian.psiList T) i.val ⋯)",
-      "EwTableauxEulerian.psiFun_cell_one_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instLTFin.lt r c →         Iff (Eq (T.entry (Option.some r) c) 1)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) r)             (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) c))",
-      "EwTableauxEulerian.psiFun_cell_zero_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instLTFin.lt r c →         Iff (Eq (T.entry (Option.some r) c) 0)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) c)             (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) r))",
-      "EwTableauxEulerian.psiFun_nonTopRows": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq T.nonTopRows (EwTableauxEulerian.descentBottoms (EwTableauxEulerian.psiFun T))",
-      "EwTableauxEulerian.psiFun_injective": "∀ {n : Nat}, Function.Injective EwTableauxEulerian.psiFun",
-      "EwTableauxEulerian.psiFun_psiInvFun": "∀ {n : Nat} (π : Equiv.Perm (Fin n)), Eq (EwTableauxEulerian.psiFun (EwTableauxEulerian.psiInvFun π)) π",
-      "EwTableauxEulerian.psiInvFun_psiFun": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n), Eq (EwTableauxEulerian.psiInvFun (EwTableauxEulerian.psiFun T)) T",
-      "EwTableauxEulerian.card_ewTableau": "∀ (n : Nat), Eq (Fintype.card (EwTableauxEulerian.EWTableau n)) n.factorial",
-      "EwTableauxEulerian.psi_nonTopRows": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq T.nonTopRows (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))",
-      "EwTableauxEulerian.psi_cell_one_iff": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r →     Not (SetLike.instMembership.mem T.nonTopRows c) →       instLTFin.lt r c →         Iff (Eq (T.entry (Option.some r) c) 1)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) r)             (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) c))",
-      "EwTableauxEulerian.psi_col_has_zero_iff_not_rtlMin": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n) {c : Fin n},   Not (SetLike.instMembership.mem T.nonTopRows c) →     Iff (SetLike.instMembership.mem (EwTableauxEulerian.EWTableauOn.colsWithZero T) c)       (Not         (SetLike.instMembership.mem           (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) c))",
-      "EwTableauxEulerian.psi_colsWithZero_eq": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)     (Finset.instSDiff.sdiff Finset.univ       (Finset.instUnion.union (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))         (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))))",
-      "EwTableauxEulerian.psi_allOneCols_eq": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)     (Finset.instSDiff.sdiff (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))       (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)))",
-      "EwTableauxEulerian.psi_rowsWithOne_eq": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.rowsWithOne T)     (Finset.instSDiff.sdiff (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))       (EwTableauxEulerian.rtlMaxima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)))",
-      "EwTableauxEulerian.mem_defValuesOn_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α) (y : α),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.defValuesOn τ) y)     (Exists fun x => And (Eq (EquivLike.toFunLike.coe τ x) y) (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt y x))",
-      "EwTableauxEulerian.mem_excValuesOn_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α) (y : α),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.excValuesOn τ) y)     (Exists fun x => And (Eq (EquivLike.toFunLike.coe τ x) y) (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x y))",
-      "EwTableauxEulerian.mem_fixedPointsOn_iff": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α) (y : α),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.fixedPointsOn τ) y) (Eq (EquivLike.toFunLike.coe τ y) y)",
-      "EwTableauxEulerian.card_defValuesOn": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α),   Eq (EwTableauxEulerian.defValuesOn τ).card     (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt (EquivLike.toFunLike.coe τ x) x)         Finset.univ).card",
-      "EwTableauxEulerian.card_excValuesOn": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α),   Eq (EwTableauxEulerian.excValuesOn τ).card     (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x (EquivLike.toFunLike.coe τ x))         Finset.univ).card",
-      "EwTableauxEulerian.card_defValuesOn_symm": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α),   Eq (EwTableauxEulerian.defValuesOn (Equiv.symm τ)).card (EwTableauxEulerian.excValuesOn τ).card",
-      "EwTableauxEulerian.card_excValuesOn_symm": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (τ : Equiv.Perm α),   Eq (EwTableauxEulerian.excValuesOn (Equiv.symm τ)).card (EwTableauxEulerian.defValuesOn τ).card",
-      "EwTableauxEulerian.last_mem_rtlMinima": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (hn : instLTNat.lt 0 n),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π) (EquivLike.toFunLike.coe π ⟨instHSub.hSub n 1, ⋯⟩)",
-      "EwTableauxEulerian.pieceEnd_mem_rtlMinima": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π)     (EquivLike.toFunLike.coe π (EwTableauxEulerian.pieceEnd π i))",
-      "EwTableauxEulerian.le_pieceEnd": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n), instLEFin.le i (EwTableauxEulerian.pieceEnd π i)",
-      "EwTableauxEulerian.pieceEnd_le": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) {i q : Fin n},   instLEFin.le i q →     SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π) (EquivLike.toFunLike.coe π q) →       instLEFin.le (EwTableauxEulerian.pieceEnd π i) q",
-      "EwTableauxEulerian.pieceStart_le": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n), instLEFin.le (EwTableauxEulerian.pieceStart π i) i",
-      "EwTableauxEulerian.pieceStart_is_start": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n) (h : instLTNat.lt 0 (EwTableauxEulerian.pieceStart π i).val),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π)     (EquivLike.toFunLike.coe π ⟨instHSub.hSub (EwTableauxEulerian.pieceStart π i).val 1, ⋯⟩)",
-      "EwTableauxEulerian.pieceEnd_pieceStart": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) {i : Fin n},   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π) (EquivLike.toFunLike.coe π i) →     Eq (EwTableauxEulerian.pieceEnd π (EwTableauxEulerian.pieceStart π i)) i",
-      "EwTableauxEulerian.pieceStart_pieceEnd": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) {j : Fin n},   (∀ (h0 : instLTNat.lt 0 j.val),       SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima π)         (EquivLike.toFunLike.coe π ⟨instHSub.hSub j.val 1, ⋯⟩)) →     Eq (EwTableauxEulerian.pieceStart π (EwTableauxEulerian.pieceEnd π j)) j",
-      "EwTableauxEulerian.foataPosInv_foataPosMap": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (i : Fin n),   Eq (EwTableauxEulerian.foataPosInv π (EwTableauxEulerian.foataPosMap π i)) i",
-      "EwTableauxEulerian.foataPosMap_foataPosInv": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (j : Fin n),   Eq (EwTableauxEulerian.foataPosMap π (EwTableauxEulerian.foataPosInv π j)) j",
-      "EwTableauxEulerian.foataCutFun_apply": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (x : Fin n),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCutFun π) x)     (EquivLike.toFunLike.coe π (EwTableauxEulerian.foataPosMap π (EquivLike.toFunLike.coe (Equiv.symm π) x)))",
-      "EwTableauxEulerian.foataCutFun_symm_apply": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (y : Fin n),   Eq (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.foataCutFun π)) y)     (EquivLike.toFunLike.coe π (EwTableauxEulerian.foataPosInv π (EquivLike.toFunLike.coe (Equiv.symm π) y)))",
-      "EwTableauxEulerian.pieceEnd_le_letter": "∀ {n : Nat} (π : Equiv.Perm (Fin n)) (j : Fin n),   instLEFin.le (EquivLike.toFunLike.coe π (EwTableauxEulerian.pieceEnd π j)) (EquivLike.toFunLike.coe π j)",
-      "EwTableauxEulerian.foataCutFun_defValues": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.defValues (EwTableauxEulerian.foataCutFun π)) (EwTableauxEulerian.descentBottoms π)",
-      "EwTableauxEulerian.foataCutFun_fixedPoints": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.fixedPoints (EwTableauxEulerian.foataCutFun π))     (Finset.instSDiff.sdiff (EwTableauxEulerian.rtlMinima π) (EwTableauxEulerian.descentBottoms π))",
-      "EwTableauxEulerian.foataCutFun_excValues": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.excValues (EwTableauxEulerian.foataCutFun π))     (Finset.instSDiff.sdiff Finset.univ       (Finset.instUnion.union (EwTableauxEulerian.descentBottoms π) (EwTableauxEulerian.rtlMinima π)))",
-      "EwTableauxEulerian.foataLe_antisymm": "∀ {n : Nat} (τ : Equiv.Perm (Fin n)), Std.Antisymm (EwTableauxEulerian.foataLe τ)",
-      "EwTableauxEulerian.foataLe_trans": "∀ {n : Nat} (τ : Equiv.Perm (Fin n)), IsTrans (Fin n) (EwTableauxEulerian.foataLe τ)",
-      "EwTableauxEulerian.foataLe_total": "∀ {n : Nat} (τ : Equiv.Perm (Fin n)), Std.Total (EwTableauxEulerian.foataLe τ)",
-      "EwTableauxEulerian.foataCutFun_foataUncutFun": "∀ {n : Nat} (τ : Equiv.Perm (Fin n)), Eq (EwTableauxEulerian.foataCutFun (EwTableauxEulerian.foataUncutFun τ)) τ",
-      "EwTableauxEulerian.foataCutFun_bijective": "∀ (n : Nat), Function.Bijective EwTableauxEulerian.foataCutFun",
-      "EwTableauxEulerian.foataCut_apply": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCut n) π) (EwTableauxEulerian.foataCutFun π)",
-      "EwTableauxEulerian.tauBij_three_sets": "∀ {n : Nat} (T : EwTableauxEulerian.EWTableau n),   And (Eq T.nonTopRows (EwTableauxEulerian.defValues (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T)))     (And       (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)         (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T)))       (Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)         (EwTableauxEulerian.fixedPoints (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T))))",
-      "EwTableauxEulerian.ew_three_sets_bijection": "∀ (n : Nat),   Exists fun ψ =>     Exists fun τ =>       ∀ (T : EwTableauxEulerian.EWTableau n),         And (EwTableauxEulerian.IsPsiWord T (EquivLike.toFunLike.coe ψ T))           (And (EwTableauxEulerian.IsFoataCut (EquivLike.toFunLike.coe ψ T) (EquivLike.toFunLike.coe τ T))             (And (Eq T.nonTopRows (EwTableauxEulerian.defValues (EquivLike.toFunLike.coe τ T)))               (And                 (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)                   (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe τ T)))                 (Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)                   (EwTableauxEulerian.fixedPoints (EquivLike.toFunLike.coe τ T))))))",
-      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "∀ (n r c : Nat),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card r) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card c)))     (Fintype.card       (Subtype fun τ => And (Eq (EwTableauxEulerian.defValues τ).card r) (Eq (EwTableauxEulerian.excValues τ).card c)))",
-      "EwTableauxEulerian.ew_joint_row_col0_symm": "∀ (n r c : Nat),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card r) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card c)))     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card c) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card r)))",
-      "EwTableauxEulerian.card_descentBottoms_eq_card_descentPos": "∀ {n : Nat} (π : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.descentBottoms π).card (EwTableauxEulerian.descentPos π).card",
-      "EwTableauxEulerian.card_perm_desCount_eq_eulerianNumber": "∀ (n k : Nat),   Eq (Fintype.card (Subtype fun π => Eq (EwTableauxEulerian.descentBottoms π).card k))     (EwTableauxEulerian.eulerianNumber n k)",
-      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "∀ (n k : Nat),   Eq (Fintype.card (Subtype fun τ => Eq (EwTableauxEulerian.excValues τ).card k))     (EwTableauxEulerian.eulerianNumber n k)",
-      "EwTableauxEulerian.card_perm_ascCount_eq_eulerianNumber": "∀ (n k : Nat),   Eq (Fintype.card (Subtype fun π => Eq (EwTableauxEulerian.ascentTops π).card k))     (EwTableauxEulerian.eulerianNumber n k)",
-      "EwTableauxEulerian.conjecture53_all_n": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (k : Nat),       Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card k))         (EwTableauxEulerian.eulerianNumber n k)",
-      "EwTableauxEulerian.conjecture53_eq_excCount": "∀ (n k : Nat),   Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card k))     (Fintype.card       (Subtype fun τ => Eq (Finset.filter (fun x => instLTFin.lt x (EquivLike.toFunLike.coe τ x)) Finset.univ).card k))",
-      "EwTableauxEulerian.tauBijOn_three_sets": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   And (Eq T.nonTopRows (EwTableauxEulerian.defValuesOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn α) T)))     (And       (Eq T.colsWithZero (EwTableauxEulerian.excValuesOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn α) T)))       (Eq T.allOneCols (EwTableauxEulerian.fixedPointsOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn α) T))))",
-      "EwTableauxEulerian.ew_derangement_count_eq_perm": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (R : Finset α),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows R) (Eq T.allOneCols Finset.instEmptyCollection.emptyCollection)))     (Fintype.card       (Subtype fun τ =>         And (Eq (EwTableauxEulerian.defValuesOn τ) R)           (Eq (EwTableauxEulerian.fixedPointsOn τ) Finset.instEmptyCollection.emptyCollection)))",
-      "EwTableauxEulerian.chromPoly_eval_nat": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (k : Nat),   Eq (Polynomial.eval k.cast (EwTableauxEulerian.chromPoly G)) (EwTableauxEulerian.properColoringCount G k).cast",
-      "EwTableauxEulerian.poly_eq_of_eval_nat": "∀ {P Q : Polynomial Int}, (∀ (k : Nat), Eq (Polynomial.eval k.cast P) (Polynomial.eval k.cast Q)) → Eq P Q",
-      "EwTableauxEulerian.chromPoly_congr": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype W]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj] (e : G.Iso H), Eq (EwTableauxEulerian.chromPoly G) (EwTableauxEulerian.chromPoly H)",
-      "EwTableauxEulerian.betaInv_congr": "∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype W]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj] (e : G.Iso H), Eq (EwTableauxEulerian.betaInv G) (EwTableauxEulerian.betaInv H)",
-      "EwTableauxEulerian.deleteEdge_addEdge_of_not_adj": "∀ {V : Type u_1} {G : SimpleGraph V} {x y : V},   Not (G.Adj x y) → Eq (EwTableauxEulerian.deleteEdge (EwTableauxEulerian.addEdge G x y) x y) G",
-      "EwTableauxEulerian.contractEdge_addEdge_of_dom": "∀ {V : Type u_1} {G : SimpleGraph V} {t d : V},   (∀ (w : V), G.Adj d w → G.Adj t w) →     Eq (EwTableauxEulerian.contractEdge (EwTableauxEulerian.addEdge G d t) t d) (EwTableauxEulerian.deleteVertex G d)",
-      "EwTableauxEulerian.properColoringCount_del_contr": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {x y : V},   G.Adj x y →     ∀ (k : Nat),       Eq (EwTableauxEulerian.properColoringCount (EwTableauxEulerian.deleteEdge G x y) k)         (instHAdd.hAdd (EwTableauxEulerian.properColoringCount G k)           (EwTableauxEulerian.properColoringCount (EwTableauxEulerian.contractEdge G x y) k))",
-      "EwTableauxEulerian.chromPoly_del_contr": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {x y : V},   G.Adj x y →     Eq (EwTableauxEulerian.chromPoly G)       (instHSub.hSub (EwTableauxEulerian.chromPoly (EwTableauxEulerian.deleteEdge G x y))         (EwTableauxEulerian.chromPoly (EwTableauxEulerian.contractEdge G x y)))",
-      "EwTableauxEulerian.betaInv_del_contr": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {x y : V},   G.Adj x y →     Eq (EwTableauxEulerian.betaInv G)       (instHAdd.hAdd (EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteEdge G x y))         (EwTableauxEulerian.betaInv (EwTableauxEulerian.contractEdge G x y)))",
-      "EwTableauxEulerian.chromPoly_eval_one_eq_zero_of_adj": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {u v : V}, G.Adj u v → Eq (Polynomial.eval 1 (EwTableauxEulerian.chromPoly G)) 0",
-      "EwTableauxEulerian.betaInv_two_vertices_adj": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   Eq (Fintype.card V) 2 → ∀ {u v : V}, G.Adj u v → Eq (EwTableauxEulerian.betaInv G) 1",
-      "EwTableauxEulerian.betaInv_leaf_eq_zero": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {w z : V},   G.Adj w z →     (∀ (x : V), G.Adj w x → Eq x z) →       (Exists fun a => Exists fun b => (EwTableauxEulerian.deleteVertex G w).Adj a b) →         Eq (EwTableauxEulerian.betaInv G) 0",
-      "EwTableauxEulerian.betaInv_disconnected_of_two_edges": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (P : V → Prop) [DecidablePred P],   (∀ (a b : V), P a → Not (P b) → Not (G.Adj a b)) →     (Exists fun a => Exists fun b => And (P a) (And (P b) (G.Adj a b))) →       (Exists fun a => Exists fun b => And (Not (P a)) (And (Not (P b)) (G.Adj a b))) →         Eq (EwTableauxEulerian.betaInv G) 0",
-      "EwTableauxEulerian.bipolarCount_del_contr": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {u v x y : V},   G.Adj u v →     G.Adj x y →       ∀ (hyu : Ne y u) (hyv : Ne y v),         (Exists fun z => (EwTableauxEulerian.deleteEdge G x y).Adj x z) →           (Exists fun z => (EwTableauxEulerian.deleteEdge G x y).Adj y z) →             Eq (EwTableauxEulerian.bipolarCount G u v)               (instHAdd.hAdd (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.deleteEdge G x y) u v)                 (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.contractEdge G x y) ⟨u, ⋯⟩ ⟨v, ⋯⟩))",
-      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "∀ (m : Nat) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)   [inst_2 : DecidableRel G.Adj],   Eq G.edgeFinset.card m →     G.Connected →       instLENat.le 2 (Fintype.card V) →         ∀ {u v : V}, G.Adj u v → Eq (EwTableauxEulerian.bipolarCount G u v).cast (EwTableauxEulerian.betaInv G)",
-      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   G.Connected →     ∀ {d t : V},       Ne d t →         Not (G.Adj d t) →           (Exists fun w => G.Adj d w) →             (∀ (w : V), G.Adj d w → G.Adj t w) →               Eq (EwTableauxEulerian.bipolarCount G d t).cast                 (instHAdd.hAdd (EwTableauxEulerian.betaInv G)                   (EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex G d)))",
-      "EwTableauxEulerian.mem_rowSub_iff": "∀ {n : Nat} {A B : Finset (Fin n)} (x : EwTableauxEulerian.LabelSub A B),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rowSub A B) x) (SetLike.instMembership.mem B x.val)",
-      "EwTableauxEulerian.not_mem_rowSub_iff": "∀ {n : Nat} {A B : Finset (Fin n)},   Disjoint A B →     ∀ (x : EwTableauxEulerian.LabelSub A B),       Iff (Not (SetLike.instMembership.mem (EwTableauxEulerian.rowSub A B) x)) (SetLike.instMembership.mem A x.val)",
-      "EwTableauxEulerian.ew_sources_ordered": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {z w : α},   SetLike.instMembership.mem T.allOneCols z →     SetLike.instMembership.mem T.allZeroRows w → instDistribLatticeOfLinearOrder.toSemilatticeInf.lt z w",
-      "EwTableauxEulerian.ew_has_source_of_nonempty": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) [Nonempty α],   Or T.allOneCols.Nonempty T.allZeroRows.Nonempty",
-      "EwTableauxEulerian.ew_four_way_partition": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α),   And (Disjoint T.colsWithZero T.rowsWithOne)     (Eq (Finset.instUnion.union T.allOneCols T.allZeroRows)       (Finset.booleanAlgebra.compl (Finset.instUnion.union T.colsWithZero T.rowsWithOne)))",
-      "EwTableauxEulerian.ew_count_last_mem_B": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   SetLike.instMembership.mem B (Fin.last m) →     Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B))) 0",
-      "EwTableauxEulerian.ew_count_last_mem_D": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     Not (SetLike.instMembership.mem (Finset.instUnion.union A B) (Fin.last m)) →       Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))         (EwTableauxEulerian.derCount A B)",
-      "EwTableauxEulerian.ew_count_last_mem_A": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     SetLike.instMembership.mem A (Fin.last m) →       Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))         ((Finset.booleanAlgebra.compl (Finset.instUnion.union A B)).sum fun d =>           instHAdd.hAdd (EwTableauxEulerian.c1Count A B d) (EwTableauxEulerian.c2Count A B d))",
-      "EwTableauxEulerian.rhoBij_apply": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))) (x : Fin (instHAdd.hAdd m 1)),   Eq (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) x)     (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCutFun s)       (EquivLike.toFunLike.coe (EwTableauxEulerian.shiftPerm m) x))",
-      "EwTableauxEulerian.zero_mem_rtlMinima": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))), SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima s) 0",
-      "EwTableauxEulerian.rhoBij_last": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) (Fin.last m))     (EquivLike.toFunLike.coe s 0)",
-      "EwTableauxEulerian.rhoBij_symm_apply": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))) (y : Fin (instHAdd.hAdd m 1)),   Eq (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s)) y)     (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m))       (EquivLike.toFunLike.coe s (EwTableauxEulerian.foataPosInv s (EquivLike.toFunLike.coe (Equiv.symm s) y))))",
-      "EwTableauxEulerian.shiftPerm_symm_val_of_pos": "∀ {m : Nat} {x' : Fin (instHAdd.hAdd m 1)},   instLTNat.lt 0 x'.val →     Eq (instHAdd.hAdd (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m)) x').val 1) x'.val",
-      "EwTableauxEulerian.shiftPerm_symm_ne_last_of_pos": "∀ {m : Nat} {x' : Fin (instHAdd.hAdd m 1)},   instLTNat.lt 0 x'.val → Ne (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m)) x') (Fin.last m)",
-      "EwTableauxEulerian.rhoBij_ascentTops": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EwTableauxEulerian.ascentTops s)     (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s))",
-      "EwTableauxEulerian.rhoBij_bigDescentBottoms": "∀ {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EwTableauxEulerian.bigDescentBottoms s)     ((EwTableauxEulerian.defValues (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s)).erase       (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) (Fin.last m)))",
-      "EwTableauxEulerian.card_perm_exc_def_eq_derCount": "∀ {n : Nat} {C R : Finset (Fin n)},   Disjoint C R →     Eq       (Fintype.card         (Subtype fun ρ => And (Eq (EwTableauxEulerian.excValues ρ) C) (Eq (EwTableauxEulerian.defValues ρ) R)))       (EwTableauxEulerian.derCount C R)",
-      "EwTableauxEulerian.perm_count_last_mem_B": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   SetLike.instMembership.mem B (Fin.last m) →     Eq       (Fintype.card         (Subtype fun s => And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))       0",
-      "EwTableauxEulerian.perm_count_last_mem_D": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     Not (SetLike.instMembership.mem A (Fin.last m)) →       Eq         (Fintype.card           (Subtype fun s =>             And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))         (EwTableauxEulerian.derCount A B)",
-      "EwTableauxEulerian.perm_count_last_mem_A": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     SetLike.instMembership.mem A (Fin.last m) →       Eq         (Fintype.card           (Subtype fun s =>             And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))         ((Finset.booleanAlgebra.compl (Finset.instUnion.union A B)).sum fun d =>           instHAdd.hAdd             (instHAdd.hAdd (EwTableauxEulerian.derCount (Finset.instInsert.insert d (A.erase (Fin.last m))) B)               (EwTableauxEulerian.derCount (A.erase (Fin.last m)) (Finset.instInsert.insert d B)))             (EwTableauxEulerian.derCount (A.erase (Fin.last m)) B))",
-      "EwTableauxEulerian.ferrersGraphOn_connected_of_last_col": "∀ {m : Nat} {C R : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C R →     SetLike.instMembership.mem C (Fin.last m) →       And (EwTableauxEulerian.ferrersG C R).Connected         (instLENat.le 2 (Fintype.card (Option (EwTableauxEulerian.LabelSub C R))))",
-      "EwTableauxEulerian.c2Count_eq_bipolarCount": "∀ {m : Nat} {C' R' : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C' R' →     ∀ {d : Fin (instHAdd.hAdd m 1)},       Not (SetLike.instMembership.mem C' d) →         Not (SetLike.instMembership.mem R' d) →           Eq (EwTableauxEulerian.c2Count C' R' d)             (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG (Finset.instInsert.insert d C') R')               (Option.some ⟨d, ⋯⟩) Option.none)",
-      "EwTableauxEulerian.derCount_eq_bipolarCount_last": "∀ {m : Nat} {C' R' : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C' R' →     Not (SetLike.instMembership.mem C' (Fin.last m)) →       Not (SetLike.instMembership.mem R' (Fin.last m)) →         Eq (EwTableauxEulerian.derCount C' R')           (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG (Finset.instInsert.insert (Fin.last m) C') R')             (Option.some ⟨Fin.last m, ⋯⟩) Option.none)",
-      "EwTableauxEulerian.c1Count_eq_bipolarCount": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     SetLike.instMembership.mem A (Fin.last m) →       ∀ {d : Fin (instHAdd.hAdd m 1)},         Not (SetLike.instMembership.mem A d) →           Not (SetLike.instMembership.mem B d) →             Eq (EwTableauxEulerian.c1Count A B d)               (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG A (Finset.instInsert.insert d B))                 (Option.some ⟨d, ⋯⟩) Option.none)",
-      "EwTableauxEulerian.step4_term_identity": "∀ {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B →     SetLike.instMembership.mem A (Fin.last m) →       ∀ {d : Fin (instHAdd.hAdd m 1)},         SetLike.instMembership.mem (Finset.booleanAlgebra.compl (Finset.instUnion.union A B)) d →           Eq (instHAdd.hAdd (EwTableauxEulerian.c1Count A B d) (EwTableauxEulerian.c2Count A B d))             (instHAdd.hAdd               (instHAdd.hAdd (EwTableauxEulerian.derCount (Finset.instInsert.insert d (A.erase (Fin.last m))) B)                 (EwTableauxEulerian.derCount (A.erase (Fin.last m)) (Finset.instInsert.insert d B)))               (EwTableauxEulerian.derCount (A.erase (Fin.last m)) B))",
-      "EwTableauxEulerian.r23_2_2_set_valued_law": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (A B : Finset (Fin n)),       Disjoint A B →         Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))           (Fintype.card             (Subtype fun s =>               And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))",
-      "EwTableauxEulerian.r23_2_2_count_law": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (j k : Nat),       Eq         (Fintype.card           (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T).card j) (Eq (EwTableauxEulerian.YSet T).card k)))         (Fintype.card           (Subtype fun s => And (Eq (EwTableauxEulerian.ascCount s) j) (Eq (EwTableauxEulerian.bigDesCount s) k)))",
-      "EwTableauxEulerian.r23_2_2_perm_word_law": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (A B : Finset (Fin n)),       Disjoint A B →         Eq           (Fintype.card             (Subtype fun π =>               And                 (Eq                   (Finset.instSDiff.sdiff Finset.univ                     (Finset.instUnion.union (EwTableauxEulerian.descentBottoms π) (EwTableauxEulerian.rtlMinima π)))                   A)                 (Eq (Finset.instSDiff.sdiff (EwTableauxEulerian.descentBottoms π) (EwTableauxEulerian.rtlMaxima π)) B)))           (Fintype.card             (Subtype fun s =>               And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))",
+      "EwTableauxEulerian.Orientation.dir_eq_false_of_not_adj": "\u2200 {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   Not (G.Adj u v) \u2192 Eq (O.dir u v) Bool.false",
+      "EwTableauxEulerian.Orientation.dir_self": "\u2200 {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) (v : V), Eq (O.dir v v) Bool.false",
+      "EwTableauxEulerian.Orientation.dir_symm_eq_false": "\u2200 {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   Eq (O.dir u v) Bool.true \u2192 Eq (O.dir v u) Bool.false",
+      "EwTableauxEulerian.Orientation.dir_or_dir_of_adj": "\u2200 {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   G.Adj u v \u2192 Or (Eq (O.dir u v) Bool.true) (Eq (O.dir v u) Bool.true)",
+      "EwTableauxEulerian.Orientation.dir_eq_false_iff_rev_of_adj": "\u2200 {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {u v : V},   G.Adj u v \u2192 Iff (Eq (O.dir u v) Bool.false) (Eq (O.dir v u) Bool.true)",
+      "EwTableauxEulerian.Orientation.not_isSource_of_dir": "\u2200 {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {w u : V},   Eq (O.dir w u) Bool.true \u2192 Not (O.IsSource u)",
+      "EwTableauxEulerian.Orientation.not_isSink_of_dir": "\u2200 {V : Type u_1} {G : SimpleGraph V} (O : EwTableauxEulerian.Orientation G) {v w : V},   Eq (O.dir v w) Bool.true \u2192 Not (O.IsSink v)",
+      "EwTableauxEulerian.Orientation.exists_source_in_finset": "\u2200 {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic \u2192     \u2200 (S : Finset V),       S.Nonempty \u2192         Exists fun u =>           And (SetLike.instMembership.mem S u) (\u2200 (w : V), SetLike.instMembership.mem S w \u2192 Eq (O.dir w u) Bool.false)",
+      "EwTableauxEulerian.Orientation.exists_sink_in_finset": "\u2200 {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic \u2192     \u2200 (S : Finset V),       S.Nonempty \u2192         Exists fun v =>           And (SetLike.instMembership.mem S v) (\u2200 (w : V), SetLike.instMembership.mem S w \u2192 Eq (O.dir v w) Bool.false)",
+      "EwTableauxEulerian.Orientation.reachable_of_unique_source": "\u2200 {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic \u2192 \u2200 {u : V}, (\u2200 (x : V), Iff (O.IsSource x) (Eq x u)) \u2192 \u2200 (x : V), Ne x u \u2192 O.Reachable u x",
+      "EwTableauxEulerian.Orientation.reachable_of_unique_sink": "\u2200 {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (O : EwTableauxEulerian.Orientation G),   O.IsAcyclic \u2192 \u2200 {v : V}, (\u2200 (x : V), Iff (O.IsSink x) (Eq x v)) \u2192 \u2200 (x : V), Ne x v \u2192 O.Reachable x v",
+      "EwTableauxEulerian.EWTableauOn.ext": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] {T\u2081 T\u2082 : EwTableauxEulerian.EWTableauOn \u03b1},   Eq T\u2081.nonTopRows T\u2082.nonTopRows \u2192     (\u2200 (r : Option \u03b1) (c : \u03b1), EwTableauxEulerian.isCell T\u2081.nonTopRows r c \u2192 Eq (T\u2081.entry r c) (T\u2082.entry r c)) \u2192       Eq T\u2081 T\u2082",
+      "EwTableauxEulerian.fin2_eq_zero_or_one": "\u2200 (x : Fin 2), Or (Eq x 0) (Eq x 1)",
+      "EwTableauxEulerian.fin2_ne_zero_iff": "\u2200 (x : Fin 2), Iff (Ne x 0) (Eq x 1)",
+      "EwTableauxEulerian.fin2_ne_one_iff": "\u2200 (x : Fin 2), Iff (Ne x 1) (Eq x 0)",
+      "EwTableauxEulerian.EWTableauOn.mem_cols_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) (c : \u03b1),   Iff (SetLike.instMembership.mem T.cols c) (Not (SetLike.instMembership.mem T.nonTopRows c))",
+      "EwTableauxEulerian.EWTableauOn.mem_colsWithZero_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) (c : \u03b1),   Iff (SetLike.instMembership.mem T.colsWithZero c)     (And (Not (SetLike.instMembership.mem T.nonTopRows c))       (Exists fun r =>         And (SetLike.instMembership.mem T.nonTopRows r)           (And (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c) (Eq (T.entry (Option.some r) c) 0))))",
+      "EwTableauxEulerian.EWTableauOn.mem_allOneCols_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) (c : \u03b1),   Iff (SetLike.instMembership.mem T.allOneCols c)     (And (Not (SetLike.instMembership.mem T.nonTopRows c))       (\u2200 (r : \u03b1),         SetLike.instMembership.mem T.nonTopRows r \u2192           instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c \u2192 Eq (T.entry (Option.some r) c) 1))",
+      "EwTableauxEulerian.EWTableauOn.mem_rowsWithOne_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) (r : \u03b1),   Iff (SetLike.instMembership.mem T.rowsWithOne r)     (And (SetLike.instMembership.mem T.nonTopRows r)       (Exists fun c =>         And (Not (SetLike.instMembership.mem T.nonTopRows c))           (And (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c) (Eq (T.entry (Option.some r) c) 1))))",
+      "EwTableauxEulerian.EWTableauOn.mem_allZeroRows_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) (r : \u03b1),   Iff (SetLike.instMembership.mem T.allZeroRows r)     (And (SetLike.instMembership.mem T.nonTopRows r)       (\u2200 (c : \u03b1),         Not (SetLike.instMembership.mem T.nonTopRows c) \u2192           instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c \u2192 Eq (T.entry (Option.some r) c) 0))",
+      "EwTableauxEulerian.EWTableauOn.disjoint_colsWithZero_allOneCols": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1),   Disjoint T.colsWithZero T.allOneCols",
+      "EwTableauxEulerian.EWTableauOn.colsWithZero_union_allOneCols": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1),   Eq (Finset.instUnion.union T.colsWithZero T.allOneCols) T.cols",
+      "EwTableauxEulerian.EWTableauOn.disjoint_rowsWithOne_allZeroRows": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1),   Disjoint T.rowsWithOne T.allZeroRows",
+      "EwTableauxEulerian.EWTableauOn.rowsWithOne_union_allZeroRows": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1),   Eq (Finset.instUnion.union T.rowsWithOne T.allZeroRows) T.nonTopRows",
+      "EwTableauxEulerian.EWTableauOn.last_not_mem_nonTopRows": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau (instHAdd.hAdd n 1)),   Not (SetLike.instMembership.mem T.nonTopRows (Fin.last n))",
+      "EwTableauxEulerian.EWTableauOn.no_directed_four_cycle": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) {r\u2081 r\u2082 c\u2081 c\u2082 : \u03b1},   SetLike.instMembership.mem T.nonTopRows r\u2081 \u2192     SetLike.instMembership.mem T.nonTopRows r\u2082 \u2192       Not (SetLike.instMembership.mem T.nonTopRows c\u2081) \u2192         Not (SetLike.instMembership.mem T.nonTopRows c\u2082) \u2192           Ne r\u2081 r\u2082 \u2192             Ne c\u2081 c\u2082 \u2192               instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r\u2081 c\u2081 \u2192                 instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r\u2081 c\u2082 \u2192                   instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r\u2082 c\u2081 \u2192                     instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r\u2082 c\u2082 \u2192                       Not                         (And (Eq (T.entry (Option.some r\u2081) c\u2081) 0)                           (And (Eq (T.entry (Option.some r\u2082) c\u2081) 1)                             (And (Eq (T.entry (Option.some r\u2082) c\u2082) 0) (Eq (T.entry (Option.some r\u2081) c\u2082) 1))))",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso_nonTopRows": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] {\u03b2 : Type u_2} [inst_2 : Fintype \u03b2]   [inst_3 : LinearOrder \u03b2] (e : OrderIso \u03b1 \u03b2) (T : EwTableauxEulerian.EWTableauOn \u03b1),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).nonTopRows     (Finset.map e.toEmbedding T.nonTopRows)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso_colsWithZero": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] {\u03b2 : Type u_2} [inst_2 : Fintype \u03b2]   [inst_3 : LinearOrder \u03b2] (e : OrderIso \u03b1 \u03b2) (T : EwTableauxEulerian.EWTableauOn \u03b1),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).colsWithZero     (Finset.map e.toEmbedding T.colsWithZero)",
+      "EwTableauxEulerian.EWTableauOn.mapOrderIso_allOneCols": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] {\u03b2 : Type u_2} [inst_2 : Fintype \u03b2]   [inst_3 : LinearOrder \u03b2] (e : OrderIso \u03b1 \u03b2) (T : EwTableauxEulerian.EWTableauOn \u03b1),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.EWTableauOn.mapOrderIso e) T).allOneCols     (Finset.map e.toEmbedding T.allOneCols)",
+      "EwTableauxEulerian.ewToOrientation_dir_row_col": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) {r c : \u03b1},   SetLike.instMembership.mem T.nonTopRows r \u2192     Not (SetLike.instMembership.mem T.nonTopRows c) \u2192       instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c \u2192         Eq ((EwTableauxEulerian.ewToOrientation T).dir (Option.some r) (Option.some c))           ((instDecidableEqFin 2 (T.entry (Option.some r) c) 0).decide (Eq (T.entry (Option.some r) c) 0))",
+      "EwTableauxEulerian.ewToOrientation_dir_col_row": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) {r c : \u03b1},   SetLike.instMembership.mem T.nonTopRows r \u2192     Not (SetLike.instMembership.mem T.nonTopRows c) \u2192       instDistribLatticeOfLinearOrder.toSemilatticeInf.lt r c \u2192         Eq ((EwTableauxEulerian.ewToOrientation T).dir (Option.some c) (Option.some r))           ((instDecidableEqFin 2 (T.entry (Option.some r) c) 1).decide (Eq (T.entry (Option.some r) c) 1))",
+      "EwTableauxEulerian.ewToOrientation_isSink_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) (x : Option \u03b1),   Iff ((EwTableauxEulerian.ewToOrientation T).IsSink x) (Eq x Option.none)",
+      "EwTableauxEulerian.ewToOrientation_isSource_col_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) {c : \u03b1},   Not (SetLike.instMembership.mem T.nonTopRows c) \u2192     Iff ((EwTableauxEulerian.ewToOrientation T).IsSource (Option.some c)) (SetLike.instMembership.mem T.allOneCols c)",
+      "EwTableauxEulerian.ewToOrientation_isSource_row_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) {r : \u03b1},   SetLike.instMembership.mem T.nonTopRows r \u2192     Iff ((EwTableauxEulerian.ewToOrientation T).IsSource (Option.some r)) (SetLike.instMembership.mem T.allZeroRows r)",
+      "EwTableauxEulerian.ewToOrientation_isAcyclic": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1),   (EwTableauxEulerian.ewToOrientation T).IsAcyclic",
+      "EwTableauxEulerian.mem_descentBottoms_iff": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms \u03c0) b)     (Exists fun h =>       instLTFin.lt b (EquivLike.toFunLike.coe \u03c0 \u27e8instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm \u03c0) b).val 1, \u22ef\u27e9))",
+      "EwTableauxEulerian.mem_ascentTops_iff": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.ascentTops \u03c0) b)     (Exists fun h =>       instLTFin.lt (EquivLike.toFunLike.coe \u03c0 \u27e8instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm \u03c0) b).val 1, \u22ef\u27e9) b)",
+      "EwTableauxEulerian.mem_bigDescentBottoms_iff": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (b : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.bigDescentBottoms \u03c0) b)     (Exists fun h =>       instLENat.le (instHAdd.hAdd b.val 2)         (EquivLike.toFunLike.coe \u03c0 \u27e8instHSub.hSub (EquivLike.toFunLike.coe (Equiv.symm \u03c0) b).val 1, \u22ef\u27e9).val)",
+      "EwTableauxEulerian.mem_rtlMinima_iff": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (c : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima \u03c0) c)     (\u2200 (j : Fin n),       instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm \u03c0) c) j \u2192 instLTFin.lt c (EquivLike.toFunLike.coe \u03c0 j))",
+      "EwTableauxEulerian.mem_rtlMaxima_iff": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (r : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rtlMaxima \u03c0) r)     (\u2200 (j : Fin n),       instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm \u03c0) r) j \u2192 instLTFin.lt (EquivLike.toFunLike.coe \u03c0 j) r)",
+      "EwTableauxEulerian.first_not_mem_descentBottoms": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (hn : instLTNat.lt 0 n),   Not (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms \u03c0) (EquivLike.toFunLike.coe \u03c0 \u27e80, hn\u27e9))",
+      "EwTableauxEulerian.succ_mem_descentBottoms_iff": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (i : Fin n) (hi : instLTNat.lt (instHAdd.hAdd i.val 1) n),   Iff     (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms \u03c0)       (EquivLike.toFunLike.coe \u03c0 \u27e8instHAdd.hAdd i.val 1, hi\u27e9))     (instLTFin.lt (EquivLike.toFunLike.coe \u03c0 \u27e8instHAdd.hAdd i.val 1, hi\u27e9) (EquivLike.toFunLike.coe \u03c0 i))",
+      "EwTableauxEulerian.succ_not_mem_descentBottoms_iff": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (i : Fin n) (hi : instLTNat.lt (instHAdd.hAdd i.val 1) n),   Iff     (Not       (SetLike.instMembership.mem (EwTableauxEulerian.descentBottoms \u03c0)         (EquivLike.toFunLike.coe \u03c0 \u27e8instHAdd.hAdd i.val 1, hi\u27e9)))     (instLTFin.lt (EquivLike.toFunLike.coe \u03c0 i) (EquivLike.toFunLike.coe \u03c0 \u27e8instHAdd.hAdd i.val 1, hi\u27e9))",
+      "EwTableauxEulerian.disjoint_ascentTops_bigDescentBottoms": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)),   Disjoint (EwTableauxEulerian.ascentTops \u03c0) (EwTableauxEulerian.bigDescentBottoms \u03c0)",
+      "EwTableauxEulerian.freeCols_subset": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   Finset.instPartialOrder.le (EwTableauxEulerian.freeCols T S) S",
+      "EwTableauxEulerian.freeRows_subset": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   Finset.instPartialOrder.le (EwTableauxEulerian.freeRows T S) S",
+      "EwTableauxEulerian.mem_freeCols_iff": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)) (c : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.freeCols T S) c)     (And (SetLike.instMembership.mem S c)       (And (Not (SetLike.instMembership.mem T.nonTopRows c))         (\u2200 (r : Fin n),           SetLike.instMembership.mem S r \u2192             SetLike.instMembership.mem T.nonTopRows r \u2192 instLTFin.lt r c \u2192 Eq (T.entry (Option.some r) c) 0)))",
+      "EwTableauxEulerian.mem_freeRows_iff": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)) (r : Fin n),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.freeRows T S) r)     (And (SetLike.instMembership.mem S r)       (And (SetLike.instMembership.mem T.nonTopRows r)         (\u2200 (c : Fin n),           SetLike.instMembership.mem S c \u2192             Not (SetLike.instMembership.mem T.nonTopRows c) \u2192 instLTFin.lt r c \u2192 Eq (T.entry (Option.some r) c) 1)))",
+      "EwTableauxEulerian.validState_univ": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n), EwTableauxEulerian.ValidState T Bool.true Finset.univ",
+      "EwTableauxEulerian.freeCols_nonempty_of_valid": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) {S : Finset (Fin n)},   S.Nonempty \u2192 EwTableauxEulerian.ValidState T Bool.true S \u2192 (EwTableauxEulerian.freeCols T S).Nonempty",
+      "EwTableauxEulerian.freeRows_nonempty_of_valid": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) {S : Finset (Fin n)},   S.Nonempty \u2192 EwTableauxEulerian.ValidState T Bool.false S \u2192 (EwTableauxEulerian.freeRows T S).Nonempty",
+      "EwTableauxEulerian.validState_sdiff_freeCols": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T Bool.false (Finset.instSDiff.sdiff S (EwTableauxEulerian.freeCols T S))",
+      "EwTableauxEulerian.validState_sdiff_freeRows": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T Bool.true (Finset.instSDiff.sdiff S (EwTableauxEulerian.freeRows T S))",
+      "EwTableauxEulerian.psiStep_empty": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (colTurn : Bool),   Eq (EwTableauxEulerian.psiStep T colTurn Finset.instEmptyCollection.emptyCollection) List.nil",
+      "EwTableauxEulerian.psiStep_mem_and_nodup": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (k : Nat) (colTurn : Bool) (S : Finset (Fin n)),   Eq S.card k \u2192     EwTableauxEulerian.ValidState T colTurn S \u2192       And         (\u2200 (x : Fin n),           Iff (List.instMembership.mem (EwTableauxEulerian.psiStep T colTurn S) x) (SetLike.instMembership.mem S x))         (EwTableauxEulerian.psiStep T colTurn S).Nodup",
+      "EwTableauxEulerian.psiStep_length": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (colTurn : Bool) (S : Finset (Fin n)),   EwTableauxEulerian.ValidState T colTurn S \u2192 Eq (EwTableauxEulerian.psiStep T colTurn S).length S.card",
+      "EwTableauxEulerian.psiList_mem": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (x : Fin n), List.instMembership.mem (EwTableauxEulerian.psiList T) x",
+      "EwTableauxEulerian.psiList_nodup": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n), (EwTableauxEulerian.psiList T).Nodup",
+      "EwTableauxEulerian.psiList_length": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n), Eq (EwTableauxEulerian.psiList T).length n",
+      "EwTableauxEulerian.psiFun_apply": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) (i : Fin n),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.psiFun T) i)     (List.instGetElemNatLtLength.getElem (EwTableauxEulerian.psiList T) i.val \u22ef)",
+      "EwTableauxEulerian.psiFun_cell_one_iff": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r \u2192     Not (SetLike.instMembership.mem T.nonTopRows c) \u2192       instLTFin.lt r c \u2192         Iff (Eq (T.entry (Option.some r) c) 1)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) r)             (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) c))",
+      "EwTableauxEulerian.psiFun_cell_zero_iff": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r \u2192     Not (SetLike.instMembership.mem T.nonTopRows c) \u2192       instLTFin.lt r c \u2192         Iff (Eq (T.entry (Option.some r) c) 0)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) c)             (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.psiFun T)) r))",
+      "EwTableauxEulerian.psiFun_nonTopRows": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq T.nonTopRows (EwTableauxEulerian.descentBottoms (EwTableauxEulerian.psiFun T))",
+      "EwTableauxEulerian.psiFun_injective": "\u2200 {n : Nat}, Function.Injective EwTableauxEulerian.psiFun",
+      "EwTableauxEulerian.psiFun_psiInvFun": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)), Eq (EwTableauxEulerian.psiFun (EwTableauxEulerian.psiInvFun \u03c0)) \u03c0",
+      "EwTableauxEulerian.psiInvFun_psiFun": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n), Eq (EwTableauxEulerian.psiInvFun (EwTableauxEulerian.psiFun T)) T",
+      "EwTableauxEulerian.card_ewTableau": "\u2200 (n : Nat), Eq (Fintype.card (EwTableauxEulerian.EWTableau n)) n.factorial",
+      "EwTableauxEulerian.psi_nonTopRows": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq T.nonTopRows (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))",
+      "EwTableauxEulerian.psi_cell_one_iff": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) {r c : Fin n},   SetLike.instMembership.mem T.nonTopRows r \u2192     Not (SetLike.instMembership.mem T.nonTopRows c) \u2192       instLTFin.lt r c \u2192         Iff (Eq (T.entry (Option.some r) c) 1)           (instLTFin.lt (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) r)             (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) c))",
+      "EwTableauxEulerian.psi_col_has_zero_iff_not_rtlMin": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n) {c : Fin n},   Not (SetLike.instMembership.mem T.nonTopRows c) \u2192     Iff (SetLike.instMembership.mem (EwTableauxEulerian.EWTableauOn.colsWithZero T) c)       (Not         (SetLike.instMembership.mem           (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)) c))",
+      "EwTableauxEulerian.psi_colsWithZero_eq": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)     (Finset.instSDiff.sdiff Finset.univ       (Finset.instUnion.union (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))         (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))))",
+      "EwTableauxEulerian.psi_allOneCols_eq": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)     (Finset.instSDiff.sdiff (EwTableauxEulerian.rtlMinima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))       (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)))",
+      "EwTableauxEulerian.psi_rowsWithOne_eq": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n),   Eq (EwTableauxEulerian.EWTableauOn.rowsWithOne T)     (Finset.instSDiff.sdiff (EwTableauxEulerian.descentBottoms (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T))       (EwTableauxEulerian.rtlMaxima (EquivLike.toFunLike.coe (EwTableauxEulerian.Psi n) T)))",
+      "EwTableauxEulerian.mem_defValuesOn_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (\u03c4 : Equiv.Perm \u03b1) (y : \u03b1),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.defValuesOn \u03c4) y)     (Exists fun x => And (Eq (EquivLike.toFunLike.coe \u03c4 x) y) (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt y x))",
+      "EwTableauxEulerian.mem_excValuesOn_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (\u03c4 : Equiv.Perm \u03b1) (y : \u03b1),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.excValuesOn \u03c4) y)     (Exists fun x => And (Eq (EquivLike.toFunLike.coe \u03c4 x) y) (instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x y))",
+      "EwTableauxEulerian.mem_fixedPointsOn_iff": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (\u03c4 : Equiv.Perm \u03b1) (y : \u03b1),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.fixedPointsOn \u03c4) y) (Eq (EquivLike.toFunLike.coe \u03c4 y) y)",
+      "EwTableauxEulerian.card_defValuesOn": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (\u03c4 : Equiv.Perm \u03b1),   Eq (EwTableauxEulerian.defValuesOn \u03c4).card     (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt (EquivLike.toFunLike.coe \u03c4 x) x)         Finset.univ).card",
+      "EwTableauxEulerian.card_excValuesOn": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (\u03c4 : Equiv.Perm \u03b1),   Eq (EwTableauxEulerian.excValuesOn \u03c4).card     (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x (EquivLike.toFunLike.coe \u03c4 x))         Finset.univ).card",
+      "EwTableauxEulerian.card_defValuesOn_symm": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (\u03c4 : Equiv.Perm \u03b1),   Eq (EwTableauxEulerian.defValuesOn (Equiv.symm \u03c4)).card (EwTableauxEulerian.excValuesOn \u03c4).card",
+      "EwTableauxEulerian.card_excValuesOn_symm": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (\u03c4 : Equiv.Perm \u03b1),   Eq (EwTableauxEulerian.excValuesOn (Equiv.symm \u03c4)).card (EwTableauxEulerian.defValuesOn \u03c4).card",
+      "EwTableauxEulerian.last_mem_rtlMinima": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (hn : instLTNat.lt 0 n),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima \u03c0) (EquivLike.toFunLike.coe \u03c0 \u27e8instHSub.hSub n 1, \u22ef\u27e9)",
+      "EwTableauxEulerian.pieceEnd_mem_rtlMinima": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (i : Fin n),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima \u03c0)     (EquivLike.toFunLike.coe \u03c0 (EwTableauxEulerian.pieceEnd \u03c0 i))",
+      "EwTableauxEulerian.le_pieceEnd": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (i : Fin n), instLEFin.le i (EwTableauxEulerian.pieceEnd \u03c0 i)",
+      "EwTableauxEulerian.pieceEnd_le": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) {i q : Fin n},   instLEFin.le i q \u2192     SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima \u03c0) (EquivLike.toFunLike.coe \u03c0 q) \u2192       instLEFin.le (EwTableauxEulerian.pieceEnd \u03c0 i) q",
+      "EwTableauxEulerian.pieceStart_le": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (i : Fin n), instLEFin.le (EwTableauxEulerian.pieceStart \u03c0 i) i",
+      "EwTableauxEulerian.pieceStart_is_start": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (i : Fin n) (h : instLTNat.lt 0 (EwTableauxEulerian.pieceStart \u03c0 i).val),   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima \u03c0)     (EquivLike.toFunLike.coe \u03c0 \u27e8instHSub.hSub (EwTableauxEulerian.pieceStart \u03c0 i).val 1, \u22ef\u27e9)",
+      "EwTableauxEulerian.pieceEnd_pieceStart": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) {i : Fin n},   SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima \u03c0) (EquivLike.toFunLike.coe \u03c0 i) \u2192     Eq (EwTableauxEulerian.pieceEnd \u03c0 (EwTableauxEulerian.pieceStart \u03c0 i)) i",
+      "EwTableauxEulerian.pieceStart_pieceEnd": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) {j : Fin n},   (\u2200 (h0 : instLTNat.lt 0 j.val),       SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima \u03c0)         (EquivLike.toFunLike.coe \u03c0 \u27e8instHSub.hSub j.val 1, \u22ef\u27e9)) \u2192     Eq (EwTableauxEulerian.pieceStart \u03c0 (EwTableauxEulerian.pieceEnd \u03c0 j)) j",
+      "EwTableauxEulerian.foataPosInv_foataPosMap": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (i : Fin n),   Eq (EwTableauxEulerian.foataPosInv \u03c0 (EwTableauxEulerian.foataPosMap \u03c0 i)) i",
+      "EwTableauxEulerian.foataPosMap_foataPosInv": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (j : Fin n),   Eq (EwTableauxEulerian.foataPosMap \u03c0 (EwTableauxEulerian.foataPosInv \u03c0 j)) j",
+      "EwTableauxEulerian.foataCutFun_apply": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (x : Fin n),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCutFun \u03c0) x)     (EquivLike.toFunLike.coe \u03c0 (EwTableauxEulerian.foataPosMap \u03c0 (EquivLike.toFunLike.coe (Equiv.symm \u03c0) x)))",
+      "EwTableauxEulerian.foataCutFun_symm_apply": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (y : Fin n),   Eq (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.foataCutFun \u03c0)) y)     (EquivLike.toFunLike.coe \u03c0 (EwTableauxEulerian.foataPosInv \u03c0 (EquivLike.toFunLike.coe (Equiv.symm \u03c0) y)))",
+      "EwTableauxEulerian.pieceEnd_le_letter": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)) (j : Fin n),   instLEFin.le (EquivLike.toFunLike.coe \u03c0 (EwTableauxEulerian.pieceEnd \u03c0 j)) (EquivLike.toFunLike.coe \u03c0 j)",
+      "EwTableauxEulerian.foataCutFun_defValues": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.defValues (EwTableauxEulerian.foataCutFun \u03c0)) (EwTableauxEulerian.descentBottoms \u03c0)",
+      "EwTableauxEulerian.foataCutFun_fixedPoints": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.fixedPoints (EwTableauxEulerian.foataCutFun \u03c0))     (Finset.instSDiff.sdiff (EwTableauxEulerian.rtlMinima \u03c0) (EwTableauxEulerian.descentBottoms \u03c0))",
+      "EwTableauxEulerian.foataCutFun_excValues": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.excValues (EwTableauxEulerian.foataCutFun \u03c0))     (Finset.instSDiff.sdiff Finset.univ       (Finset.instUnion.union (EwTableauxEulerian.descentBottoms \u03c0) (EwTableauxEulerian.rtlMinima \u03c0)))",
+      "EwTableauxEulerian.foataLe_antisymm": "\u2200 {n : Nat} (\u03c4 : Equiv.Perm (Fin n)), Std.Antisymm (EwTableauxEulerian.foataLe \u03c4)",
+      "EwTableauxEulerian.foataLe_trans": "\u2200 {n : Nat} (\u03c4 : Equiv.Perm (Fin n)), IsTrans (Fin n) (EwTableauxEulerian.foataLe \u03c4)",
+      "EwTableauxEulerian.foataLe_total": "\u2200 {n : Nat} (\u03c4 : Equiv.Perm (Fin n)), Std.Total (EwTableauxEulerian.foataLe \u03c4)",
+      "EwTableauxEulerian.foataCutFun_foataUncutFun": "\u2200 {n : Nat} (\u03c4 : Equiv.Perm (Fin n)), Eq (EwTableauxEulerian.foataCutFun (EwTableauxEulerian.foataUncutFun \u03c4)) \u03c4",
+      "EwTableauxEulerian.foataCutFun_bijective": "\u2200 (n : Nat), Function.Bijective EwTableauxEulerian.foataCutFun",
+      "EwTableauxEulerian.foataCut_apply": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)),   Eq (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCut n) \u03c0) (EwTableauxEulerian.foataCutFun \u03c0)",
+      "EwTableauxEulerian.tauBij_three_sets": "\u2200 {n : Nat} (T : EwTableauxEulerian.EWTableau n),   And (Eq T.nonTopRows (EwTableauxEulerian.defValues (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T)))     (And       (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)         (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T)))       (Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)         (EwTableauxEulerian.fixedPoints (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBij n) T))))",
+      "EwTableauxEulerian.ew_three_sets_bijection": "\u2200 (n : Nat),   Exists fun \u03c8 =>     Exists fun \u03c4 =>       \u2200 (T : EwTableauxEulerian.EWTableau n),         And (EwTableauxEulerian.IsPsiWord T (EquivLike.toFunLike.coe \u03c8 T))           (And (EwTableauxEulerian.IsFoataCut (EquivLike.toFunLike.coe \u03c8 T) (EquivLike.toFunLike.coe \u03c4 T))             (And (Eq T.nonTopRows (EwTableauxEulerian.defValues (EquivLike.toFunLike.coe \u03c4 T)))               (And                 (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T)                   (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe \u03c4 T)))                 (Eq (EwTableauxEulerian.EWTableauOn.allOneCols T)                   (EwTableauxEulerian.fixedPoints (EquivLike.toFunLike.coe \u03c4 T))))))",
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "\u2200 (n r c : Nat),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card r) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card c)))     (Fintype.card       (Subtype fun \u03c4 => And (Eq (EwTableauxEulerian.defValues \u03c4).card r) (Eq (EwTableauxEulerian.excValues \u03c4).card c)))",
+      "EwTableauxEulerian.ew_joint_row_col0_symm": "\u2200 (n r c : Nat),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card r) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card c)))     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows.card c) (Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card r)))",
+      "EwTableauxEulerian.card_descentBottoms_eq_card_descentPos": "\u2200 {n : Nat} (\u03c0 : Equiv.Perm (Fin n)),   Eq (EwTableauxEulerian.descentBottoms \u03c0).card (EwTableauxEulerian.descentPos \u03c0).card",
+      "EwTableauxEulerian.card_perm_desCount_eq_eulerianNumber": "\u2200 (n k : Nat),   Eq (Fintype.card (Subtype fun \u03c0 => Eq (EwTableauxEulerian.descentBottoms \u03c0).card k))     (EwTableauxEulerian.eulerianNumber n k)",
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "\u2200 (n k : Nat),   Eq (Fintype.card (Subtype fun \u03c4 => Eq (EwTableauxEulerian.excValues \u03c4).card k))     (EwTableauxEulerian.eulerianNumber n k)",
+      "EwTableauxEulerian.card_perm_ascCount_eq_eulerianNumber": "\u2200 (n k : Nat),   Eq (Fintype.card (Subtype fun \u03c0 => Eq (EwTableauxEulerian.ascentTops \u03c0).card k))     (EwTableauxEulerian.eulerianNumber n k)",
+      "EwTableauxEulerian.conjecture53_all_n": "\u2200 (n : Nat),   instLENat.le 1 n \u2192     \u2200 (k : Nat),       Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card k))         (EwTableauxEulerian.eulerianNumber n k)",
+      "EwTableauxEulerian.conjecture53_eq_excCount": "\u2200 (n k : Nat),   Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card k))     (Fintype.card       (Subtype fun \u03c4 => Eq (Finset.filter (fun x => instLTFin.lt x (EquivLike.toFunLike.coe \u03c4 x)) Finset.univ).card k))",
+      "EwTableauxEulerian.tauBijOn_three_sets": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1),   And (Eq T.nonTopRows (EwTableauxEulerian.defValuesOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn \u03b1) T)))     (And       (Eq T.colsWithZero (EwTableauxEulerian.excValuesOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn \u03b1) T)))       (Eq T.allOneCols (EwTableauxEulerian.fixedPointsOn (EquivLike.toFunLike.coe (EwTableauxEulerian.tauBijOn \u03b1) T))))",
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (R : Finset \u03b1),   Eq     (Fintype.card       (Subtype fun T => And (Eq T.nonTopRows R) (Eq T.allOneCols Finset.instEmptyCollection.emptyCollection)))     (Fintype.card       (Subtype fun \u03c4 =>         And (Eq (EwTableauxEulerian.defValuesOn \u03c4) R)           (Eq (EwTableauxEulerian.fixedPointsOn \u03c4) Finset.instEmptyCollection.emptyCollection)))",
+      "EwTableauxEulerian.chromPoly_eval_nat": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (k : Nat),   Eq (Polynomial.eval k.cast (EwTableauxEulerian.chromPoly G)) (EwTableauxEulerian.properColoringCount G k).cast",
+      "EwTableauxEulerian.poly_eq_of_eval_nat": "\u2200 {P Q : Polynomial Int}, (\u2200 (k : Nat), Eq (Polynomial.eval k.cast P) (Polynomial.eval k.cast Q)) \u2192 Eq P Q",
+      "EwTableauxEulerian.chromPoly_congr": "\u2200 {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype W]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj] (e : G.Iso H), Eq (EwTableauxEulerian.chromPoly G) (EwTableauxEulerian.chromPoly H)",
+      "EwTableauxEulerian.betaInv_congr": "\u2200 {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype W]   [inst_3 : DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W} [inst_4 : DecidableRel G.Adj]   [inst_5 : DecidableRel H.Adj] (e : G.Iso H), Eq (EwTableauxEulerian.betaInv G) (EwTableauxEulerian.betaInv H)",
+      "EwTableauxEulerian.deleteEdge_addEdge_of_not_adj": "\u2200 {V : Type u_1} {G : SimpleGraph V} {x y : V},   Not (G.Adj x y) \u2192 Eq (EwTableauxEulerian.deleteEdge (EwTableauxEulerian.addEdge G x y) x y) G",
+      "EwTableauxEulerian.contractEdge_addEdge_of_dom": "\u2200 {V : Type u_1} {G : SimpleGraph V} {t d : V},   (\u2200 (w : V), G.Adj d w \u2192 G.Adj t w) \u2192     Eq (EwTableauxEulerian.contractEdge (EwTableauxEulerian.addEdge G d t) t d) (EwTableauxEulerian.deleteVertex G d)",
+      "EwTableauxEulerian.properColoringCount_del_contr": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) {x y : V},   G.Adj x y \u2192     \u2200 (k : Nat),       Eq (EwTableauxEulerian.properColoringCount (EwTableauxEulerian.deleteEdge G x y) k)         (instHAdd.hAdd (EwTableauxEulerian.properColoringCount G k)           (EwTableauxEulerian.properColoringCount (EwTableauxEulerian.contractEdge G x y) k))",
+      "EwTableauxEulerian.chromPoly_del_contr": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {x y : V},   G.Adj x y \u2192     Eq (EwTableauxEulerian.chromPoly G)       (instHSub.hSub (EwTableauxEulerian.chromPoly (EwTableauxEulerian.deleteEdge G x y))         (EwTableauxEulerian.chromPoly (EwTableauxEulerian.contractEdge G x y)))",
+      "EwTableauxEulerian.betaInv_del_contr": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {x y : V},   G.Adj x y \u2192     Eq (EwTableauxEulerian.betaInv G)       (instHAdd.hAdd (EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteEdge G x y))         (EwTableauxEulerian.betaInv (EwTableauxEulerian.contractEdge G x y)))",
+      "EwTableauxEulerian.chromPoly_eval_one_eq_zero_of_adj": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {u v : V}, G.Adj u v \u2192 Eq (Polynomial.eval 1 (EwTableauxEulerian.chromPoly G)) 0",
+      "EwTableauxEulerian.betaInv_two_vertices_adj": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   Eq (Fintype.card V) 2 \u2192 \u2200 {u v : V}, G.Adj u v \u2192 Eq (EwTableauxEulerian.betaInv G) 1",
+      "EwTableauxEulerian.betaInv_leaf_eq_zero": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {w z : V},   G.Adj w z \u2192     (\u2200 (x : V), G.Adj w x \u2192 Eq x z) \u2192       (Exists fun a => Exists fun b => (EwTableauxEulerian.deleteVertex G w).Adj a b) \u2192         Eq (EwTableauxEulerian.betaInv G) 0",
+      "EwTableauxEulerian.betaInv_disconnected_of_two_edges": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   (P : V \u2192 Prop) [DecidablePred P],   (\u2200 (a b : V), P a \u2192 Not (P b) \u2192 Not (G.Adj a b)) \u2192     (Exists fun a => Exists fun b => And (P a) (And (P b) (G.Adj a b))) \u2192       (Exists fun a => Exists fun b => And (Not (P a)) (And (Not (P b)) (G.Adj a b))) \u2192         Eq (EwTableauxEulerian.betaInv G) 0",
+      "EwTableauxEulerian.bipolarCount_del_contr": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]   {u v x y : V},   G.Adj u v \u2192     G.Adj x y \u2192       \u2200 (hyu : Ne y u) (hyv : Ne y v),         (Exists fun z => (EwTableauxEulerian.deleteEdge G x y).Adj x z) \u2192           (Exists fun z => (EwTableauxEulerian.deleteEdge G x y).Adj y z) \u2192             Eq (EwTableauxEulerian.bipolarCount G u v)               (instHAdd.hAdd (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.deleteEdge G x y) u v)                 (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.contractEdge G x y) \u27e8u, \u22ef\u27e9 \u27e8v, \u22ef\u27e9))",
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "\u2200 (m : Nat) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)   [inst_2 : DecidableRel G.Adj],   Eq G.edgeFinset.card m \u2192     G.Connected \u2192       instLENat.le 2 (Fintype.card V) \u2192         \u2200 {u v : V}, G.Adj u v \u2192 Eq (EwTableauxEulerian.bipolarCount G u v).cast (EwTableauxEulerian.betaInv G)",
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],   G.Connected \u2192     \u2200 {d t : V},       Ne d t \u2192         Not (G.Adj d t) \u2192           (Exists fun w => G.Adj d w) \u2192             (\u2200 (w : V), G.Adj d w \u2192 G.Adj t w) \u2192               Eq (EwTableauxEulerian.bipolarCount G d t).cast                 (instHAdd.hAdd (EwTableauxEulerian.betaInv G)                   (EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex G d)))",
+      "EwTableauxEulerian.mem_rowSub_iff": "\u2200 {n : Nat} {A B : Finset (Fin n)} (x : EwTableauxEulerian.LabelSub A B),   Iff (SetLike.instMembership.mem (EwTableauxEulerian.rowSub A B) x) (SetLike.instMembership.mem B x.val)",
+      "EwTableauxEulerian.not_mem_rowSub_iff": "\u2200 {n : Nat} {A B : Finset (Fin n)},   Disjoint A B \u2192     \u2200 (x : EwTableauxEulerian.LabelSub A B),       Iff (Not (SetLike.instMembership.mem (EwTableauxEulerian.rowSub A B) x)) (SetLike.instMembership.mem A x.val)",
+      "EwTableauxEulerian.ew_sources_ordered": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) {z w : \u03b1},   SetLike.instMembership.mem T.allOneCols z \u2192     SetLike.instMembership.mem T.allZeroRows w \u2192 instDistribLatticeOfLinearOrder.toSemilatticeInf.lt z w",
+      "EwTableauxEulerian.ew_has_source_of_nonempty": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) [Nonempty \u03b1],   Or T.allOneCols.Nonempty T.allZeroRows.Nonempty",
+      "EwTableauxEulerian.ew_four_way_partition": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1),   And (Disjoint T.colsWithZero T.rowsWithOne)     (Eq (Finset.instUnion.union T.allOneCols T.allZeroRows)       (Finset.booleanAlgebra.compl (Finset.instUnion.union T.colsWithZero T.rowsWithOne)))",
+      "EwTableauxEulerian.ew_count_last_mem_B": "\u2200 {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   SetLike.instMembership.mem B (Fin.last m) \u2192     Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B))) 0",
+      "EwTableauxEulerian.ew_count_last_mem_D": "\u2200 {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B \u2192     Not (SetLike.instMembership.mem (Finset.instUnion.union A B) (Fin.last m)) \u2192       Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))         (EwTableauxEulerian.derCount A B)",
+      "EwTableauxEulerian.ew_count_last_mem_A": "\u2200 {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B \u2192     SetLike.instMembership.mem A (Fin.last m) \u2192       Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))         ((Finset.booleanAlgebra.compl (Finset.instUnion.union A B)).sum fun d =>           instHAdd.hAdd (EwTableauxEulerian.c1Count A B d) (EwTableauxEulerian.c2Count A B d))",
+      "EwTableauxEulerian.rhoBij_apply": "\u2200 {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))) (x : Fin (instHAdd.hAdd m 1)),   Eq (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) x)     (EquivLike.toFunLike.coe (EwTableauxEulerian.foataCutFun s)       (EquivLike.toFunLike.coe (EwTableauxEulerian.shiftPerm m) x))",
+      "EwTableauxEulerian.zero_mem_rtlMinima": "\u2200 {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))), SetLike.instMembership.mem (EwTableauxEulerian.rtlMinima s) 0",
+      "EwTableauxEulerian.rhoBij_last": "\u2200 {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) (Fin.last m))     (EquivLike.toFunLike.coe s 0)",
+      "EwTableauxEulerian.rhoBij_symm_apply": "\u2200 {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))) (y : Fin (instHAdd.hAdd m 1)),   Eq (EquivLike.toFunLike.coe (Equiv.symm (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s)) y)     (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m))       (EquivLike.toFunLike.coe s (EwTableauxEulerian.foataPosInv s (EquivLike.toFunLike.coe (Equiv.symm s) y))))",
+      "EwTableauxEulerian.shiftPerm_symm_val_of_pos": "\u2200 {m : Nat} {x' : Fin (instHAdd.hAdd m 1)},   instLTNat.lt 0 x'.val \u2192     Eq (instHAdd.hAdd (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m)) x').val 1) x'.val",
+      "EwTableauxEulerian.shiftPerm_symm_ne_last_of_pos": "\u2200 {m : Nat} {x' : Fin (instHAdd.hAdd m 1)},   instLTNat.lt 0 x'.val \u2192 Ne (EquivLike.toFunLike.coe (Equiv.symm (EwTableauxEulerian.shiftPerm m)) x') (Fin.last m)",
+      "EwTableauxEulerian.rhoBij_ascentTops": "\u2200 {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EwTableauxEulerian.ascentTops s)     (EwTableauxEulerian.excValues (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s))",
+      "EwTableauxEulerian.rhoBij_bigDescentBottoms": "\u2200 {m : Nat} (s : Equiv.Perm (Fin (instHAdd.hAdd m 1))),   Eq (EwTableauxEulerian.bigDescentBottoms s)     ((EwTableauxEulerian.defValues (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s)).erase       (EquivLike.toFunLike.coe (EquivLike.toFunLike.coe (EwTableauxEulerian.rhoBij m) s) (Fin.last m)))",
+      "EwTableauxEulerian.card_perm_exc_def_eq_derCount": "\u2200 {n : Nat} {C R : Finset (Fin n)},   Disjoint C R \u2192     Eq       (Fintype.card         (Subtype fun \u03c1 => And (Eq (EwTableauxEulerian.excValues \u03c1) C) (Eq (EwTableauxEulerian.defValues \u03c1) R)))       (EwTableauxEulerian.derCount C R)",
+      "EwTableauxEulerian.perm_count_last_mem_B": "\u2200 {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   SetLike.instMembership.mem B (Fin.last m) \u2192     Eq       (Fintype.card         (Subtype fun s => And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))       0",
+      "EwTableauxEulerian.perm_count_last_mem_D": "\u2200 {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B \u2192     Not (SetLike.instMembership.mem A (Fin.last m)) \u2192       Eq         (Fintype.card           (Subtype fun s =>             And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))         (EwTableauxEulerian.derCount A B)",
+      "EwTableauxEulerian.perm_count_last_mem_A": "\u2200 {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B \u2192     SetLike.instMembership.mem A (Fin.last m) \u2192       Eq         (Fintype.card           (Subtype fun s =>             And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))         ((Finset.booleanAlgebra.compl (Finset.instUnion.union A B)).sum fun d =>           instHAdd.hAdd             (instHAdd.hAdd (EwTableauxEulerian.derCount (Finset.instInsert.insert d (A.erase (Fin.last m))) B)               (EwTableauxEulerian.derCount (A.erase (Fin.last m)) (Finset.instInsert.insert d B)))             (EwTableauxEulerian.derCount (A.erase (Fin.last m)) B))",
+      "EwTableauxEulerian.ferrersGraphOn_connected_of_last_col": "\u2200 {m : Nat} {C R : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C R \u2192     SetLike.instMembership.mem C (Fin.last m) \u2192       And (EwTableauxEulerian.ferrersG C R).Connected         (instLENat.le 2 (Fintype.card (Option (EwTableauxEulerian.LabelSub C R))))",
+      "EwTableauxEulerian.c2Count_eq_bipolarCount": "\u2200 {m : Nat} {C' R' : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C' R' \u2192     \u2200 {d : Fin (instHAdd.hAdd m 1)},       Not (SetLike.instMembership.mem C' d) \u2192         Not (SetLike.instMembership.mem R' d) \u2192           Eq (EwTableauxEulerian.c2Count C' R' d)             (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG (Finset.instInsert.insert d C') R')               (Option.some \u27e8d, \u22ef\u27e9) Option.none)",
+      "EwTableauxEulerian.derCount_eq_bipolarCount_last": "\u2200 {m : Nat} {C' R' : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint C' R' \u2192     Not (SetLike.instMembership.mem C' (Fin.last m)) \u2192       Not (SetLike.instMembership.mem R' (Fin.last m)) \u2192         Eq (EwTableauxEulerian.derCount C' R')           (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG (Finset.instInsert.insert (Fin.last m) C') R')             (Option.some \u27e8Fin.last m, \u22ef\u27e9) Option.none)",
+      "EwTableauxEulerian.c1Count_eq_bipolarCount": "\u2200 {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B \u2192     SetLike.instMembership.mem A (Fin.last m) \u2192       \u2200 {d : Fin (instHAdd.hAdd m 1)},         Not (SetLike.instMembership.mem A d) \u2192           Not (SetLike.instMembership.mem B d) \u2192             Eq (EwTableauxEulerian.c1Count A B d)               (EwTableauxEulerian.bipolarCount (EwTableauxEulerian.ferrersG A (Finset.instInsert.insert d B))                 (Option.some \u27e8d, \u22ef\u27e9) Option.none)",
+      "EwTableauxEulerian.step4_term_identity": "\u2200 {m : Nat} {A B : Finset (Fin (instHAdd.hAdd m 1))},   Disjoint A B \u2192     SetLike.instMembership.mem A (Fin.last m) \u2192       \u2200 {d : Fin (instHAdd.hAdd m 1)},         SetLike.instMembership.mem (Finset.booleanAlgebra.compl (Finset.instUnion.union A B)) d \u2192           Eq (instHAdd.hAdd (EwTableauxEulerian.c1Count A B d) (EwTableauxEulerian.c2Count A B d))             (instHAdd.hAdd               (instHAdd.hAdd (EwTableauxEulerian.derCount (Finset.instInsert.insert d (A.erase (Fin.last m))) B)                 (EwTableauxEulerian.derCount (A.erase (Fin.last m)) (Finset.instInsert.insert d B)))               (EwTableauxEulerian.derCount (A.erase (Fin.last m)) B))",
+      "EwTableauxEulerian.r23_2_2_set_valued_law": "\u2200 (n : Nat),   instLENat.le 1 n \u2192     \u2200 (A B : Finset (Fin n)),       Disjoint A B \u2192         Eq (Fintype.card (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T) A) (Eq (EwTableauxEulerian.YSet T) B)))           (Fintype.card             (Subtype fun s =>               And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))",
+      "EwTableauxEulerian.r23_2_2_count_law": "\u2200 (n : Nat),   instLENat.le 1 n \u2192     \u2200 (j k : Nat),       Eq         (Fintype.card           (Subtype fun T => And (Eq (EwTableauxEulerian.XSet T).card j) (Eq (EwTableauxEulerian.YSet T).card k)))         (Fintype.card           (Subtype fun s => And (Eq (EwTableauxEulerian.ascCount s) j) (Eq (EwTableauxEulerian.bigDesCount s) k)))",
+      "EwTableauxEulerian.r23_2_2_perm_word_law": "\u2200 (n : Nat),   instLENat.le 1 n \u2192     \u2200 (A B : Finset (Fin n)),       Disjoint A B \u2192         Eq           (Fintype.card             (Subtype fun \u03c0 =>               And                 (Eq                   (Finset.instSDiff.sdiff Finset.univ                     (Finset.instUnion.union (EwTableauxEulerian.descentBottoms \u03c0) (EwTableauxEulerian.rtlMinima \u03c0)))                   A)                 (Eq (Finset.instSDiff.sdiff (EwTableauxEulerian.descentBottoms \u03c0) (EwTableauxEulerian.rtlMaxima \u03c0)) B)))           (Fintype.card             (Subtype fun s =>               And (Eq (EwTableauxEulerian.ascentTops s) A) (Eq (EwTableauxEulerian.bigDescentBottoms s) B)))",
       "EwTableauxEulerian.sanity_card_ewTableau_1_2_3_4": "And (Eq (Fintype.card (EwTableauxEulerian.EWTableau 1)) 1)   (And (Eq (Fintype.card (EwTableauxEulerian.EWTableau 2)) 2)     (And (Eq (Fintype.card (EwTableauxEulerian.EWTableau 3)) 6)       (Eq (Fintype.card (EwTableauxEulerian.EWTableau 4)) 24)))",
       "EwTableauxEulerian.sanity_conjecture53_n3": "And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 0)) 1)   (And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 1)) 4)     (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 2)) 1))",
       "EwTableauxEulerian.sanity_conjecture53_n4": "And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 0)) 1)   (And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 1)) 11)     (And (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 2)) 11)       (Eq (Fintype.card (Subtype fun T => Eq (EwTableauxEulerian.EWTableauOn.colsWithZero T).card 3)) 1)))",
-      "EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous": "instLTNat.lt 0   (Fintype.card     (Subtype fun T =>       And         (Eq (EwTableauxEulerian.XSet T)           (Finset.instSingleton.singleton ⟨2, EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous._proof_1⟩))         (Eq (EwTableauxEulerian.YSet T)           (Finset.instSingleton.singleton ⟨0, EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous._proof_2⟩))))",
-      "EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous": "instLTNat.lt 0   (Fintype.card     (Subtype fun T =>       And         (Eq (EwTableauxEulerian.XSet T)           (Finset.instInsert.insert ⟨2, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_1⟩             (Finset.instSingleton.singleton ⟨3, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_2⟩)))         (Eq (EwTableauxEulerian.YSet T)           (Finset.instSingleton.singleton ⟨0, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_3⟩))))"
+      "EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous": "instLTNat.lt 0   (Fintype.card     (Subtype fun T =>       And         (Eq (EwTableauxEulerian.XSet T)           (Finset.instSingleton.singleton \u27e82, EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous._proof_1\u27e9))         (Eq (EwTableauxEulerian.YSet T)           (Finset.instSingleton.singleton \u27e80, EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous._proof_2\u27e9))))",
+      "EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous": "instLTNat.lt 0   (Fintype.card     (Subtype fun T =>       And         (Eq (EwTableauxEulerian.XSet T)           (Finset.instInsert.insert \u27e82, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_1\u27e9             (Finset.instSingleton.singleton \u27e83, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_2\u27e9)))         (Eq (EwTableauxEulerian.YSet T)           (Finset.instSingleton.singleton \u27e80, EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous._proof_3\u27e9))))"
     },
     "trusted_definition_surface": [
       "EwTableauxEulerian.EWTableau (EwTableauxEulerian.Defs)",
@@ -408,20 +407,20 @@
     "errors": [],
     "spec_module": "Challenge",
     "statements": {
-      "EwTableauxEulerian.card_ewTableau": "∀ (n : ℕ), Fintype.card (EwTableauxEulerian.EWTableau n) = n.factorial",
-      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "∀ (n k : ℕ), Fintype.card { τ : Equiv.Perm (Fin n) // (EwTableauxEulerian.excValues τ).card = k } = EwTableauxEulerian.eulerianNumber n k",
-      "EwTableauxEulerian.conjecture53_all_n": "∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = EwTableauxEulerian.eulerianNumber n k",
-      "EwTableauxEulerian.conjecture53_eq_excCount": "∀ (n k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = Fintype.card { τ : Equiv.Perm (Fin n) // {x : Fin n | x < τ x}.card = k }",
-      "EwTableauxEulerian.ew_three_sets_bijection": "∀ (n : ℕ), ∃ (ψ : EwTableauxEulerian.EWTableau n ≃ Equiv.Perm (Fin n)) (τ : EwTableauxEulerian.EWTableau n ≃ Equiv.Perm (Fin n)), ∀ (T : EwTableauxEulerian.EWTableau n), EwTableauxEulerian.IsPsiWord T (ψ T) ∧ EwTableauxEulerian.IsFoataCut (ψ T) (τ T) ∧ T.nonTopRows = EwTableauxEulerian.defValues (τ T) ∧ EwTableauxEulerian.EWTableauOn.colsWithZero T = EwTableauxEulerian.excValues (τ T) ∧ EwTableauxEulerian.EWTableauOn.allOneCols T = EwTableauxEulerian.fixedPoints (τ T)",
-      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "∀ (n r c : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { τ : Equiv.Perm (Fin n) // (EwTableauxEulerian.defValues τ).card = r ∧ (EwTableauxEulerian.excValues τ).card = c }",
-      "EwTableauxEulerian.ew_joint_row_col0_symm": "∀ (n r c : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = c ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = r }",
-      "EwTableauxEulerian.ew_derangement_count_eq_perm": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (R : Finset α), Fintype.card { T : EwTableauxEulerian.EWTableauOn α // T.nonTopRows = R ∧ T.allOneCols = ∅ } = Fintype.card { τ : Equiv.Perm α // EwTableauxEulerian.defValuesOn τ = R ∧ EwTableauxEulerian.fixedPointsOn τ = ∅ }",
-      "EwTableauxEulerian.ew_sources_ordered": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (T : EwTableauxEulerian.EWTableauOn α) {z w : α}, z ∈ T.allOneCols → w ∈ T.allZeroRows → z < w",
-      "EwTableauxEulerian.r23_2_2_set_valued_law": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { T : EwTableauxEulerian.EWTableau n // EwTableauxEulerian.XSet T = A ∧ EwTableauxEulerian.YSet T = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
-      "EwTableauxEulerian.r23_2_2_count_law": "∀ (n : ℕ), 1 ≤ n → ∀ (j k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.XSet T).card = j ∧ (EwTableauxEulerian.YSet T).card = k } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascCount s = j ∧ EwTableauxEulerian.bigDesCount s = k }",
-      "EwTableauxEulerian.r23_2_2_perm_word_law": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { π : Equiv.Perm (Fin n) // Finset.univ \\ (EwTableauxEulerian.descentBottoms π ∪ EwTableauxEulerian.rtlMinima π) = A ∧ EwTableauxEulerian.descentBottoms π \\ EwTableauxEulerian.rtlMaxima π = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
-      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "∀ (m : ℕ) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.edgeFinset.card = m → G.Connected → 2 ≤ Fintype.card V → ∀ {u v : V}, G.Adj u v → ↑(EwTableauxEulerian.bipolarCount G u v) = EwTableauxEulerian.betaInv G",
-      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.Connected → ∀ {d t : V}, d ≠ t → ¬G.Adj d t → (∃ (w : V), G.Adj d w) → (∀ (w : V), G.Adj d w → G.Adj t w) → ↑(EwTableauxEulerian.bipolarCount G d t) = EwTableauxEulerian.betaInv G + EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex G d)"
+      "EwTableauxEulerian.card_ewTableau": "\u2200 (n : \u2115), Fintype.card (EwTableauxEulerian.EWTableau n) = n.factorial",
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "\u2200 (n k : \u2115), Fintype.card { \u03c4 : Equiv.Perm (Fin n) // (EwTableauxEulerian.excValues \u03c4).card = k } = EwTableauxEulerian.eulerianNumber n k",
+      "EwTableauxEulerian.conjecture53_all_n": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (k : \u2115), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = EwTableauxEulerian.eulerianNumber n k",
+      "EwTableauxEulerian.conjecture53_eq_excCount": "\u2200 (n k : \u2115), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = Fintype.card { \u03c4 : Equiv.Perm (Fin n) // {x : Fin n | x < \u03c4 x}.card = k }",
+      "EwTableauxEulerian.ew_three_sets_bijection": "\u2200 (n : \u2115), \u2203 (\u03c8 : EwTableauxEulerian.EWTableau n \u2243 Equiv.Perm (Fin n)) (\u03c4 : EwTableauxEulerian.EWTableau n \u2243 Equiv.Perm (Fin n)), \u2200 (T : EwTableauxEulerian.EWTableau n), EwTableauxEulerian.IsPsiWord T (\u03c8 T) \u2227 EwTableauxEulerian.IsFoataCut (\u03c8 T) (\u03c4 T) \u2227 T.nonTopRows = EwTableauxEulerian.defValues (\u03c4 T) \u2227 EwTableauxEulerian.EWTableauOn.colsWithZero T = EwTableauxEulerian.excValues (\u03c4 T) \u2227 EwTableauxEulerian.EWTableauOn.allOneCols T = EwTableauxEulerian.fixedPoints (\u03c4 T)",
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "\u2200 (n r c : \u2115), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r \u2227 (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { \u03c4 : Equiv.Perm (Fin n) // (EwTableauxEulerian.defValues \u03c4).card = r \u2227 (EwTableauxEulerian.excValues \u03c4).card = c }",
+      "EwTableauxEulerian.ew_joint_row_col0_symm": "\u2200 (n r c : \u2115), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r \u2227 (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = c \u2227 (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = r }",
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (R : Finset \u03b1), Fintype.card { T : EwTableauxEulerian.EWTableauOn \u03b1 // T.nonTopRows = R \u2227 T.allOneCols = \u2205 } = Fintype.card { \u03c4 : Equiv.Perm \u03b1 // EwTableauxEulerian.defValuesOn \u03c4 = R \u2227 EwTableauxEulerian.fixedPointsOn \u03c4 = \u2205 }",
+      "EwTableauxEulerian.ew_sources_ordered": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] [inst_1 : LinearOrder \u03b1] (T : EwTableauxEulerian.EWTableauOn \u03b1) {z w : \u03b1}, z \u2208 T.allOneCols \u2192 w \u2208 T.allZeroRows \u2192 z < w",
+      "EwTableauxEulerian.r23_2_2_set_valued_law": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (A B : Finset (Fin n)), Disjoint A B \u2192 Fintype.card { T : EwTableauxEulerian.EWTableau n // EwTableauxEulerian.XSet T = A \u2227 EwTableauxEulerian.YSet T = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A \u2227 EwTableauxEulerian.bigDescentBottoms s = B }",
+      "EwTableauxEulerian.r23_2_2_count_law": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (j k : \u2115), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.XSet T).card = j \u2227 (EwTableauxEulerian.YSet T).card = k } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascCount s = j \u2227 EwTableauxEulerian.bigDesCount s = k }",
+      "EwTableauxEulerian.r23_2_2_perm_word_law": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (A B : Finset (Fin n)), Disjoint A B \u2192 Fintype.card { \u03c0 : Equiv.Perm (Fin n) // Finset.univ \\ (EwTableauxEulerian.descentBottoms \u03c0 \u222a EwTableauxEulerian.rtlMinima \u03c0) = A \u2227 EwTableauxEulerian.descentBottoms \u03c0 \\ EwTableauxEulerian.rtlMaxima \u03c0 = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A \u2227 EwTableauxEulerian.bigDescentBottoms s = B }",
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "\u2200 (m : \u2115) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.edgeFinset.card = m \u2192 G.Connected \u2192 2 \u2264 Fintype.card V \u2192 \u2200 {u v : V}, G.Adj u v \u2192 \u2191(EwTableauxEulerian.bipolarCount G u v) = EwTableauxEulerian.betaInv G",
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "\u2200 {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.Connected \u2192 \u2200 {d t : V}, d \u2260 t \u2192 \u00acG.Adj d t \u2192 (\u2203 (w : V), G.Adj d w) \u2192 (\u2200 (w : V), G.Adj d w \u2192 G.Adj t w) \u2192 \u2191(EwTableauxEulerian.bipolarCount G d t) = EwTableauxEulerian.betaInv G + EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex G d)"
     },
     "statement_sha256": {
       "EwTableauxEulerian.card_ewTableau": "e89c8a60e61d2133a8e2c7a16a5de642ca31fd2f19dcade86a9be8e78754868a",
@@ -456,20 +455,20 @@
       "EwTableauxEulerian.unique_source_sink_nonadj_dom": 12
     },
     "nonvacuity": {
-      "EwTableauxEulerian.card_ewTableau": "∃ (n : ℕ), True",
-      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "∃ (n : ℕ) (k : ℕ), True",
-      "EwTableauxEulerian.conjecture53_all_n": "∃ (n : ℕ) (_ : 1 ≤ n) (k : ℕ), True",
-      "EwTableauxEulerian.conjecture53_eq_excCount": "∃ (n : ℕ) (k : ℕ), True",
-      "EwTableauxEulerian.ew_three_sets_bijection": "∃ (n : ℕ), True",
-      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "∃ (n : ℕ) (r : ℕ) (c : ℕ), True",
-      "EwTableauxEulerian.ew_joint_row_col0_symm": "∃ (n : ℕ) (r : ℕ) (c : ℕ), True",
-      "EwTableauxEulerian.ew_derangement_count_eq_perm": "∃ (α : Type u_1) (inst : Fintype α) (inst : LinearOrder α) (R : Finset α), True",
-      "EwTableauxEulerian.ew_sources_ordered": "∃ (α : Type u_1) (inst : Fintype α) (inst_1 : LinearOrder α) (T : EwTableauxEulerian.EWTableauOn α) (z : α) (w : α) (_ : z ∈ T.allOneCols) (_ : w ∈ T.allZeroRows), True",
-      "EwTableauxEulerian.r23_2_2_set_valued_law": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True",
-      "EwTableauxEulerian.r23_2_2_count_law": "∃ (n : ℕ) (_ : 1 ≤ n) (j : ℕ) (k : ℕ), True",
-      "EwTableauxEulerian.r23_2_2_perm_word_law": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True",
-      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "∃ (m : ℕ) (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (G : SimpleGraph V) (inst_2 : DecidableRel G.Adj) (_ : G.edgeFinset.card = m) (_ : G.Connected) (_ : 2 ≤ Fintype.card V) (u : V) (v : V) (_ : G.Adj u v), True",
-      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "∃ (V : Type u_1) (inst : Fintype V) (inst : DecidableEq V) (G : SimpleGraph V) (inst : DecidableRel G.Adj) (_ : G.Connected) (d : V) (t : V) (_ : d ≠ t) (_ : ¬G.Adj d t) (_ : ∃ (w : V), G.Adj d w) (_ : ∀ (w : V), G.Adj d w → G.Adj t w), True"
+      "EwTableauxEulerian.card_ewTableau": "\u2203 (n : \u2115), True",
+      "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber": "\u2203 (n : \u2115) (k : \u2115), True",
+      "EwTableauxEulerian.conjecture53_all_n": "\u2203 (n : \u2115) (_ : 1 \u2264 n) (k : \u2115), True",
+      "EwTableauxEulerian.conjecture53_eq_excCount": "\u2203 (n : \u2115) (k : \u2115), True",
+      "EwTableauxEulerian.ew_three_sets_bijection": "\u2203 (n : \u2115), True",
+      "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc": "\u2203 (n : \u2115) (r : \u2115) (c : \u2115), True",
+      "EwTableauxEulerian.ew_joint_row_col0_symm": "\u2203 (n : \u2115) (r : \u2115) (c : \u2115), True",
+      "EwTableauxEulerian.ew_derangement_count_eq_perm": "\u2203 (\u03b1 : Type u_1) (inst : Fintype \u03b1) (inst : LinearOrder \u03b1) (R : Finset \u03b1), True",
+      "EwTableauxEulerian.ew_sources_ordered": "\u2203 (\u03b1 : Type u_1) (inst : Fintype \u03b1) (inst_1 : LinearOrder \u03b1) (T : EwTableauxEulerian.EWTableauOn \u03b1) (z : \u03b1) (w : \u03b1) (_ : z \u2208 T.allOneCols) (_ : w \u2208 T.allZeroRows), True",
+      "EwTableauxEulerian.r23_2_2_set_valued_law": "\u2203 (n : \u2115) (_ : 1 \u2264 n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True",
+      "EwTableauxEulerian.r23_2_2_count_law": "\u2203 (n : \u2115) (_ : 1 \u2264 n) (j : \u2115) (k : \u2115), True",
+      "EwTableauxEulerian.r23_2_2_perm_word_law": "\u2203 (n : \u2115) (_ : 1 \u2264 n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True",
+      "EwTableauxEulerian.greene_zaslavsky_unique_source_sink": "\u2203 (m : \u2115) (V : Type u_1) (inst : Fintype V) (inst_1 : DecidableEq V) (G : SimpleGraph V) (inst_2 : DecidableRel G.Adj) (_ : G.edgeFinset.card = m) (_ : G.Connected) (_ : 2 \u2264 Fintype.card V) (u : V) (v : V) (_ : G.Adj u v), True",
+      "EwTableauxEulerian.unique_source_sink_nonadj_dom": "\u2203 (V : Type u_1) (inst : Fintype V) (inst : DecidableEq V) (G : SimpleGraph V) (inst : DecidableRel G.Adj) (_ : G.Connected) (d : V) (t : V) (_ : d \u2260 t) (_ : \u00acG.Adj d t) (_ : \u2203 (w : V), G.Adj d w) (_ : \u2200 (w : V), G.Adj d w \u2192 G.Adj t w), True"
     },
     "witnesses": {
       "EwTableauxEulerian.card_ewTableau": [
@@ -598,7 +597,7 @@
           "EwTableauxEulerian.Sanity.deleteVertex_pos._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.deleteVertex_pos",
-        "statement": "(EwTableauxEulerian.deleteVertex ⊤ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩).Adj ⟨⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1⟩ ⟨⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_2⟩"
+        "statement": "(EwTableauxEulerian.deleteVertex \u22a4 \u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9).Adj \u27e8\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1\u27e9 \u27e8\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_2\u27e9"
       },
       {
         "axioms": [],
@@ -606,7 +605,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.card_ewTableau_nonvacuous",
-        "statement": "∃ (_n : ℕ), True"
+        "statement": "\u2203 (_n : \u2115), True"
       },
       {
         "axioms": [
@@ -623,7 +622,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1"
         ],
         "name": "EwTableauxEulerian.Sanity.isBipolar_neg",
-        "statement": "¬EwTableauxEulerian.Sanity.k2Ori.IsBipolar ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+        "statement": "\u00acEwTableauxEulerian.Sanity.k2Ori.IsBipolar \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9 \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9"
       },
       {
         "axioms": [
@@ -640,7 +639,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.isPsiWord_pos",
-        "statement": "EwTableauxEulerian.IsPsiWord EwTableauxEulerian.Sanity.sampleTab (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+        "statement": "EwTableauxEulerian.IsPsiWord EwTableauxEulerian.Sanity.sampleTab (Equiv.swap \u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9)"
       },
       {
         "axioms": [],
@@ -648,7 +647,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous",
-        "statement": "∃ (_n : ℕ) (_r : ℕ) (_c : ℕ), True"
+        "statement": "\u2203 (_n : \u2115) (_r : \u2115) (_c : \u2115), True"
       },
       {
         "axioms": [
@@ -664,7 +663,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.rtlMaxima_pos",
-        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∈ EwTableauxEulerian.rtlMaxima EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9 \u2208 EwTableauxEulerian.rtlMaxima EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -680,7 +679,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.excValuesOn_neg",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.excValuesOn EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2209 EwTableauxEulerian.excValuesOn EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [],
@@ -690,7 +689,7 @@
           "EwTableauxEulerian.eulerianNumber"
         ],
         "name": "EwTableauxEulerian.Sanity.eulerianNumber_neg",
-        "statement": "EwTableauxEulerian.eulerianNumber 3 3 ≠ 1"
+        "statement": "EwTableauxEulerian.eulerianNumber 3 3 \u2260 1"
       },
       {
         "axioms": [
@@ -706,7 +705,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.bipolarCount_neg",
-        "statement": "EwTableauxEulerian.bipolarCount ⊤ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ ≠ 0"
+        "statement": "EwTableauxEulerian.bipolarCount \u22a4 \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9 \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9 \u2260 0"
       },
       {
         "axioms": [
@@ -721,7 +720,7 @@
           "EwTableauxEulerian.EWTableauOn.instFintype"
         ],
         "name": "EwTableauxEulerian.Sanity.card_ewTableauOn_neg",
-        "statement": "Fintype.card (EwTableauxEulerian.EWTableauOn (Fin 3)) ≠ 5"
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableauOn (Fin 3)) \u2260 5"
       },
       {
         "axioms": [
@@ -737,7 +736,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.cols_neg",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.EWTableauOn.cols EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2209 EwTableauxEulerian.EWTableauOn.cols EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -766,7 +765,7 @@
           "EwTableauxEulerian.Orientation"
         ],
         "name": "EwTableauxEulerian.Sanity.orientation_neg",
-        "statement": "¬IsEmpty (EwTableauxEulerian.Orientation ⊤)"
+        "statement": "\u00acIsEmpty (EwTableauxEulerian.Orientation \u22a4)"
       },
       {
         "axioms": [],
@@ -774,7 +773,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous",
-        "statement": "∃ (_n : ℕ) (_k : ℕ), True"
+        "statement": "\u2203 (_n : \u2115) (_k : \u2115), True"
       },
       {
         "axioms": [
@@ -790,7 +789,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.xSet_neg",
-        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∉ EwTableauxEulerian.XSet EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9 \u2209 EwTableauxEulerian.XSet EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -802,7 +801,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.ew_derangement_count_eq_perm_nonvacuous",
-        "statement": "∃ (α : Type) (x : Fintype α) (x : LinearOrder α) (_R : Finset α), True"
+        "statement": "\u2203 (\u03b1 : Type) (x : Fintype \u03b1) (x : LinearOrder \u03b1) (_R : Finset \u03b1), True"
       },
       {
         "axioms": [
@@ -817,7 +816,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.rowLt_not_some_none",
-        "statement": "¬EwTableauxEulerian.rowLt (some ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩) none"
+        "statement": "\u00acEwTableauxEulerian.rowLt (some \u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9) none"
       },
       {
         "axioms": [
@@ -833,7 +832,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.ySet_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.YSet EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.YSet EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [],
@@ -841,7 +840,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.r23_2_2_count_law_nonvacuous",
-        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_j : ℕ) (_k : ℕ), True"
+        "statement": "\u2203 (n : \u2115) (_ : 1 \u2264 n) (_j : \u2115) (_k : \u2115), True"
       },
       {
         "axioms": [
@@ -857,7 +856,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.ascentTops_pos",
-        "statement": "EwTableauxEulerian.ascentTops EwTableauxEulerian.Sanity.samplePerm = {⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩}"
+        "statement": "EwTableauxEulerian.ascentTops EwTableauxEulerian.Sanity.samplePerm = {\u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9}"
       },
       {
         "axioms": [
@@ -873,7 +872,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.defValuesOn_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.defValuesOn EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.defValuesOn EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -889,7 +888,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.excValuesOn_pos",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.excValuesOn EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2208 EwTableauxEulerian.excValuesOn EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -905,7 +904,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.isSource_neg",
-        "statement": "¬EwTableauxEulerian.Sanity.k2Ori.IsSource ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+        "statement": "\u00acEwTableauxEulerian.Sanity.k2Ori.IsSource \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9"
       },
       {
         "axioms": [
@@ -919,7 +918,7 @@
           "EwTableauxEulerian.betaInv"
         ],
         "name": "EwTableauxEulerian.Sanity.betaInv_neg",
-        "statement": "EwTableauxEulerian.betaInv ⊤ ≠ 0"
+        "statement": "EwTableauxEulerian.betaInv \u22a4 \u2260 0"
       },
       {
         "axioms": [
@@ -935,7 +934,7 @@
           "EwTableauxEulerian.EWTableauOn.allZeroRows"
         ],
         "name": "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
-        "statement": "∃ (α : Type) (x : Fintype α) (x_1 : LinearOrder α) (T : EwTableauxEulerian.EWTableauOn α) (z : α) (w : α) (_ : z ∈ T.allOneCols) (_ : w ∈ T.allZeroRows), True"
+        "statement": "\u2203 (\u03b1 : Type) (x : Fintype \u03b1) (x_1 : LinearOrder \u03b1) (T : EwTableauxEulerian.EWTableauOn \u03b1) (z : \u03b1) (w : \u03b1) (_ : z \u2208 T.allOneCols) (_ : w \u2208 T.allZeroRows), True"
       },
       {
         "axioms": [
@@ -966,7 +965,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.allZeroRows_pos",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.EWTableauOn.allZeroRows EwTableauxEulerian.Sanity.sampleTab"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2208 EwTableauxEulerian.EWTableauOn.allZeroRows EwTableauxEulerian.Sanity.sampleTab"
       },
       {
         "axioms": [
@@ -982,7 +981,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.bigDescentBottoms_pos",
-        "statement": "EwTableauxEulerian.bigDescentBottoms EwTableauxEulerian.Sanity.samplePerm = {⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩}"
+        "statement": "EwTableauxEulerian.bigDescentBottoms EwTableauxEulerian.Sanity.samplePerm = {\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9}"
       },
       {
         "axioms": [
@@ -999,7 +998,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1"
         ],
         "name": "EwTableauxEulerian.Sanity.reachable_neg",
-        "statement": "¬EwTableauxEulerian.Sanity.k2Ori.Reachable ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+        "statement": "\u00acEwTableauxEulerian.Sanity.k2Ori.Reachable \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9 \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9"
       },
       {
         "axioms": [
@@ -1015,7 +1014,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.allOneCols_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.EWTableauOn.allOneCols EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.EWTableauOn.allOneCols EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1034,7 +1033,7 @@
           "EwTableauxEulerian.EWTableauOn.instFintype"
         ],
         "name": "EwTableauxEulerian.Sanity.r23_2_2_n3_strict_positive",
-        "statement": "0 < Fintype.card { T : EwTableauxEulerian.EWTableau 3 // EwTableauxEulerian.XSet T = {⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩} ∧ EwTableauxEulerian.YSet T = {⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩} }"
+        "statement": "0 < Fintype.card { T : EwTableauxEulerian.EWTableau 3 // EwTableauxEulerian.XSet T = {\u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9} \u2227 EwTableauxEulerian.YSet T = {\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9} }"
       },
       {
         "axioms": [
@@ -1049,7 +1048,7 @@
           "EwTableauxEulerian.Sanity.samplePerm"
         ],
         "name": "EwTableauxEulerian.Sanity.ascCount_neg",
-        "statement": "EwTableauxEulerian.ascCount EwTableauxEulerian.Sanity.samplePerm ≠ 2"
+        "statement": "EwTableauxEulerian.ascCount EwTableauxEulerian.Sanity.samplePerm \u2260 2"
       },
       {
         "axioms": [
@@ -1080,7 +1079,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.rowsWithOne_pos",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.EWTableauOn.rowsWithOne EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2208 EwTableauxEulerian.EWTableauOn.rowsWithOne EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1096,7 +1095,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.rtlMinima_pos",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.rtlMinima EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2208 EwTableauxEulerian.rtlMinima EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1110,7 +1109,7 @@
           "EwTableauxEulerian.Orientation"
         ],
         "name": "EwTableauxEulerian.Sanity.orientation_pos",
-        "statement": "Nonempty (EwTableauxEulerian.Orientation ⊤)"
+        "statement": "Nonempty (EwTableauxEulerian.Orientation \u22a4)"
       },
       {
         "axioms": [
@@ -1122,7 +1121,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.r23_2_2_set_valued_law_nonvacuous",
-        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True"
+        "statement": "\u2203 (n : \u2115) (_ : 1 \u2264 n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True"
       },
       {
         "axioms": [
@@ -1138,7 +1137,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.fixedPointsOn_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.fixedPointsOn (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.fixedPointsOn (Equiv.swap \u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9)"
       },
       {
         "axioms": [
@@ -1154,7 +1153,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.descentBottoms_neg",
-        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∉ EwTableauxEulerian.descentBottoms EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9 \u2209 EwTableauxEulerian.descentBottoms EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1170,7 +1169,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.excValues_neg",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.excValues EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2209 EwTableauxEulerian.excValues EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1186,7 +1185,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.bipolarCount_pos",
-        "statement": "EwTableauxEulerian.bipolarCount ⊤ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ = 1"
+        "statement": "EwTableauxEulerian.bipolarCount \u22a4 \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9 \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9 = 1"
       },
       {
         "axioms": [
@@ -1202,7 +1201,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.isSink_pos",
-        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsSink ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsSink \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9"
       },
       {
         "axioms": [],
@@ -1210,7 +1209,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
-        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_k : ℕ), True"
+        "statement": "\u2203 (n : \u2115) (_ : 1 \u2264 n) (_k : \u2115), True"
       },
       {
         "axioms": [
@@ -1226,7 +1225,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.bigDescentBottoms_neg",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.bigDescentBottoms (Equiv.swap ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩)"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2209 EwTableauxEulerian.bigDescentBottoms (Equiv.swap \u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9)"
       },
       {
         "axioms": [
@@ -1242,7 +1241,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.allOneCols_pos",
-        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∈ EwTableauxEulerian.EWTableauOn.allOneCols EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9 \u2208 EwTableauxEulerian.EWTableauOn.allOneCols EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1266,7 +1265,7 @@
           "EwTableauxEulerian.Sanity.sampleTab._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.sampleTab.eq_1",
-        "statement": "EwTableauxEulerian.Sanity.sampleTab = { nonTopRows := {1}, entry := fun (r : Option (Fin 3)) (c : Fin 3) => if r = none ∧ c ≠ 1 then 1 else 0, top_row_ones := ⋯, nonTop_row_has_zero := ⋯, no_forbidden_rect := ⋯, entry_default := ⋯ }"
+        "statement": "EwTableauxEulerian.Sanity.sampleTab = { nonTopRows := {1}, entry := fun (r : Option (Fin 3)) (c : Fin 3) => if r = none \u2227 c \u2260 1 then 1 else 0, top_row_ones := \u22ef, nonTop_row_has_zero := \u22ef, no_forbidden_rect := \u22ef, entry_default := \u22ef }"
       },
       {
         "axioms": [],
@@ -1274,7 +1273,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
-        "statement": "∃ (_n : ℕ) (_r : ℕ) (_c : ℕ), True"
+        "statement": "\u2203 (_n : \u2115) (_r : \u2115) (_c : \u2115), True"
       },
       {
         "axioms": [
@@ -1289,7 +1288,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.rowLt_none_some",
-        "statement": "EwTableauxEulerian.rowLt none (some ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩)"
+        "statement": "EwTableauxEulerian.rowLt none (some \u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9)"
       },
       {
         "axioms": [
@@ -1306,7 +1305,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.fixedPointsOn_pos",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.fixedPointsOn (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2208 EwTableauxEulerian.fixedPointsOn (Equiv.swap \u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9)"
       },
       {
         "axioms": [
@@ -1323,7 +1322,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.reachable_pos",
-        "statement": "EwTableauxEulerian.Sanity.k2Ori.Reachable ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.Reachable \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9 \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9"
       },
       {
         "axioms": [
@@ -1338,7 +1337,7 @@
           "EwTableauxEulerian.ascentTops"
         ],
         "name": "EwTableauxEulerian.ascCount.eq_1",
-        "statement": "∀ {n : ℕ} (s : Equiv.Perm (Fin n)), EwTableauxEulerian.ascCount s = (EwTableauxEulerian.ascentTops s).card"
+        "statement": "\u2200 {n : \u2115} (s : Equiv.Perm (Fin n)), EwTableauxEulerian.ascCount s = (EwTableauxEulerian.ascentTops s).card"
       },
       {
         "axioms": [
@@ -1354,7 +1353,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.descentBottoms_pos",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.descentBottoms EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2208 EwTableauxEulerian.descentBottoms EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [],
@@ -1362,7 +1361,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
-        "statement": "∃ (_n : ℕ) (_k : ℕ), True"
+        "statement": "\u2203 (_n : \u2115) (_k : \u2115), True"
       },
       {
         "axioms": [
@@ -1393,7 +1392,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.cols_pos",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.EWTableauOn.cols EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2208 EwTableauxEulerian.EWTableauOn.cols EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1408,7 +1407,7 @@
           "EwTableauxEulerian.Sanity.samplePerm"
         ],
         "name": "EwTableauxEulerian.Sanity.bigDesCount_neg",
-        "statement": "EwTableauxEulerian.bigDesCount EwTableauxEulerian.Sanity.samplePerm ≠ 0"
+        "statement": "EwTableauxEulerian.bigDesCount EwTableauxEulerian.Sanity.samplePerm \u2260 0"
       },
       {
         "axioms": [
@@ -1422,7 +1421,7 @@
           "EwTableauxEulerian.betaInv"
         ],
         "name": "EwTableauxEulerian.Sanity.betaInv_pos",
-        "statement": "EwTableauxEulerian.betaInv ⊤ = 1"
+        "statement": "EwTableauxEulerian.betaInv \u22a4 = 1"
       },
       {
         "axioms": [
@@ -1438,7 +1437,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.defValues_pos",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.defValues EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2208 EwTableauxEulerian.defValues EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1453,7 +1452,7 @@
           "EwTableauxEulerian.EWTableauOn.instFintype"
         ],
         "name": "EwTableauxEulerian.Sanity.card_ewTableau_neg",
-        "statement": "Fintype.card (EwTableauxEulerian.EWTableau 3) ≠ 5"
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableau 3) \u2260 5"
       },
       {
         "axioms": [
@@ -1468,7 +1467,7 @@
           "EwTableauxEulerian.bigDescentBottoms"
         ],
         "name": "EwTableauxEulerian.bigDesCount.eq_1",
-        "statement": "∀ {n : ℕ} (s : Equiv.Perm (Fin n)), EwTableauxEulerian.bigDesCount s = (EwTableauxEulerian.bigDescentBottoms s).card"
+        "statement": "\u2200 {n : \u2115} (s : Equiv.Perm (Fin n)), EwTableauxEulerian.bigDesCount s = (EwTableauxEulerian.bigDescentBottoms s).card"
       },
       {
         "axioms": [
@@ -1483,7 +1482,7 @@
           "EwTableauxEulerian.Sanity.c3Ori"
         ],
         "name": "EwTableauxEulerian.Sanity.isAcyclic_neg",
-        "statement": "¬EwTableauxEulerian.Sanity.c3Ori.IsAcyclic"
+        "statement": "\u00acEwTableauxEulerian.Sanity.c3Ori.IsAcyclic"
       },
       {
         "axioms": [
@@ -1499,7 +1498,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.rtlMaxima_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.rtlMaxima EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.rtlMaxima EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1515,7 +1514,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.xSet_pos",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.XSet EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2208 EwTableauxEulerian.XSet EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1527,7 +1526,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.r23_2_2_perm_word_law_nonvacuous",
-        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True"
+        "statement": "\u2203 (n : \u2115) (_ : 1 \u2264 n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True"
       },
       {
         "axioms": [
@@ -1543,7 +1542,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.colsWithZero_pos",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.EWTableauOn.colsWithZero EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2208 EwTableauxEulerian.EWTableauOn.colsWithZero EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1559,7 +1558,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.allZeroRows_neg",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.EWTableauOn.allZeroRows EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2209 EwTableauxEulerian.EWTableauOn.allZeroRows EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1576,7 +1575,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.isBipolar_pos",
-        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsBipolar ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsBipolar \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9 \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9"
       },
       {
         "axioms": [
@@ -1590,7 +1589,7 @@
           "EwTableauxEulerian.chromPoly"
         ],
         "name": "EwTableauxEulerian.Sanity.chromPoly_neg",
-        "statement": "Polynomial.eval 1 (EwTableauxEulerian.chromPoly ⊤) ≠ 1"
+        "statement": "Polynomial.eval 1 (EwTableauxEulerian.chromPoly \u22a4) \u2260 1"
       },
       {
         "axioms": [
@@ -1606,7 +1605,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.ySet_pos",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.YSet EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2208 EwTableauxEulerian.YSet EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1622,7 +1621,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1"
         ],
         "name": "EwTableauxEulerian.Sanity.isSource_pos",
-        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsSource ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+        "statement": "EwTableauxEulerian.Sanity.k2Ori.IsSource \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9"
       },
       {
         "axioms": [],
@@ -1632,7 +1631,7 @@
           "EwTableauxEulerian.eulerianNumber"
         ],
         "name": "EwTableauxEulerian.Sanity.eulerianNumber_values",
-        "statement": "EwTableauxEulerian.eulerianNumber 3 0 = 1 ∧ EwTableauxEulerian.eulerianNumber 3 1 = 4 ∧ EwTableauxEulerian.eulerianNumber 3 2 = 1 ∧ EwTableauxEulerian.eulerianNumber 4 1 = 11"
+        "statement": "EwTableauxEulerian.eulerianNumber 3 0 = 1 \u2227 EwTableauxEulerian.eulerianNumber 3 1 = 4 \u2227 EwTableauxEulerian.eulerianNumber 3 2 = 1 \u2227 EwTableauxEulerian.eulerianNumber 4 1 = 11"
       },
       {
         "axioms": [
@@ -1649,7 +1648,7 @@
           "EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1"
         ],
         "name": "EwTableauxEulerian.Sanity.deleteVertex_neg",
-        "statement": "¬(EwTableauxEulerian.deleteVertex ⊤ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩).Adj ⟨⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1⟩ ⟨⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1⟩"
+        "statement": "\u00ac(EwTableauxEulerian.deleteVertex \u22a4 \u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9).Adj \u27e8\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1\u27e9 \u27e8\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1\u27e9"
       },
       {
         "axioms": [
@@ -1661,7 +1660,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
-        "statement": "∃ (m : ℕ) (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (_ : G.edgeFinset.card = m) (_ : G.Connected) (_ : 2 ≤ Fintype.card V) (u : V) (v : V) (_ : G.Adj u v), True"
+        "statement": "\u2203 (m : \u2115) (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (_ : G.edgeFinset.card = m) (_ : G.Connected) (_ : 2 \u2264 Fintype.card V) (u : V) (v : V) (_ : G.Adj u v), True"
       },
       {
         "axioms": [
@@ -1677,7 +1676,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.defValues_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.defValues EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.defValues EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1693,7 +1692,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.ascentTops_neg",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∉ EwTableauxEulerian.ascentTops EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2209 EwTableauxEulerian.ascentTops EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1709,7 +1708,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.isCell_positive",
-        "statement": "EwTableauxEulerian.isCell {⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩} (some ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩) ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩"
+        "statement": "EwTableauxEulerian.isCell {\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9} (some \u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9) \u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9"
       },
       {
         "axioms": [
@@ -1725,7 +1724,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.rtlMinima_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.rtlMinima EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.rtlMinima EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1741,7 +1740,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.rowsWithOne_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.EWTableauOn.rowsWithOne EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.EWTableauOn.rowsWithOne EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [
@@ -1757,7 +1756,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.fixedPoints_neg",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∉ EwTableauxEulerian.fixedPoints (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2209 EwTableauxEulerian.fixedPoints (Equiv.swap \u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9)"
       },
       {
         "axioms": [
@@ -1773,7 +1772,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1"
         ],
         "name": "EwTableauxEulerian.Sanity.isSink_neg",
-        "statement": "¬EwTableauxEulerian.Sanity.k2Ori.IsSink ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+        "statement": "\u00acEwTableauxEulerian.Sanity.k2Ori.IsSink \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9"
       },
       {
         "axioms": [
@@ -1785,7 +1784,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous",
-        "statement": "∃ (V : Type) (x : Fintype V) (x : DecidableEq V) (G : SimpleGraph V) (x : DecidableRel G.Adj) (_ : G.Connected) (d : V) (t : V) (_ : d ≠ t) (_ : ¬G.Adj d t) (_ : ∃ (w : V), G.Adj d w) (_ : ∀ (w : V), G.Adj d w → G.Adj t w), True"
+        "statement": "\u2203 (V : Type) (x : Fintype V) (x : DecidableEq V) (G : SimpleGraph V) (x : DecidableRel G.Adj) (_ : G.Connected) (d : V) (t : V) (_ : d \u2260 t) (_ : \u00acG.Adj d t) (_ : \u2203 (w : V), G.Adj d w) (_ : \u2200 (w : V), G.Adj d w \u2192 G.Adj t w), True"
       },
       {
         "axioms": [
@@ -1799,7 +1798,7 @@
           "EwTableauxEulerian.chromPoly"
         ],
         "name": "EwTableauxEulerian.Sanity.chromPoly_pos",
-        "statement": "Polynomial.eval 1 (EwTableauxEulerian.chromPoly ⊤) = 0"
+        "statement": "Polynomial.eval 1 (EwTableauxEulerian.chromPoly \u22a4) = 0"
       },
       {
         "axioms": [
@@ -1815,7 +1814,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_4"
         ],
         "name": "EwTableauxEulerian.Sanity.colsWithZero_neg",
-        "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∉ EwTableauxEulerian.EWTableauOn.colsWithZero EwTableauxEulerian.Sanity.sampleTabOne"
+        "statement": "\u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9 \u2209 EwTableauxEulerian.EWTableauOn.colsWithZero EwTableauxEulerian.Sanity.sampleTabOne"
       },
       {
         "axioms": [],
@@ -1823,7 +1822,7 @@
         "class": "affirmative",
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous",
-        "statement": "∃ (_n : ℕ), True"
+        "statement": "\u2203 (_n : \u2115), True"
       },
       {
         "axioms": [
@@ -1839,7 +1838,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_3"
         ],
         "name": "EwTableauxEulerian.Sanity.excValues_pos",
-        "statement": "⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ∈ EwTableauxEulerian.excValues EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u2208 EwTableauxEulerian.excValues EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1855,7 +1854,7 @@
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm",
-        "statement": "¬EwTableauxEulerian.IsFoataCut (Equiv.refl (Fin 2)) (Equiv.swap ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩)"
+        "statement": "\u00acEwTableauxEulerian.IsFoataCut (Equiv.refl (Fin 2)) (Equiv.swap \u27e80, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1\u27e9 \u27e81, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2\u27e9)"
       },
       {
         "axioms": [
@@ -1871,7 +1870,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.isCell_negative_row_ge_col",
-        "statement": "¬EwTableauxEulerian.isCell {⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩} (some ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩) ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩"
+        "statement": "\u00acEwTableauxEulerian.isCell {\u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9} (some \u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9) \u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9"
       },
       {
         "axioms": [
@@ -1916,7 +1915,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.defValuesOn_pos",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.defValuesOn EwTableauxEulerian.Sanity.samplePerm"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2208 EwTableauxEulerian.defValuesOn EwTableauxEulerian.Sanity.samplePerm"
       },
       {
         "axioms": [
@@ -1931,7 +1930,7 @@
           "EwTableauxEulerian.Sanity.sampleTab"
         ],
         "name": "EwTableauxEulerian.Sanity.isPsiWord_neg",
-        "statement": "¬EwTableauxEulerian.IsPsiWord EwTableauxEulerian.Sanity.sampleTab (Equiv.refl (Fin 3))"
+        "statement": "\u00acEwTableauxEulerian.IsPsiWord EwTableauxEulerian.Sanity.sampleTab (Equiv.refl (Fin 3))"
       },
       {
         "axioms": [
@@ -1948,7 +1947,7 @@
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
         "name": "EwTableauxEulerian.Sanity.fixedPoints_pos",
-        "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.fixedPoints (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
+        "statement": "\u27e80, EwTableauxEulerian.Sanity.samplePerm._proof_5\u27e9 \u2208 EwTableauxEulerian.fixedPoints (Equiv.swap \u27e81, EwTableauxEulerian.Sanity.samplePerm._proof_3\u27e9 \u27e82, EwTableauxEulerian.Sanity.samplePerm._proof_4\u27e9)"
       }
     ],
     "bridges": [],
@@ -1956,9 +1955,7 @@
   },
   "target": "EwTableauxEulerian",
   "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
   "sanity_file": "EwTableauxEulerian/Sanity.lean",
-  "source_doc": "/work/in/pod/lean/sources/claims.md",
   "source_files": 8,
   "sources_sha256": "32208fdd80c162c1eb962000b850de6bd37e65ec2d963563b12ba68feedd9731",
   "per_file_sha256": {
@@ -3079,6 +3076,5 @@
     "positive_tests": 56,
     "negative_tests": 19,
     "errors": []
-  },
-  "blind_spec": null
+  }
 }

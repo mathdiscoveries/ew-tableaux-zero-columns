@@ -24,6 +24,76 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ew-tableaux-zero-columns."
+  - title: "EW-Tableaux, Le-Tableaux, Tree-Like Tableaux and the Abelian Sandpile Model"
+    authors:
+      - "Thomas Selig"
+      - "Jason P. Smith"
+      - "Einar Steingrímsson"
+    id: "https://doi.org/10.37236/7480"
+    type: paper
+    location: "Electron. J. Combin. 25(3) (2018), #P3.14 (arXiv:1711.01622v2): Definition 1, Proposition 6, Definition 7, Propositions 11-12, Corollary 14, Propositions 36 and 52, Conjecture 53"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Introduces EW-tableaux (Definition 1) and the peeling word Psi(T) (Definition 7), proves |EW_n| = n! and bijectivity of Psi (Proposition 12, independently proved without external cardinality counts in card_ewTableau and ew_three_sets_bijection), establishes the all-1 column and one-row characterizations (Propositions 36 and 52), and poses Conjecture 53 (proved for all n >= 1 in conjecture53_all_n and conjecture53_eq_excCount)."
+  - title: "On the interpretation of Whitney numbers through arrangements of hyperplanes, zonotopes, non-Radon partitions, and orientations of graphs"
+    authors:
+      - "Curtis Greene"
+      - "Thomas Zaslavsky"
+    id: "https://doi.org/10.1090/S0002-9947-1983-0712251-1"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 280(1) (1983), 97-126: Theorem 7.2"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Original source of Theorem 7.2 equating the number of acyclic orientations with adjacent unique source and sink to Crapo's beta invariant; independently proved via self-contained deletion-contraction in greene_zaslavsky_unique_source_sink and extended to nonadjacent dominated vertices in unique_source_sink_nonadj_dom."
+  - title: "On the joint distributions of succession and Eulerian statistics"
+    authors:
+      - "Shi-Mei Ma"
+      - "Hao Qi"
+      - "Jean Yeh"
+      - "Yeong-Nan Yeh"
+    id: "https://arxiv.org/abs/2401.01760"
+    type: paper
+    location: "arXiv:2401.01760v2: Theorem 9 (p. 8) and Section 3.3"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Proves the set-valued permutation equidistribution between (bAsc, Des, Suc) and (Exc, Drop, Fix) on S_n (Theorem 9); this package independently proves the complemented permutation-word form in r23_2_2_perm_word_law and transfers it to EW-tableaux in r23_2_2_set_valued_law and r23_2_2_count_law."
+  - title: "Two bijections in the spirit of the transformation fondamentale"
+    authors:
+      - "Umesh Shankar"
+    id: "https://arxiv.org/abs/2404.01788"
+    type: paper
+    location: "arXiv:2404.01788v1: Theorem 4, Section 4.1, and Remark 19"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Provides a bijective proof of the permutation equidistribution via a cycle-ordering map inverse to the right-to-left-minimum cycle cut (Section 4.1, Theorem 4); adapted and formalized as IsFoataCut in ew_three_sets_bijection and r23_2_2_perm_word_law."
+  - title: "Théorie Géométrique des Polynômes Eulériens"
+    authors:
+      - "Dominique Foata"
+      - "Marcel-P. Schützenberger"
+    id: "https://doi.org/10.1007/BFb0060799"
+    type: book
+    location: "Lecture Notes in Mathematics 138, Springer (1970)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Classical source for the excedance characterization of Eulerian numbers (formalized in card_perm_excCount_eq_eulerianNumber) and Foata's fundamental transformation adapted in IsFoataCut and ew_three_sets_bijection."
+  - title: "A higher invariant for matroids"
+    authors:
+      - "Henry H. Crapo"
+    id: "https://doi.org/10.1016/S0021-9800(67)80051-6"
+    type: paper
+    location: "J. Combinatorial Theory 2(4) (1967), 406-417"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces Crapo's beta invariant beta(G) formalized via Whitney's chromatic polynomial expansion in betaInv."
+  - title: "Deletion-contraction properties of graphically stable spaces"
+    authors:
+      - "Andy Xiaoan Yang"
+    id: "https://arxiv.org/abs/2608.11487"
+    type: paper
+    location: "arXiv:2608.11487v2: Definition 3.25 and Theorem 3.26 (p. 39)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "States Crapo's beta invariant formula and cites Greene-Zaslavsky's bipolar orientation theorem (Definition 3.25, Theorem 3.26) in the graphical setting referenced by the companion paper."
 
 related_formalizations: []
 
