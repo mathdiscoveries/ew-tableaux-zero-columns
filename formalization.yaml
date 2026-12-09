@@ -128,3 +128,5 @@ alignment:
       informal: "For every connected finite simple graph G with at least 2 vertices and adjacent u, v, the bipolar orientation count equals Crapo's beta invariant."
     - name: "unique_source_sink_nonadj_dom"
       informal: "Nonadjacent dominated vertex extension: for every connected finite simple graph G and vertices d != t with not G.Adj d t, exists w with G.Adj d w, and N(d) subseteq N(t), bipolarCount G d t = betaInv G + betaInv (deleteVertex G d)."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to T. Selig, S.-M. Ma, U. Shankar, and A. X. Yang and cited authors in sources."
