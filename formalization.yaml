@@ -46,7 +46,7 @@ sources:
     location: "arXiv:2401.01760v2 (2024)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Read in full (arXiv v2, all 21 pages). Theorem 9 (p. 8) states the set-valued permutation equidistribution between (bAsc, Des, Suc) and (Exc^, Drop, Fix^) on S_n (with Section 3.3 proving the count form); after complementing labels, ew_perm_word_law and ew_count_law independently prove the permutation-side law used in the EW-tableau joint law."
+    note: "Read in full (arXiv v2, all 21 pages). Theorem 9 (p. 8) states the set-valued permutation equidistribution between (bAsc, Des, Suc) and (Exc^, Drop, Fix^) on S_n (with Section 3.3 proving the count form). In this package, ew_set_valued_law is proved directly on EW-tableaux via core decompositions, the shifted Foata bijection rhoBij, and bipolar-orientation beta-invariant identities (step4_term_identity); ew_count_law sums ew_set_valued_law over disjoint pairs, and ew_perm_word_law follows by transporting ew_set_valued_law through the peeling bijection Psi (independently establishing the complemented permutation-side equidistribution without using it to prove ew_set_valued_law)."
   - title: "Two bijections in the spirit of Foata's transformation fondamentale"
     authors:
       - "U. Shankar"
@@ -55,7 +55,7 @@ sources:
     location: "arXiv:2404.01788v1 (2024)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Read in full (arXiv v1). Theorem 4 gives a bijective proof of the permutation-side equidistribution corresponding to ew_perm_word_law, and Section 4.1 writes cycles with smallest letter last ordered by that letter (the inverse of the cut map used in ew_three_sets_bijection)."
+    note: "Read in full (arXiv v1). Theorem 4 gives a bijective proof of the permutation-side equidistribution matching the complemented statement of ew_perm_word_law (which this package instead obtains by transporting ew_set_valued_law through Psi in SetValuedLaw.lean), and Section 4.1 writes cycles with smallest letter last ordered by that letter (the inverse of the right-to-left-minimum cycle cut formalized relationally as IsFoataCut in ew_three_sets_bijection in Conjecture53.lean)."
   - title: "Deletion-contraction properties of graphically stable spaces"
     authors:
       - "A. X. Yang"
