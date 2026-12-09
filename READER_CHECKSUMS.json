@@ -3,6 +3,15 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "Challenge.lean",
+      "source_sha256": "c19ec41c1e34585bf5c9fa6bdae368be5c0bb806065cb21690e3772661301707",
+      "source_lines": 378,
+      "reader_sha256": "c19ec41c1e34585bf5c9fa6bdae368be5c0bb806065cb21690e3772661301707",
+      "reader_lines": 378,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "89bff9779886e98d855dbf69d51f0eac559c801e9f6b34b4bfa3b6d67428d9ef"
+    },
+    {
       "path": "EwTableauxEulerian/GreeneZaslavsky.lean",
       "source_sha256": "8a0a339c2cabed251411fc2e54c73d04ce0889e31aeffe613254dd816002ec34",
       "source_lines": 2608,
@@ -19,6 +28,15 @@
       "reader_lines": 3170,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "11c1a1d96147f0b522b33ac0de03110fba11c4420eea4c3c89c5d238b8652a32"
+    },
+    {
+      "path": "EwTableauxEulerian/Verify.lean",
+      "source_sha256": "c4c8c339eb2d215cd345e1288c04cc9858015deb526ef905b5b7e6691a99eedf",
+      "source_lines": 189,
+      "reader_sha256": "c4c8c339eb2d215cd345e1288c04cc9858015deb526ef905b5b7e6691a99eedf",
+      "reader_lines": 189,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "90538e0f44feb4120a53acd6db5a49238b96949c866db48dcb9bb56ed4956731"
     },
     {
       "path": "EwTableauxEulerian/fidelity.json",
