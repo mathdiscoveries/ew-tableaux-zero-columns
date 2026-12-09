@@ -92,7 +92,7 @@ and `SetValuedLaw.lean`.
 #print axioms EwTableauxEulerian.psi_allOneCols_eq
 #print axioms EwTableauxEulerian.psi_rowsWithOne_eq
 
--- Conjecture53.lean (40 declarations)
+-- Conjecture53.lean (41 declarations)
 #print axioms EwTableauxEulerian.mem_defValuesOn_iff
 #print axioms EwTableauxEulerian.mem_excValuesOn_iff
 #print axioms EwTableauxEulerian.mem_fixedPointsOn_iff
@@ -179,11 +179,11 @@ and `SetValuedLaw.lean`.
 #print axioms EwTableauxEulerian.derCount_eq_bipolarCount_last
 #print axioms EwTableauxEulerian.c1Count_eq_bipolarCount
 #print axioms EwTableauxEulerian.step4_term_identity
-#print axioms EwTableauxEulerian.r23_2_2_set_valued_law
-#print axioms EwTableauxEulerian.r23_2_2_count_law
-#print axioms EwTableauxEulerian.r23_2_2_perm_word_law
+#print axioms EwTableauxEulerian.ew_set_valued_law
+#print axioms EwTableauxEulerian.ew_count_law
+#print axioms EwTableauxEulerian.ew_perm_word_law
 #print axioms EwTableauxEulerian.sanity_card_ewTableau_1_2_3_4
 #print axioms EwTableauxEulerian.sanity_conjecture53_n3
 #print axioms EwTableauxEulerian.sanity_conjecture53_n4
-#print axioms EwTableauxEulerian.sanity_r23_2_2_n3_nonvacuous
-#print axioms EwTableauxEulerian.sanity_r23_2_2_n4_nonvacuous
+#print axioms EwTableauxEulerian.sanity_set_valued_law_n3_nonvacuous
+#print axioms EwTableauxEulerian.sanity_set_valued_law_n4_nonvacuous

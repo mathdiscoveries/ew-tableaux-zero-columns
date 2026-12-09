@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Eulerian zero-columns and a set-valued law for EW-tableaux"
-  description: "Selig, Smith, and Steingrímsson conjectured that EW-tableaux of size n with k columns containing a zero are counted by the Eulerian number A(n, k). This Lean 4 + Mathlib package formalizes unconditional proofs for every n >= 1: cutting their peeling word Psi(T) after each right-to-left minimum into cycles yields a bijection mapping non-top rows, zero-columns, and all-1 columns to deficiency values, excedance values, and fixed points. It also proves the set-valued joint law equating (zero-columns, one-rows) on EW-tableaux with (ascent tops, big-descent bottoms) on S_n, together with a self-contained deletion-contraction proof of Greene-Zaslavsky Theorem 7.2 and its nonadjacent dominated-source extension. All 4 of 4 main results and 4 of 4 abstract claims are formalized with zero sorry, zero native_decide, and standard axioms only. Companion page and archive: https://mathdiscoveries.org/results/ew-tableaux-zero-columns."
+  description: "Selig, Smith, and Steingrímsson conjectured that EW-tableaux of size n with k columns containing a zero are counted by the Eulerian number A(n, k). This Lean 4 + Mathlib package formalizes unconditional proofs for every n >= 1: cutting their peeling word Psi(T) after each right-to-left minimum into cycles yields a bijection mapping non-top rows, zero-columns, and all-1 columns to deficiency values, excedance values, and fixed points. It also proves the set-valued joint law equating (zero-columns, one-rows) on EW-tableaux with (ascent tops, big-descent bottoms) on S_n, together with a self-contained deletion-contraction proof of the Greene-Zaslavsky bipolar orientation formula (credited via Yang 2026) and its nonadjacent dominated-source extension. All 4 of 4 main results and 4 of 4 abstract claims are formalized with zero sorry in the proved library, zero native_decide, and standard axioms only. Companion page and archive: https://mathdiscoveries.org/results/ew-tableaux-zero-columns"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,82 +23,53 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24727085"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ew-tableaux-zero-columns."
-  - title: "EW-Tableaux, Le-Tableaux, Tree-Like Tableaux and the Abelian Sandpile Model"
+    note: "Companion preprint (version 3; https://mathdiscoveries.org/results/ew-tableaux-zero-columns, Zenodo concept DOI https://doi.org/10.5281/zenodo.24727085). It states and proves in writing the compared statements of this package, and the Lean work formalizes them (Main Result 2, Theorem 2, maps to library bijection tauBij_three_sets and is exposed self-containedly in Challenge.lean as ew_three_sets_bijection). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "EW-tableaux, Le-tableaux, tree-like tableaux and the Abelian sandpile model"
     authors:
-      - "Thomas Selig"
-      - "Jason P. Smith"
-      - "Einar Steingrímsson"
+      - "T. Selig"
+      - "J. P. Smith"
+      - "E. Steingrímsson"
     id: "https://doi.org/10.37236/7480"
     type: paper
-    location: "Electron. J. Combin. 25(3) (2018), #P3.14 (arXiv:1711.01622v2): Definition 1, Proposition 6, Definition 7, Propositions 11-12, Corollary 14, Propositions 36 and 52, Conjecture 53"
-    relationship: independently-proves
+    location: "Electron. J. Combin. 25(3) (2018), #P3.14 (arXiv:1711.01622v2)"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Introduces EW-tableaux (Definition 1) and the peeling word Psi(T) (Definition 7), proves |EW_n| = n! and bijectivity of Psi (Proposition 12, independently proved without external cardinality counts in card_ewTableau and ew_three_sets_bijection), establishes the all-1 column and one-row characterizations (Propositions 36 and 52), and poses Conjecture 53 (proved for all n >= 1 in conjecture53_all_n and conjecture53_eq_excCount)."
-  - title: "On the interpretation of Whitney numbers through arrangements of hyperplanes, zonotopes, non-Radon partitions, and orientations of graphs"
-    authors:
-      - "Curtis Greene"
-      - "Thomas Zaslavsky"
-    id: "https://doi.org/10.1090/S0002-9947-1983-0712251-1"
-    type: paper
-    location: "Trans. Amer. Math. Soc. 280(1) (1983), 97-126: Theorem 7.2"
-    relationship: independently-proves
-    author_endorsement: not-contacted
-    note: "Original source of Theorem 7.2 equating the number of acyclic orientations with adjacent unique source and sink to Crapo's beta invariant; independently proved via self-contained deletion-contraction in greene_zaslavsky_unique_source_sink and extended to nonadjacent dominated vertices in unique_source_sink_nonadj_dom."
+    note: "Read in full (journal edition and arXiv v2). Poses Conjecture 53 (verified there for n <= 12, journal p. 30) and supplies Definition 1 (EW-tableau and Ferrers diagram), Definition 7 (the reading word Psi), Proposition 6 (the map DE), Proposition 11 (rows are descent bottoms), Proposition 12 (Psi is a bijection, giving |EWTableau n| = n!, which card_ewTableau independently proves), Corollary 14 (cell rule), Proposition 36 (all-1 columns and fixed points), and Proposition 52."
   - title: "On the joint distributions of succession and Eulerian statistics"
     authors:
-      - "Shi-Mei Ma"
-      - "Hao Qi"
-      - "Jean Yeh"
-      - "Yeong-Nan Yeh"
+      - "S.-M. Ma"
+      - "H. Qi"
+      - "J. Yeh"
+      - "Y.-N. Yeh"
     id: "https://arxiv.org/abs/2401.01760"
     type: paper
-    location: "arXiv:2401.01760v2: Theorem 9 (p. 8) and Section 3.3"
+    location: "arXiv:2401.01760v2 (2024)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Proves the set-valued permutation equidistribution between (bAsc, Des, Suc) and (Exc, Drop, Fix) on S_n (Theorem 9); this package independently proves the complemented permutation-word form in r23_2_2_perm_word_law and transfers it to EW-tableaux in r23_2_2_set_valued_law and r23_2_2_count_law."
-  - title: "Two bijections in the spirit of the transformation fondamentale"
+    note: "Read in full (arXiv v2, all 21 pages). Theorem 9 (p. 8) states the set-valued permutation equidistribution between (bAsc, Des, Suc) and (Exc^, Drop, Fix^) on S_n (with Section 3.3 proving the count form); after complementing labels, ew_perm_word_law and ew_count_law independently prove the permutation-side law used in the EW-tableau joint law."
+  - title: "Two bijections in the spirit of Foata's transformation fondamentale"
     authors:
-      - "Umesh Shankar"
+      - "U. Shankar"
     id: "https://arxiv.org/abs/2404.01788"
     type: paper
-    location: "arXiv:2404.01788v1: Theorem 4, Section 4.1, and Remark 19"
-    relationship: adapts
+    location: "arXiv:2404.01788v1 (2024)"
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Provides a bijective proof of the permutation equidistribution via a cycle-ordering map inverse to the right-to-left-minimum cycle cut (Section 4.1, Theorem 4); adapted and formalized as IsFoataCut in ew_three_sets_bijection and r23_2_2_perm_word_law."
-  - title: "Théorie Géométrique des Polynômes Eulériens"
-    authors:
-      - "Dominique Foata"
-      - "Marcel-P. Schützenberger"
-    id: "https://doi.org/10.1007/BFb0060799"
-    type: book
-    location: "Lecture Notes in Mathematics 138, Springer (1970)"
-    relationship: adapts
-    author_endorsement: not-contacted
-    note: "Classical source for the excedance characterization of Eulerian numbers (formalized in card_perm_excCount_eq_eulerianNumber) and Foata's fundamental transformation adapted in IsFoataCut and ew_three_sets_bijection."
-  - title: "A higher invariant for matroids"
-    authors:
-      - "Henry H. Crapo"
-    id: "https://doi.org/10.1016/S0021-9800(67)80051-6"
-    type: paper
-    location: "J. Combinatorial Theory 2(4) (1967), 406-417"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Introduces Crapo's beta invariant beta(G) formalized via Whitney's chromatic polynomial expansion in betaInv."
+    note: "Read in full (arXiv v1). Theorem 4 gives a bijective proof of the permutation-side equidistribution corresponding to ew_perm_word_law, and Section 4.1 writes cycles with smallest letter last ordered by that letter (the inverse of the cut map used in ew_three_sets_bijection)."
   - title: "Deletion-contraction properties of graphically stable spaces"
     authors:
-      - "Andy Xiaoan Yang"
+      - "A. X. Yang"
     id: "https://arxiv.org/abs/2608.11487"
     type: paper
-    location: "arXiv:2608.11487v2: Definition 3.25 and Theorem 3.26 (p. 39)"
+    location: "arXiv:2608.11487v2 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "States Crapo's beta invariant formula and cites Greene-Zaslavsky's bipolar orientation theorem (Definition 3.25, Theorem 3.26) in the graphical setting referenced by the companion paper."
+    note: "Read in full (arXiv v2, all 53 pages). Definition 3.25 (p. 39) gives the beta-invariant normalization (-1)^|V| chi'_G(1) for connected graphs, and Theorem 3.26 (p. 39) states without proof the adjacent unique-source/unique-sink orientation formula, crediting Greene and Zaslavsky."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 14 sorry specification stubs, zero native_decide, standard axioms only; 14 compared theorems in Challenge.lean / Solution.lean / comparator.json and 163 public theorem/lemma declarations audited in EwTableauxEulerian/Verify.lean plus 90 public tests/witnesses in EwTableauxEulerian/Sanity.lean)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -115,7 +86,7 @@ automation:
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "The human author (Tyler B. Hughes) handled problem selection, workflow operation, and release curation; AI systems carried out mathematical discovery and Lean 4 formalization; mechanical proof checking is performed by lake build, the Lean 4 kernel, EwTableauxEulerian/Verify.lean, and the Palomar submission pipeline. Specific AI model identities and versions are unrecorded (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -124,7 +95,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems"
-  notes: "Checked via EwTableauxEulerian/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+  notes: "Checked mechanically via the pinned Lean 4.35 kernel receipt and EwTableauxEulerian/Verify.lean (163 explicitly listed public theorem/lemma declarations across the 5 proof modules; zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 14 sorry specification stubs, zero native_decide, standard axioms only). An automated statement-fidelity assessment mapped the 14 formal Lean theorem statements against their informal mathematical statements; the pinned EwTableauxEulerian/fidelity.json records the claim-mapping ledger and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No completed Comparator report is pinned in this repository; mechanical Lean checking and automated editorial review are performed in the Palomar submission pipeline (v1 registered as PALOMAR-2026-12-04-000024). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "EwTableauxEulerian"
@@ -134,9 +105,9 @@ alignment:
     - name: "card_perm_excCount_eq_eulerianNumber"
       informal: "Permutations in S_n with k excedance values are counted by the Eulerian number A(n, k)."
     - name: "conjecture53_all_n"
-      informal: "Conjecture 5.3: for all n >= 1 and k, EW-tableaux of size n with k columns containing a 0 are counted by the Eulerian number A(n, k)."
+      informal: "Conjecture 53: for all n >= 1 and k, EW-tableaux of size n with k columns containing a 0 are counted by the Eulerian number A(n, k)."
     - name: "conjecture53_eq_excCount"
-      informal: "Direct permutation-excedance form of Conjecture 5.3 for all n, k."
+      informal: "Direct permutation-excedance form of Conjecture 53 for all n, k."
     - name: "ew_three_sets_bijection"
       informal: "For every n >= 0, there exist bijections Psi and tau = F o Psi from EWTableau n onto S_n carrying nonTopRows, colsWithZero, and allOneCols to defValues, excValues, and fixedPoints."
     - name: "ew_joint_row_col0_eq_def_exc"
@@ -147,11 +118,11 @@ alignment:
       informal: "On any finite linear order alpha, EW-tableaux with prescribed nonTopRows = R and no all-1 columns are equinumerous with derangements having defValuesOn tau = R."
     - name: "ew_sources_ordered"
       informal: "Every all-1 column label of an EW-tableau is strictly smaller than every all-0 row label."
-    - name: "r23_2_2_set_valued_law"
+    - name: "ew_set_valued_law"
       informal: "Set-valued joint law: (XSet T, YSet T) on EWTableau n has the exact same set-valued distribution as (ascentTops s, bigDescentBottoms s) on S_n."
-    - name: "r23_2_2_count_law"
+    - name: "ew_count_law"
       informal: "Count-level joint law: (|XSet T|, |YSet T|) on EWTableau n has the same joint distribution as (ascCount s, bigDesCount s) on S_n."
-    - name: "r23_2_2_perm_word_law"
+    - name: "ew_perm_word_law"
       informal: "Permutation-word counterpart of the set-valued joint law."
     - name: "greene_zaslavsky_unique_source_sink"
       informal: "For every connected finite simple graph G with at least 2 vertices and adjacent u, v, the bipolar orientation count equals Crapo's beta invariant."

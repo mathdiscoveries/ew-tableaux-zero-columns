@@ -1,0 +1,48 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "files": [
+    {
+      "path": "EwTableauxEulerian/GreeneZaslavsky.lean",
+      "source_sha256": "8a0a339c2cabed251411fc2e54c73d04ce0889e31aeffe613254dd816002ec34",
+      "source_lines": 2608,
+      "reader_sha256": "8a0a339c2cabed251411fc2e54c73d04ce0889e31aeffe613254dd816002ec34",
+      "reader_lines": 2608,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "64ae1ef318f00de09d5fcbbe48e20cc63a43c641942da0ea93334477f9429263"
+    },
+    {
+      "path": "EwTableauxEulerian/SetValuedLaw.lean",
+      "source_sha256": "de20282169052e8e885ef5cecaf9e28085293397c7b7725bf584ed4aee8cd3f4",
+      "source_lines": 3170,
+      "reader_sha256": "de20282169052e8e885ef5cecaf9e28085293397c7b7725bf584ed4aee8cd3f4",
+      "reader_lines": 3170,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "11c1a1d96147f0b522b33ac0de03110fba11c4420eea4c3c89c5d238b8652a32"
+    },
+    {
+      "path": "EwTableauxEulerian/fidelity.json",
+      "source_sha256": "a8cfa6d10fc3f98c3aa70eef564bca264ca9449d7aa0cc99b4852cb2e1d70905",
+      "source_lines": 194,
+      "reader_sha256": "f3a0b20eadb0e6d644221c58e738b8713576f50859889a38331fc3fce26f0e27",
+      "reader_lines": 167,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "EwTableauxEulerian/receipt.json",
+      "source_sha256": "c878d52ee2d1a73231b1aa93b3a1b016e8d401829174c23e021ef67e6991d844",
+      "source_lines": 3127,
+      "reader_sha256": "de4c15da5dc353b3775edceb5dd03105eddf1b5ba84d535a6f2483e39ddc6e86",
+      "reader_lines": 3099,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "f625d1833890825e9c579a5d5f1db420645ca40df18e01d1eae1bf0580764d56",
+      "source_lines": 25,
+      "reader_sha256": "b6c276c844041c34cb6d473b35e2ba02b87d719d4ad974703791b31f8f62fc94",
+      "reader_lines": 27,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

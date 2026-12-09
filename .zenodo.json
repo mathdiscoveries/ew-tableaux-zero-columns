@@ -6,7 +6,7 @@
     }
   ],
   "title": "Eulerian zero-columns and a set-valued law for EW-tableaux",
-  "description": "Lean 4 + Mathlib formalization (ew-tableaux-zero-columns; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (ew-tableaux-zero-columns; zero sorry in Solution.lean and the proved library while Challenge.lean holds 14 sorry specification stubs, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -30,21 +30,6 @@
     },
     {
       "identifier": "https://doi.org/10.37236/7480",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1090/S0002-9947-1983-0712251-1",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1007/BFb0060799",
-      "relation": "references",
-      "resource_type": "publication-book"
-    },
-    {
-      "identifier": "https://doi.org/10.1016/S0021-9800(67)80051-6",
       "relation": "references",
       "resource_type": "publication-article"
     },

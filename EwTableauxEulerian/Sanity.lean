@@ -425,9 +425,9 @@ theorem deleteVertex_neg :
       ⟨⟨0, by decide⟩, by decide⟩ ⟨⟨0, by decide⟩, by decide⟩ := by
   decide
 
-theorem r23_2_2_n3_strict_positive :
+theorem ew_set_valued_law_n3_strict_positive :
     0 < Fintype.card { T : EWTableau 3 // XSet T = {⟨2, by decide⟩} ∧ YSet T = {⟨0, by decide⟩} } :=
-  sanity_r23_2_2_n3_nonvacuous
+  sanity_set_valued_law_n3_nonvacuous
 
 /-! ## Exact kernel-bound non-vacuity witnesses for all 14 compared theorems -/
 
@@ -450,6 +450,10 @@ theorem conjecture53_eq_excCount_nonvacuous :
 theorem ew_three_sets_bijection_nonvacuous :
     ∃ (_n : ℕ), True :=
   ⟨3, trivial⟩
+
+theorem tauBij_three_sets_nonvacuous :
+    ∃ (n : ℕ) (_T : EWTableau n), True :=
+  ⟨3, sampleTab, trivial⟩
 
 theorem ew_joint_row_col0_eq_def_exc_nonvacuous :
     ∃ (_n _r _c : ℕ), True :=
@@ -476,17 +480,17 @@ theorem ew_sources_ordered_nonvacuous :
   exact ⟨Fin 3, inferInstance, inferInstance, sampleTab, ⟨0, by decide⟩, ⟨1, by decide⟩,
     hz, allZeroRows_pos, trivial⟩
 
-theorem r23_2_2_set_valued_law_nonvacuous :
+theorem ew_set_valued_law_nonvacuous :
     ∃ (n : ℕ) (_ : 1 ≤ n) (A B : Finset (Fin n)) (_ : Disjoint A B), True := by
   let A : Finset (Fin 3) := {⟨2, by decide⟩}
   let B : Finset (Fin 3) := {⟨0, by decide⟩}
   exact ⟨3, by decide, A, B, by decide, trivial⟩
 
-theorem r23_2_2_count_law_nonvacuous :
+theorem ew_count_law_nonvacuous :
     ∃ (n : ℕ) (_ : 1 ≤ n) (_j _k : ℕ), True :=
   ⟨3, by decide, 1, 1, trivial⟩
 
-theorem r23_2_2_perm_word_law_nonvacuous :
+theorem ew_perm_word_law_nonvacuous :
     ∃ (n : ℕ) (_ : 1 ≤ n) (A B : Finset (Fin n)) (_ : Disjoint A B), True := by
   let A : Finset (Fin 3) := {⟨2, by decide⟩}
   let B : Finset (Fin 3) := {⟨0, by decide⟩}

@@ -11,9 +11,9 @@
     "EwTableauxEulerian.ew_joint_row_col0_symm",
     "EwTableauxEulerian.ew_derangement_count_eq_perm",
     "EwTableauxEulerian.ew_sources_ordered",
-    "EwTableauxEulerian.r23_2_2_set_valued_law",
-    "EwTableauxEulerian.r23_2_2_count_law",
-    "EwTableauxEulerian.r23_2_2_perm_word_law",
+    "EwTableauxEulerian.ew_set_valued_law",
+    "EwTableauxEulerian.ew_count_law",
+    "EwTableauxEulerian.ew_perm_word_law",
     "EwTableauxEulerian.greene_zaslavsky_unique_source_sink",
     "EwTableauxEulerian.unique_source_sink_nonadj_dom"
   ],

@@ -11,10 +11,10 @@ public import EwTableauxEulerian.GreeneZaslavsky
 import Mathlib.Tactic
 
 /-!
-# Set-Valued `(A, B)` EW-Tableau Law — R23-2-2 (`EwTableauxEulerian.SetValuedLaw`)
+# Set-Valued `(A, B)` EW-Tableau Law (`EwTableauxEulerian.SetValuedLaw`)
 
 100% unconditional, pure-kernel formalization of the set-valued `(A, B)` law for EW-tableaux
-(`R23-2-2`, Steps 1–4 of `PROOF-R23-2-2.md` plus Gap 1 repair):
+(set-valued joint equidistribution law):
 
 For every `n ≥ 1` and all disjoint `A, B ⊆ Fin n`:
 - `XSet T := T.colsWithZero` (columns containing a `0`),
@@ -23,12 +23,12 @@ For every `n ≥ 1` and all disjoint `A, B ⊆ Fin n`:
 - `bigDescentBottoms s` (big-descent bottoms `{s_{i+1} : s_i ≥ s_{i+1} + 2}`).
 
 Main theorems:
-- `r23_2_2_set_valued_law`:
+- `ew_set_valued_law`:
   `Fintype.card {T : EWTableau n // XSet T = A ∧ YSet T = B} =`
   `Fintype.card {s : Equiv.Perm (Fin n) // ascentTops s = A ∧ bigDescentBottoms s = B}`.
-- `r23_2_2_count_law`: equinumerosity of `(colsWithZero.card = j, rowsWithOne.card = k)` on
+- `ew_count_law`: equinumerosity of `(colsWithZero.card = j, rowsWithOne.card = k)` on
   `EWTableau n` with `(ascCount s = j, bigDesCount s = k)` on `Equiv.Perm (Fin n)`.
-- `r23_2_2_perm_word_law`: equivalent permutation-word form via `Ψ` (Gap 1 repair).
+- `ew_perm_word_law`: equivalent permutation-word form via `Ψ`.
 - Pure-kernel concrete sanity checks for `n = 1, 2, 3, 4`.
 -/
 
@@ -1949,7 +1949,7 @@ theorem perm_count_last_mem_A {m : ℕ} {A B : Finset (Fin (m + 1))} (hdisj : Di
       rfl
   exact Fintype.card_congr ⟨toF, invF, hleft, hright⟩
 
-/-! ## Section 4: Step 4 — Graph-Theoretic Reduction via Greene–Zaslavsky Theorem 7.2 -/
+/-! ## Section 4: Step 4 — Graph-Theoretic Reduction via the Bipolar Orientation Formula -/
 
 /-- The Ferrers graph `G(C, R)` on `Option (LabelSub C R)` with top row `none`, column set `C`,
 and non-top row set `R`. -/
@@ -1957,7 +1957,7 @@ abbrev ferrersG {n : ℕ} (C R : Finset (Fin n)) : SimpleGraph (Option (LabelSub
   ferrersGraphOn (LabelSub C R) (rowSub C R)
 
 /-- Connectedness and `|V| ≥ 2` for every Ferrers graph whose column set contains `Fin.last m`
-(addressing Gap 2 / `ERRATA.md` connectedness condition for Greene–Zaslavsky Theorem 7.2). -/
+(verifying the connectedness hypothesis of `greene_zaslavsky_unique_source_sink`). -/
 theorem ferrersGraphOn_connected_of_last_col {m : ℕ} {C R : Finset (Fin (m + 1))}
     (hdisj : Disjoint C R) (hlast : Fin.last m ∈ C) :
     (ferrersG C R).Connected ∧ 2 ≤ Fintype.card (Option (LabelSub C R)) := by
@@ -3001,14 +3001,14 @@ theorem step4_term_identity {m : ℕ} {A B : Finset (Fin (m + 1))} (hdisj : Disj
   dsimp only [A'] at hc1_eq hc2_eq
   omega
 
-/-! ## Section 5: Headline Theorems (R23-2-2) & Concrete Pure-Kernel Sanity Checks -/
+/-! ## Section 5: Headline Theorems & Concrete Pure-Kernel Sanity Checks -/
 
-/-- **Headline Theorem (R23-2-2 Set-Valued `(A, B)` Law — 100% Unconditional):**
+/-- **Headline Theorem (Set-Valued `(A, B)` Law — 100% Unconditional):**
 For every `n ≥ 1` and every pair of disjoint subsets `A, B ⊆ Fin n`, the number of EW-tableaux
 of size `n` with `XSet T = A` (columns containing `0`) and `YSet T = B` (non-top rows containing
 `1`) equals the number of permutations `s ∈ S_n` with `ascentTops s = A` and
 `bigDescentBottoms s = B`. -/
-theorem r23_2_2_set_valued_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (hdisj : Disjoint A B) :
+theorem ew_set_valued_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (hdisj : Disjoint A B) :
     Fintype.card { T : EWTableau n // XSet T = A ∧ YSet T = B } =
     Fintype.card { s : Equiv.Perm (Fin n) // ascentTops s = A ∧ bigDescentBottoms s = B } := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
@@ -3023,10 +3023,10 @@ theorem r23_2_2_set_valued_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (
         rw [Finset.mem_union]; exact not_or.mpr ⟨hlastA, hlastB⟩
       rw [ew_count_last_mem_D hdisj hnotAB, perm_count_last_mem_D hdisj hlastA]
 
-/-- **Count-Level Joint Distribution Law (`r23_2_2_count_law`):**
+/-- **Count-Level Joint Distribution Law (`ew_count_law`):**
 For every `n ≥ 1` and all `j, k : ℕ`, the joint distribution of `(colsWithZero.card, rowsWithOne.card)`
 on `EWTableau n` equals the joint distribution of `(ascCount, bigDesCount)` on `Equiv.Perm (Fin n)`. -/
-theorem r23_2_2_count_law (n : ℕ) (hn : 1 ≤ n) (j k : ℕ) :
+theorem ew_count_law (n : ℕ) (hn : 1 ≤ n) (j k : ℕ) :
     Fintype.card { T : EWTableau n // (XSet T).card = j ∧ (YSet T).card = k } =
     Fintype.card { s : Equiv.Perm (Fin n) // ascCount s = j ∧ bigDesCount s = k } := by
   classical
@@ -3071,18 +3071,18 @@ theorem r23_2_2_count_law (n : ℕ) (hn : 1 ≤ n) (j k : ℕ) :
   rw [hL, hR]
   apply Finset.sum_congr rfl
   intro p _
-  exact r23_2_2_set_valued_law n hn p.val.1 p.val.2 p.property.1
+  exact ew_set_valued_law n hn p.val.1 p.val.2 p.property.1
 
-/-- **Permutation-Word Form of R23-2-2 (Gap 1 repair via `Ψ`):**
+/-- **Permutation-Word Form of the Set-Valued Law (via `Ψ`):**
 For every `n ≥ 1` and disjoint `A, B ⊆ Fin n`, permutations `π ∈ S_n` with
 `univ \ (descentBottoms π ∪ rtlMinima π) = A` and `descentBottoms π \ rtlMaxima π = B`
 are equinumerous with permutations `s ∈ S_n` having `ascentTops s = A` and `bigDescentBottoms s = B`. -/
-theorem r23_2_2_perm_word_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (hdisj : Disjoint A B) :
+theorem ew_perm_word_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (hdisj : Disjoint A B) :
     Fintype.card { π : Equiv.Perm (Fin n) //
       Finset.univ \ (descentBottoms π ∪ rtlMinima π) = A ∧
       descentBottoms π \ rtlMaxima π = B } =
     Fintype.card { s : Equiv.Perm (Fin n) // ascentTops s = A ∧ bigDescentBottoms s = B } := by
-  rw [← r23_2_2_set_valued_law n hn A B hdisj]
+  rw [← ew_set_valued_law n hn A B hdisj]
   refine Fintype.card_congr
     { toFun := fun ⟨π, hA, hB⟩ =>
         ⟨(Psi n).symm π, by
@@ -3125,14 +3125,14 @@ theorem sanity_conjecture53_n4 :
   decide
 
 /-- Non-vacuity witness at `n = 3`: for `A = {2}` and `B = {0}`, there is at least one EW-tableau
-(in fact, witness `s = [1, 2, 0]` proves exact count ≥ 1 via `r23_2_2_set_valued_law`). -/
-theorem sanity_r23_2_2_n3_nonvacuous :
+(in fact, witness `s = [1, 2, 0]` proves exact count ≥ 1 via `ew_set_valued_law`). -/
+theorem sanity_set_valued_law_n3_nonvacuous :
     0 < Fintype.card { T : EWTableau 3 // XSet T = {⟨2, by decide⟩} ∧ YSet T = {⟨0, by decide⟩} } := by
   let A3 : Finset (Fin 3) := {⟨2, by decide⟩}
   let B3 : Finset (Fin 3) := {⟨0, by decide⟩}
   have hdisj : Disjoint A3 B3 := by decide
   change 0 < Fintype.card { T : EWTableau 3 // XSet T = A3 ∧ YSet T = B3 }
-  rw [r23_2_2_set_valued_law 3 (by decide) A3 B3 hdisj]
+  rw [ew_set_valued_law 3 (by decide) A3 B3 hdisj]
   rw [Fintype.card_pos_iff]
   let s : Equiv.Perm (Fin 3) :=
     { toFun := fun i => match i with | ⟨0, _⟩ => ⟨1, by decide⟩ | ⟨1, _⟩ => ⟨2, by decide⟩ | ⟨2, _⟩ => ⟨0, by decide⟩
@@ -3144,15 +3144,15 @@ theorem sanity_r23_2_2_n3_nonvacuous :
   · ext x; fin_cases x <;> decide
 
 /-- Non-vacuity witness at `n = 4`: for `A = {2, 3}` and `B = {0}`, `s = [1, 2, 3, 0]` proves
-strictly positive count on `EWTableau 4` via `r23_2_2_set_valued_law`. -/
-theorem sanity_r23_2_2_n4_nonvacuous :
+strictly positive count on `EWTableau 4` via `ew_set_valued_law`. -/
+theorem sanity_set_valued_law_n4_nonvacuous :
     0 < Fintype.card { T : EWTableau 4 //
       XSet T = {⟨2, by decide⟩, ⟨3, by decide⟩} ∧ YSet T = {⟨0, by decide⟩} } := by
   let A4 : Finset (Fin 4) := {⟨2, by decide⟩, ⟨3, by decide⟩}
   let B4 : Finset (Fin 4) := {⟨0, by decide⟩}
   have hdisj : Disjoint A4 B4 := by decide
   change 0 < Fintype.card { T : EWTableau 4 // XSet T = A4 ∧ YSet T = B4 }
-  rw [r23_2_2_set_valued_law 4 (by decide) A4 B4 hdisj]
+  rw [ew_set_valued_law 4 (by decide) A4 B4 hdisj]
   rw [Fintype.card_pos_iff]
   let s : Equiv.Perm (Fin 4) :=
     { toFun := fun i => match i with

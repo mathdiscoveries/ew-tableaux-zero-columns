@@ -29,14 +29,14 @@ public import Mathlib.Logic.Relation
 
 Self-contained problem specification for the 14 compared headline theorems of
 `EwTableauxEulerian`:
-- Conjecture 5.3 and bijective three-set law (`conjecture53_all_n`,
+- Conjecture 53 and bijective three-set law (`conjecture53_all_n`,
   `conjecture53_eq_excCount`, `ew_three_sets_bijection`,
   `card_perm_excCount_eq_eulerianNumber`, `card_ewTableau`),
 - Symmetric joint row/zero-column and derangement laws
   (`ew_joint_row_col0_eq_def_exc`, `ew_joint_row_col0_symm`,
   `ew_derangement_count_eq_perm`, `ew_sources_ordered`),
-- Set-valued and count-level joint laws (`r23_2_2_set_valued_law`,
-  `r23_2_2_count_law`, `r23_2_2_perm_word_law`),
+- Set-valued and count-level joint laws (`ew_set_valued_law`,
+  `ew_count_law`, `ew_perm_word_law`),
 - Bipolar orientation / beta-invariant theorems
   (`greene_zaslavsky_unique_source_sink`, `unique_source_sink_nonadj_dom`).
 -/
@@ -300,7 +300,7 @@ counted by the Eulerian number `eulerianNumber n k`. -/
 theorem conjecture53_all_n (n : ℕ) (_hn : 1 ≤ n) (k : ℕ) :
     Fintype.card { T : EWTableau n // T.colsWithZero.card = k } = eulerianNumber n k := by sorry
 
-/-- Direct permutation-excedance form of Conjecture 5.3 for all `n, k`. -/
+/-- Direct permutation-excedance form of Conjecture 53 for all `n, k`. -/
 theorem conjecture53_eq_excCount (n k : ℕ) :
     Fintype.card { T : EWTableau n // T.colsWithZero.card = k } =
     Fintype.card { τ : Equiv.Perm (Fin n) // (Finset.univ.filter (fun x => x < τ x)).card = k } := by sorry
@@ -342,17 +342,17 @@ theorem ew_sources_ordered {α : Type*} [Fintype α] [LinearOrder α]
 
 /-- Main Theorem 2 (set-valued joint law): the pair `(XSet T, YSet T)` on `EWTableau n`
 has the exact same set-valued distribution as `(ascentTops s, bigDescentBottoms s)` on `S_n`. -/
-theorem r23_2_2_set_valued_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (hdisj : Disjoint A B) :
+theorem ew_set_valued_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (hdisj : Disjoint A B) :
     Fintype.card { T : EWTableau n // XSet T = A ∧ YSet T = B } =
     Fintype.card { s : Equiv.Perm (Fin n) // ascentTops s = A ∧ bigDescentBottoms s = B } := by sorry
 
 /-- Count-level joint law for `(|XSet T|, |YSet T|)` vs `(ascCount s, bigDesCount s)`. -/
-theorem r23_2_2_count_law (n : ℕ) (hn : 1 ≤ n) (j k : ℕ) :
+theorem ew_count_law (n : ℕ) (hn : 1 ≤ n) (j k : ℕ) :
     Fintype.card { T : EWTableau n // (XSet T).card = j ∧ (YSet T).card = k } =
     Fintype.card { s : Equiv.Perm (Fin n) // ascCount s = j ∧ bigDesCount s = k } := by sorry
 
 /-- Permutation-word counterpart of the set-valued joint law. -/
-theorem r23_2_2_perm_word_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (hdisj : Disjoint A B) :
+theorem ew_perm_word_law (n : ℕ) (hn : 1 ≤ n) (A B : Finset (Fin n)) (hdisj : Disjoint A B) :
     Fintype.card { π : Equiv.Perm (Fin n) //
       Finset.univ \ (descentBottoms π ∪ rtlMinima π) = A ∧
       descentBottoms π \ rtlMaxima π = B } =

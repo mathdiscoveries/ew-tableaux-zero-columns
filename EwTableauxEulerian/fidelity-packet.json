@@ -422,7 +422,7 @@
       "kind": "junk_value_api"
     }
   ],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
   "spec_module": "Challenge",
   "theorems": [
@@ -448,6 +448,11 @@
       "statement_typed": "∀ (n k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = k } = Fintype.card { τ : Equiv.Perm (Fin n) // {x : Fin n | x < (τ : Fin n → Fin n) x}.card = k }"
     },
     {
+      "name": "EwTableauxEulerian.ew_count_law",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (j k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.XSet T).card = j ∧ (EwTableauxEulerian.YSet T).card = k } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascCount s = j ∧ EwTableauxEulerian.bigDesCount s = k }",
+      "statement_sha256": "4f0db0767ead863bc70e935a14d545981c746ef57faae47eef3f472d3517b15a"
+    },
+    {
       "name": "EwTableauxEulerian.ew_derangement_count_eq_perm",
       "statement": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : LinearOrder α] (R : Finset α), Fintype.card { T : EwTableauxEulerian.EWTableauOn α // T.nonTopRows = R ∧ T.allOneCols = ∅ } = Fintype.card { τ : Equiv.Perm α // EwTableauxEulerian.defValuesOn τ = R ∧ EwTableauxEulerian.fixedPointsOn τ = ∅ }",
       "statement_sha256": "1219ace60016ff3fc9d81191410d37703bc9416fa1184b346c226cac517e805e"
@@ -461,6 +466,16 @@
       "name": "EwTableauxEulerian.ew_joint_row_col0_symm",
       "statement": "∀ (n r c : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = r ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = c } = Fintype.card { T : EwTableauxEulerian.EWTableau n // T.nonTopRows.card = c ∧ (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = r }",
       "statement_sha256": "0dc3bf2a4bdddfddbf96c38284f4f76c56160c15db2c1435a495b35c20d9f952"
+    },
+    {
+      "name": "EwTableauxEulerian.ew_perm_word_law",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { π : Equiv.Perm (Fin n) // Finset.univ \\ (EwTableauxEulerian.descentBottoms π ∪ EwTableauxEulerian.rtlMinima π) = A ∧ EwTableauxEulerian.descentBottoms π \\ EwTableauxEulerian.rtlMaxima π = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
+      "statement_sha256": "57ad1af1dd1bd6c77a81dd3c7cfb044cdbd418c5a10e1793904244446a790982"
+    },
+    {
+      "name": "EwTableauxEulerian.ew_set_valued_law",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { T : EwTableauxEulerian.EWTableau n // EwTableauxEulerian.XSet T = A ∧ EwTableauxEulerian.YSet T = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
+      "statement_sha256": "977df372cdf108c9c6875fbd76ba788dadee22a091edda880cf9b03ce897cee6"
     },
     {
       "name": "EwTableauxEulerian.ew_sources_ordered",
@@ -481,21 +496,6 @@
       "statement": "∀ (m : ℕ) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.edgeFinset.card = m → G.Connected → 2 ≤ Fintype.card V → ∀ {u v : V}, G.Adj u v → ↑(EwTableauxEulerian.bipolarCount G u v) = EwTableauxEulerian.betaInv G",
       "statement_sha256": "061bb59bb0c841c9f56828133776f3c5572cb342635a0f5c57818cb701dd8dd2",
       "statement_typed": "∀ (m : ℕ) {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj], G.edgeFinset.card = m → G.Connected → 2 ≤ Fintype.card V → ∀ {u v : V}, G.Adj u v → (↑(EwTableauxEulerian.bipolarCount G u v) : ℤ) = EwTableauxEulerian.betaInv G"
-    },
-    {
-      "name": "EwTableauxEulerian.r23_2_2_count_law",
-      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (j k : ℕ), Fintype.card { T : EwTableauxEulerian.EWTableau n // (EwTableauxEulerian.XSet T).card = j ∧ (EwTableauxEulerian.YSet T).card = k } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascCount s = j ∧ EwTableauxEulerian.bigDesCount s = k }",
-      "statement_sha256": "4f0db0767ead863bc70e935a14d545981c746ef57faae47eef3f472d3517b15a"
-    },
-    {
-      "name": "EwTableauxEulerian.r23_2_2_perm_word_law",
-      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { π : Equiv.Perm (Fin n) // Finset.univ \\ (EwTableauxEulerian.descentBottoms π ∪ EwTableauxEulerian.rtlMinima π) = A ∧ EwTableauxEulerian.descentBottoms π \\ EwTableauxEulerian.rtlMaxima π = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
-      "statement_sha256": "57ad1af1dd1bd6c77a81dd3c7cfb044cdbd418c5a10e1793904244446a790982"
-    },
-    {
-      "name": "EwTableauxEulerian.r23_2_2_set_valued_law",
-      "statement": "∀ (n : ℕ), 1 ≤ n → ∀ (A B : Finset (Fin n)), Disjoint A B → Fintype.card { T : EwTableauxEulerian.EWTableau n // EwTableauxEulerian.XSet T = A ∧ EwTableauxEulerian.YSet T = B } = Fintype.card { s : Equiv.Perm (Fin n) // EwTableauxEulerian.ascentTops s = A ∧ EwTableauxEulerian.bigDescentBottoms s = B }",
-      "statement_sha256": "977df372cdf108c9c6875fbd76ba788dadee22a091edda880cf9b03ce897cee6"
     },
     {
       "cast_targets": [

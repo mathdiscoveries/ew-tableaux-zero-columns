@@ -15,7 +15,7 @@ public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Self-Contained Proof of Greene–Zaslavsky Theorem 7.2 (`EwTableauxEulerian.GreeneZaslavsky`)
+# Self-Contained Proof of the Greene–Zaslavsky Bipolar Orientation Formula (`EwTableauxEulerian.GreeneZaslavsky`)
 
 100% unconditional, pure-kernel formalization of:
 - `chromPoly G : Polynomial ℤ` (Whitney subset expansion `∑_{S ⊆ E} (-1)^|S| X^{c(V, S)}`),
@@ -25,7 +25,7 @@ import Mathlib.Tactic
 - Crapo's beta invariant `betaInv G := (-1)^|V| * (derivative (chromPoly G)).eval 1`
   and `betaInv_del_contr`,
 - Exact bipolar orientation deletion-contraction `bipolarCount_del_contr`,
-- **Greene–Zaslavsky Theorem 7.2 (`greene_zaslavsky_unique_source_sink`)**: for every
+- **Bipolar orientation formula (`greene_zaslavsky_unique_source_sink`, credited to Greene and Zaslavsky via Yang 2026, `arXiv:2608.11487v2`, Theorem 3.26)**: for every
   connected finite simple graph `G` with `2 ≤ Fintype.card V` and every adjacent edge
   `G.Adj u v`, `(bipolarCount G u v : ℤ) = betaInv G`,
 - **Non-adjacent dominance lemma (`unique_source_sink_nonadj_dom`)**: for every connected
@@ -1908,7 +1908,7 @@ theorem bipolarCount_del_contr {V : Type*} [Fintype V] [DecidableEq V]
       exact hacyc' ((liftContract_isAcyclic_iff hxy_ne O').mp ⟨O_c, hb.1, heq⟩).1
     simp [h1, h2, h3, h4]
 
-/-! ## Section 4: Greene–Zaslavsky Theorem 7.2 and Step-4 Dominance Lemma -/
+/-! ## Section 4: Bipolar Orientation Formula and Step-4 Dominance Lemma -/
 
 private theorem bipolarCount_two_vertices_adj {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hcard : Fintype.card V = 2)
@@ -2214,7 +2214,7 @@ private theorem edgeFinset_card_contractEdge_lt {V : Type*} [Fintype V] [Decidab
     Finset.card_erase_add_one (G.mem_edgeFinset.mpr hadj)
   omega
 
-/-- **Greene–Zaslavsky Theorem 7.2 (1983), proved unconditionally from scratch:**
+/-- **Bipolar orientation formula (credited to Greene and Zaslavsky via Yang 2026, `arXiv:2608.11487v2`, Theorem 3.26), proved unconditionally from scratch:**
 for every finite connected simple graph `G` with `2 ≤ |V|` and every adjacent edge `G.Adj u v`,
 the number of acyclic orientations of `G` with unique source `u` and unique sink `v` equals
 Crapo's beta invariant `(-1)^|V| χ'_G(1)` (and is therefore independent of the edge `uv`). -/

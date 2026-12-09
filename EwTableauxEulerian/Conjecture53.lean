@@ -14,7 +14,7 @@ import Mathlib.Tactic
 /-!
 # Foata's Fundamental Transformation and Proof of Conjecture 53 (`EwTableauxEulerian.Conjecture53`)
 
-Unconditional, pure-kernel formalization of R23-2-1, proving Conjecture 53 of
+Unconditional, pure-kernel formalization proving Conjecture 53 of
 Selig–Smith–Steingrímsson (Electron. J. Combin. 25(3) (2018) #P3.14) for every `n ≥ 1`,
 the symmetric joint `(rows - 1, cols_with_0)` distribution, and the generalized set-valued
 `(R1)` theorem on arbitrary finite linear orders `α`:
@@ -371,7 +371,7 @@ theorem pieceEnd_le_letter {n : ℕ} (π : Equiv.Perm (Fin n)) (j : Fin n) :
   have hele : e ≤ q := pieceEnd_le π hq_mem.1 hq_rtl
   exact hq_ne_e (le_antisymm hq_mem.2 hele)
 
-/-- Step 2 of R23-2-1: `foataCutFun π` maps descent bottoms to deficiency values,
+/-- Foata cycle-cutting step: `foataCutFun π` maps descent bottoms to deficiency values,
 non-descent-bottom non-rtl-minima to excedance values, and non-descent-bottom rtl-minima
 to fixed points. -/
 theorem foataCutFun_defValues {n : ℕ} (π : Equiv.Perm (Fin n)) :
@@ -1026,11 +1026,11 @@ theorem foataCut_apply {n : ℕ} (π : Equiv.Perm (Fin n)) :
 
 /-! ## Section 3: Composite Bijection `tauBij` and Three Set Equalities -/
 
-/-- The R23-2-1 bijection `T ↦ τ(T) := foataCut (Ψ(T))` from `EWTableau n` onto `S_n`. -/
+/-- The Foata–peeling bijection `T ↦ τ(T) := foataCut (Ψ(T))` from `EWTableau n` onto `S_n`. -/
 noncomputable def tauBij (n : ℕ) : EWTableau n ≃ Equiv.Perm (Fin n) :=
   (Psi n).trans (foataCut n)
 
-/-- **Main Structural Theorem of R23-2-1:** `tauBij n` carries:
+/-- **Main Structural Theorem:** `tauBij n` carries:
 1. `T.nonTopRows` to `{τ(x) : τ(x) < x}`,
 2. `T.colsWithZero` to `{τ(x) : τ(x) > x}`,
 3. `T.allOneCols` to `{x : τ(x) = x}`. -/
@@ -1973,7 +1973,7 @@ theorem tauBijOn_three_sets {α : Type*} [Fintype α] [LinearOrder α] (T : EWTa
     exact ⟨fun h => by rw [h, e.symm_apply_apply],
            fun h => by have := congrArg e h; simpa using this⟩
 
-/-- Set-valued derangement corollary of **(R1)** used in Steps 3–4 of R23-2-2:
+/-- Set-valued derangement corollary of **(R1)** used in the set-valued joint law:
 EW-tableaux on `α` with non-top row set `R` and NO all-`1` columns are equinumerous with
 derangements of `α` whose deficiency value set is `R` (equivalently excedance value set `Rᶜ`). -/
 theorem ew_derangement_count_eq_perm {α : Type*} [Fintype α] [LinearOrder α] (R : Finset α) :

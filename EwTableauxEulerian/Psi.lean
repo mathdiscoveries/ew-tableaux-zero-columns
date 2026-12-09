@@ -1479,7 +1479,7 @@ theorem psi_cell_one_iff {n : ℕ} (T : EWTableau n) {r c : Fin n}
 
 /-! ## Section 6: Word Characterizations of `colsWithZero`, `allOneCols`, `rowsWithOne` -/
 
-/-- Step 1 of R23-2-1: a column `c` contains a `0` iff `c` is not a right-to-left minimum of `Ψ(T)`. -/
+/-- Peeling-word step: a column `c` contains a `0` iff `c` is not a right-to-left minimum of `Ψ(T)`. -/
 theorem psi_col_has_zero_iff_not_rtlMin {n : ℕ} (T : EWTableau n) {c : Fin n}
     (hc : c ∉ T.nonTopRows) :
     c ∈ T.colsWithZero ↔ c ∉ rtlMinima (Psi n T) := by
@@ -1573,7 +1573,7 @@ theorem psi_allOneCols_eq {n : ℕ} (T : EWTableau n) :
     rw [← EWTableauOn.colsWithZero_union_allOneCols T, Finset.mem_union] at hcol
     exact hcol.resolve_left hnot0
 
-/-- Gap 1 repair (`rereview/R23-2`): `rowsWithOne T` = descent bottoms of `Ψ(T)` that are not
+/-- Permutation-word characterization: `rowsWithOne T` = descent bottoms of `Ψ(T)` that are not
 right-to-left maxima of `Ψ(T)`. -/
 theorem psi_rowsWithOne_eq {n : ℕ} (T : EWTableau n) :
     T.rowsWithOne = descentBottoms (Psi n T) \ rtlMaxima (Psi n T) := by
