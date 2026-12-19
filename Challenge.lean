@@ -27,7 +27,7 @@ public import Mathlib.Logic.Relation
 /-!
 # Palomar Challenge: Eulerian zero-columns and a set-valued law for EW-tableaux
 
-Self-contained problem specification for the 14 compared headline theorems of
+Self-contained problem specification for the 14 compared declarations of
 `EwTableauxEulerian`:
 - Conjecture 53 and bijective three-set law (`conjecture53_all_n`,
   `conjecture53_eq_excCount`, `ew_three_sets_bijection`,
@@ -257,7 +257,8 @@ noncomputable def chromPoly {V : Type*} [Fintype V] [DecidableEq V]
       (Polynomial.X : Polynomial ℤ) ^
         Nat.card (SimpleGraph.fromEdgeSet (S : Set (Sym2 V))).ConnectedComponent
 
-/-- Crapo's beta invariant `β(G) = (-1)^|V| χ'_G(1)`. -/
+/-- Equals Crapo's beta invariant `β(G) = (-1)^|V| χ'_G(1)` for connected graphs with at least
+two vertices (gives `-1` vs Crapo `0` on `K_1`, and `-1` vs Crapo `+1` on disconnected `K_2 ⊔ K_1`). -/
 noncomputable def betaInv {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] : ℤ :=
   (-1 : ℤ) ^ Fintype.card V * (Polynomial.derivative (chromPoly G)).eval 1
@@ -286,7 +287,7 @@ def IsFoataCut {n : ℕ} (π τ : Equiv.Perm (Fin n)) : Prop :=
       (s.val = 0 ∨ ∃ q : Fin n, q.val + 1 = s.val ∧ π q ∈ rtlMinima π) ∧
       τ (π i) = π s)
 
-/-! ## Compared Headline Theorems -/
+/-! ## Compared Declarations -/
 
 /-- Total number of EW-tableaux of size `n` is `n!`. -/
 theorem card_ewTableau (n : ℕ) : Fintype.card (EWTableau n) = Nat.factorial n := by sorry

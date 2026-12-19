@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Eulerian zero-columns and a set-valued law for EW-tableaux"
-  description: "Selig, Smith, and Steingrímsson conjectured that EW-tableaux of size n with k columns containing a zero are counted by the Eulerian number A(n, k). This Lean 4 + Mathlib package formalizes unconditional proofs for every n >= 1: cutting their peeling word Psi(T) after each right-to-left minimum into cycles yields a bijection mapping non-top rows, zero-columns, and all-1 columns to deficiency values, excedance values, and fixed points. It also proves the set-valued joint law equating (zero-columns, one-rows) on EW-tableaux with (ascent tops, big-descent bottoms) on S_n, together with a self-contained deletion-contraction proof of the Greene-Zaslavsky bipolar orientation formula (credited via Yang 2026) and its nonadjacent dominated-source extension. All 4 of 4 main results and 4 of 4 abstract claims are formalized with zero sorry in the proved library, zero native_decide, and standard axioms only. Companion page and archive: https://mathdiscoveries.org/results/ew-tableaux-zero-columns"
+  description: "Selig, Smith, and Steingrímsson conjectured that EW-tableaux of size n with k columns containing a zero are counted by the Eulerian number A(n, k). This Lean 4 + Mathlib package formalizes unconditional proofs for every n >= 1: cutting the peeling word Psi(T) after each right-to-left minimum into cycles defines a bijection tau(T) = F(Psi(T)) mapping non-top rows, zero-columns, and all-1 columns to deficiency values, excedance values, and fixed points (outside Lean, the cited m(i) rule of Selig-Smith-Steingrímsson 2018 identifies F(Psi(T)) pointwise with (DE(Psi(T)))^{-1}). The package also formalizes the set-valued joint law equating (zero-columns, one-rows) on EW-tableaux with (ascent tops, big-descent bottoms) on S_n, plus a deletion-contraction proof of the Greene-Zaslavsky bipolar orientation formula (credited via Yang 2026) and its nonadjacent dominated-source extension. All 4 of 4 main results (3 main theorems and 1 count corollary) and 4 of 4 abstract claims are proved in the Lean library with zero sorry, zero native_decide, and standard axioms only. https://mathdiscoveries.org/results/ew-tableaux-zero-columns"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -12,18 +12,28 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05A05"]
+  msc2020: ["05A05", "05A19", "05C20"]
 
 sources:
   - title: "Eulerian zero-columns and a set-valued law for EW-tableaux"
     authors:
       - "Tyler B. Hughes"
-    id: "https://doi.org/10.5281/zenodo.24727085"
+    id: "https://doi.org/10.5281/zenodo.24727086"
     type: paper
-    location: "https://doi.org/10.5281/zenodo.24727085"
+    location: "https://doi.org/10.5281/zenodo.24727086"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint (version 3; https://mathdiscoveries.org/results/ew-tableaux-zero-columns, Zenodo concept DOI https://doi.org/10.5281/zenodo.24727085). It states and proves in writing the compared statements of this package, and the Lean work formalizes them (Main Result 2, Theorem 2, maps to library bijection tauBij_three_sets and is exposed self-containedly in Challenge.lean as ew_three_sets_bijection). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint (concept archive DOI https://doi.org/10.5281/zenodo.24727085; companion page https://mathdiscoveries.org/results/ew-tableaux-zero-columns). It states and proves in writing the compared statements of this package, and the Lean work formalizes them (Main Result 2, Theorem 2, maps to library bijection tauBij_three_sets and is exposed self-containedly in Challenge.lean as ew_three_sets_bijection; for Theorem 25, the Lean library proves Greene-Zaslavsky by deletion-contraction while the companion preprint gives a colouring proof). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Enumerative properties of Ferrers graphs"
+    authors:
+      - "R. Ehrenborg"
+      - "S. van Willigenburg"
+    id: "https://doi.org/10.1007/s00454-004-1135-1"
+    type: paper
+    location: "Discrete Comput. Geom. 32(4) (2004), 481-492 (arXiv:0706.2918v1)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read in full (arXiv v1, all 12 pages). Definition 1.1 introduces Ferrers graphs and their border ab-word encodings; Theorem 4.2 proves that the linear coefficient of the chromatic polynomial chi(w) equals (-1)^{|w|+1}[w] for the excedance word w; Section 4 (p. 7) notes that excluding directed 4-cycles ensures acyclicity in a Ferrers graph and cites Greene-Zaslavsky for unique-sink orientations; Corollary 4.5 translates [w] into red-blue Ferrers-diagram colourings avoiding alternating 2x2 blocks with one all-red row and no all-blue column (the precursor of EW-tableaux up to transposition and top-row convention); Section 6 asks for a bijective proof."
   - title: "EW-tableaux, Le-tableaux, tree-like tableaux and the Abelian sandpile model"
     authors:
       - "T. Selig"
@@ -34,7 +44,19 @@ sources:
     location: "Electron. J. Combin. 25(3) (2018), #P3.14 (arXiv:1711.01622v2)"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "Read in full (journal edition and arXiv v2). Poses Conjecture 53 (verified there for n <= 12, journal p. 30) and supplies Definition 1 (EW-tableau and Ferrers diagram), Definition 7 (the reading word Psi), Proposition 6 (the map DE), Proposition 11 (rows are descent bottoms), Proposition 12 (Psi is a bijection, giving |EWTableau n| = n!, which card_ewTableau independently proves), Corollary 14 (cell rule), Proposition 36 (all-1 columns and fixed points), and Proposition 52."
+    note: "Read in full (journal edition and arXiv v2). Poses Conjecture 53 (verified there for n <= 12, journal p. 30) and supplies Definition 1 (EW-tableau and Ferrers diagram), Definition 7 (the reading word Psi), Proposition 6 (the map DE), Proposition 11 (rows are descent bottoms), Proposition 12 (Psi is a bijection, giving |EWTableau n| = n!, which card_ewTableau independently proves), Corollary 14 (cell rule), the pointwise rule for m(i) = DE(Psi(T))^{-1}(i) immediately before Algorithm 19 (journal pp. 10-11; Algorithm 4.2 in arXiv v2), Proposition 36 (all-1 columns and fixed points), and Proposition 52. Combining their identifications (non-top row labels are excedance positions of sigma = DE(Psi(T)) and all-1 columns are its fixed points, so the remaining zero-column labels are the drop positions of sigma) with the cited pointwise identity F(Psi(T)) = sigma^{-1} already yields the three-set correspondence and Eulerian count of Conjecture 53 mathematically; outside that external deduction, this package directly formalizes the Foata cycle-cut bijection tau(T) = F(Psi(T)), the three-set correspondence, and Conjecture 53 in Lean 4 without formalizing DE."
+  - title: "Eulerian polynomials, Stirling permutations and increasing trees"
+    authors:
+      - "S.-M. Ma"
+      - "J. Ma"
+      - "J. Yeh"
+      - "Y.-N. Yeh"
+    id: "https://arxiv.org/abs/2106.16189"
+    type: paper
+    location: "arXiv:2106.16189v4 (2021)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Section 3 read in full (arXiv v4, pp. 5-9). Section 3, Theorem 6 (p. 6, Eq. (14)) establishes the exponential generating function and expansion for the trivariate Eulerian polynomial counting descents, big ascents, and successions over S_n, providing the count-level permutation antecedent (under complementation a |-> n + 1 - a) for Corollary 4 (ew_count_law)."
   - title: "On the joint distributions of succession and Eulerian statistics"
     authors:
       - "S.-M. Ma"
@@ -46,7 +68,7 @@ sources:
     location: "arXiv:2401.01760v2 (2024)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Read in full (arXiv v2, all 21 pages). Theorem 9 (p. 8) states the set-valued permutation equidistribution between (bAsc, Des, Suc) and (Exc^, Drop, Fix^) on S_n (with Section 3.3 proving the count form). In this package, ew_set_valued_law is proved directly on EW-tableaux via core decompositions, the shifted Foata bijection rhoBij, and bipolar-orientation beta-invariant identities (step4_term_identity); ew_count_law sums ew_set_valued_law over disjoint pairs, and ew_perm_word_law follows by transporting ew_set_valued_law through the peeling bijection Psi (independently establishing the complemented permutation-side equidistribution without using it to prove ew_set_valued_law)."
+    note: "Read in full (arXiv v2, all 21 pages). Theorem 9 (p. 8) states the set-valued permutation equidistribution between (bAsc, Des, Suc) and (Exc^, Drop, Fix^) on S_n (with Section 3.3 proving the count form), which under complementation gives the intermediate cyclic-to-adjacency permutation identity of Section 3.4. In this package, ew_set_valued_law is proved directly on EW-tableaux via core decompositions, the shifted Foata bijection rhoBij, and bipolar-orientation beta-invariant identities (step4_term_identity); ew_count_law sums ew_set_valued_law over disjoint pairs, and ew_perm_word_law follows by transporting ew_set_valued_law through the peeling bijection Psi."
   - title: "Two bijections in the spirit of Foata's transformation fondamentale"
     authors:
       - "U. Shankar"
@@ -55,7 +77,7 @@ sources:
     location: "arXiv:2404.01788v1 (2024)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Read in full (arXiv v1). Theorem 4 gives a bijective proof of the permutation-side equidistribution matching the complemented statement of ew_perm_word_law (which this package instead obtains by transporting ew_set_valued_law through Psi in SetValuedLaw.lean), and Section 4.1 writes cycles with smallest letter last ordered by that letter (the inverse of the right-to-left-minimum cycle cut formalized relationally as IsFoataCut in ew_three_sets_bijection in Conjecture53.lean)."
+    note: "Read in full (arXiv v1). Theorem 4 gives a bijective proof of the intermediate cyclic-to-adjacency permutation equidistribution of Section 3.4 (the cyclic rho identity, rather than ew_perm_word_law directly), and Section 4.1 writes cycles with smallest letter last ordered by that letter (the inverse of the right-to-left-minimum cycle cut formalized relationally as IsFoataCut in ew_three_sets_bijection in Conjecture53.lean)."
   - title: "Deletion-contraction properties of graphically stable spaces"
     authors:
       - "A. X. Yang"
@@ -64,12 +86,22 @@ sources:
     location: "arXiv:2608.11487v2 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Read in full (arXiv v2, all 53 pages). Definition 3.25 (p. 39) gives the beta-invariant normalization (-1)^|V| chi'_G(1) for connected graphs, and Theorem 3.26 (p. 39) states without proof the adjacent unique-source/unique-sink orientation formula, crediting Greene and Zaslavsky."
+    note: "Read in full (arXiv v2, all 53 pages). Definition 3.25 (p. 39) gives the chromatic-derivative formula (-1)^{|V|-k(G)+1} chi'_G(1), which equals Crapo's beta invariant and our betaInv(G) = (-1)^|V| chi'_G(1) for connected graphs with at least two vertices (betaInv gives -1 vs Crapo 0 on K_1, and -1 vs Crapo +1 on disconnected K_2 u K_1). Theorem 3.26 (p. 39) states without proof the adjacent unique-source/unique-sink orientation formula, crediting Greene and Zaslavsky (1983), in a general-graph formulation that explicitly allows isolated vertices (counting each isolated vertex as neither a source nor a sink). Our Lean theorem greene_zaslavsky_unique_source_sink proves the connected-graph specialization (|V| >= 2), where both orientation conventions and betaInv agree."
+  - title: "On the interpretation of Whitney numbers through arrangements of hyperplanes, zonotopes, non-Radon partitions, and orientations of graphs"
+    authors:
+      - "C. Greene"
+      - "T. Zaslavsky"
+    id: "Trans. Amer. Math. Soc. 280(1) (1983), 97-126"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 280(1) (1983), 97-126"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Original 1983 article not directly consulted due to publisher access restriction (AMS HTTP 403); accessed and credited via Yang (2026, arXiv:2608.11487v2, Theorem 3.26, p. 39, read in full) and Ehrenborg-van Willigenburg (2004, arXiv:0706.2918v1, Section 4, read in full). Independently proved from first principles by deletion-contraction in greene_zaslavsky_unique_source_sink (EwTableauxEulerian/GreeneZaslavsky.lean) and by a colouring argument in the companion preprint for every connected finite simple graph with at least 2 vertices and prescribed adjacent vertices u, v."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 14 sorry specification stubs, zero native_decide, standard axioms only; 14 compared theorems in Challenge.lean / Solution.lean / comparator.json and 163 public theorem/lemma declarations audited in EwTableauxEulerian/Verify.lean plus 90 public tests/witnesses in EwTableauxEulerian/Sanity.lean)."
+  scope: "Lean 4 + Mathlib formalization covering 14 compared theorems in Challenge.lean / Solution.lean / comparator.json, 163 public theorem/lemma declarations audited in EwTableauxEulerian/Verify.lean, and 96 public theorems in EwTableauxEulerian/Sanity.lean (75 affirmative/negative definition tests, 6 direct-from-definitions concrete kernel checks proved without invoking compared theorems, and 15 kernel-matched existential declarations: 8 binder-inhabitation checks and 7 hypothesis-satisfiability witnesses, none testing equation sides). Solution.lean and the proved library contain zero sorry, zero native_decide, and standard axioms only. Challenge.lean intentionally holds 14 sorry specification stubs paired with Solution.lean for Palomar Comparator verification."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -79,14 +111,14 @@ automation:
     - method: agent
       models: []
       framework: "AI research systems"
-      tool_setup: "AI research systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: "The human author (Tyler B. Hughes) handled problem selection, workflow operation, and release curation; AI systems carried out mathematical discovery and Lean 4 formalization; mechanical proof checking is performed by lake build, the Lean 4 kernel, EwTableauxEulerian/Verify.lean, and the Palomar submission pipeline. Specific AI model identities and versions are unrecorded (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -95,7 +127,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems"
-  notes: "Checked mechanically via the pinned Lean 4.35 kernel receipt and EwTableauxEulerian/Verify.lean (163 explicitly listed public theorem/lemma declarations across the 5 proof modules; zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 14 sorry specification stubs, zero native_decide, standard axioms only). An automated statement-fidelity assessment mapped the 14 formal Lean theorem statements against their informal mathematical statements; the pinned EwTableauxEulerian/fidelity.json records the claim-mapping ledger and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No completed Comparator report is pinned in this repository; mechanical Lean checking and automated editorial review are performed in the Palomar submission pipeline (v1 registered as PALOMAR-2026-12-04-000024). No human mathematician has yet refereed the proof."
+  notes: "Checked mechanically via the pinned Lean 4.35 kernel receipt and EwTableauxEulerian/Verify.lean (163 explicitly listed public theorem/lemma declarations across the 5 proof modules). Solution.lean and the proved library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally holds 14 sorry specification stubs for Palomar Comparator checking. An automated statement-fidelity assessment mapped the 14 formal Lean theorem statements against their informal mathematical statements; the pinned EwTableauxEulerian/fidelity.json records the claim-mapping ledger and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No completed Comparator report is pinned in this repository; mechanical Lean checking and automated editorial review are performed in the Palomar submission pipeline (v1 registered as PALOMAR-2026-12-04-000024). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "EwTableauxEulerian"

@@ -55,7 +55,8 @@ noncomputable def chromPoly {V : Type*} [Fintype V] [DecidableEq V]
       (Polynomial.X : Polynomial ℤ) ^
         Nat.card (SimpleGraph.fromEdgeSet (S : Set (Sym2 V))).ConnectedComponent
 
-/-- Crapo's beta invariant `b(G) = (-1)^|V| χ'_G(1)`. -/
+/-- Equals Crapo's beta invariant `b(G) = (-1)^|V| χ'_G(1)` for connected graphs with at least
+two vertices (gives `-1` vs Crapo `0` on `K_1`, and `-1` vs Crapo `+1` on disconnected `K_2 ⊔ K_1`). -/
 noncomputable def betaInv {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] : ℤ :=
   (-1 : ℤ) ^ Fintype.card V * (Polynomial.derivative (chromPoly G)).eval 1

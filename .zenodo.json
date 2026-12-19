@@ -6,7 +6,7 @@
     }
   ],
   "title": "Eulerian zero-columns and a set-valued law for EW-tableaux",
-  "description": "Lean 4 + Mathlib formalization (ew-tableaux-zero-columns; zero sorry in Solution.lean and the proved library while Challenge.lean holds 14 sorry specification stubs, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (ew-tableaux-zero-columns). Solution.lean and the proved library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally holds 14 sorry specification stubs for Palomar Comparator checking. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -19,7 +19,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://doi.org/10.5281/zenodo.24727085",
+      "identifier": "https://doi.org/10.5281/zenodo.24727086",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint"
     },
@@ -32,6 +32,11 @@
       "identifier": "https://doi.org/10.37236/7480",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2106.16189",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://arxiv.org/abs/2401.01760",
@@ -47,6 +52,11 @@
       "identifier": "https://arxiv.org/abs/2608.11487",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00454-004-1135-1",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

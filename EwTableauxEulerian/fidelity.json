@@ -1,8 +1,7 @@
 {
   "schema_version": 2,
   "target": "EwTableauxEulerian",
-  "sources_sha256": "687c5e0f5db31378105207b6212a4c68e3adab0025ea8194428efe12fd4c0823",
-  "scope": "Statement fidelity of the 14 compared theorems of Challenge.lean (comparator.json) against claims C1-C14, including every definition on the trusted surface, the packet footgun, truncating Nat subtraction, division, casts, sign conventions, relational encodings and Sanity.lean non-vacuity witnesses. Proofs are out of scope.",
+  "sources_sha256": "9fca60dd8aaa8d43f580f77f8bc7a5541233fae0cdb2c00e63f7e802a5ca3ae9",
   "external_hypotheses": [],
   "claims": [
     {
@@ -150,18 +149,18 @@
     {
       "kind": "junk_value_api",
       "declaration": "EwTableauxEulerian.chromPoly",
-      "justification": "Nat.card is applied to (fromEdgeSet S).ConnectedComponent for a graph on V with [Fintype V]; the component type is a quotient of the finite type V, hence finite, so Nat.card is its true cardinality (the number of components of the spanning subgraph (V, S), isolated vertices included) and the 0 junk value for infinite types never arises. Every theorem using chromPoly carries [Fintype V] (for G - d the subtype instance). Python check: the Whitney expansion equals the proper-colouring count chi_G(x) for x = 0..3 on every graph with at most 4 vertices."
+      "justification": "Nat.card of (fromEdgeSet S).ConnectedComponent: V carries a Fintype instance, so the component type (a quotient of V) is Finite and Nat.card is the true number of components of the spanning subgraph (V, S). The junk value 0 needs an infinite type and cannot occur. S is a subset of edgeFinset, so fromEdgeSet drops no diagonal. The Python Whitney expansion agrees with the bipolar counts on all tested graphs. Benign."
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "EwTableauxEulerian.eulerianNumber",
-      "justification": "In A(m+1, k+1) = (k+2) A(m, k+1) + (m - k) A(m, k), the truncated m - k differs from the integer value only when k > m, where A(m, k) = 0 (A(0, k) = 0 for k >= 1 and the recursion keeps A(m, k) = 0 for k >= max(m, 1)), so the product is 0 either way. The recursion is the classical A(n, k) = (k+1) A(n-1, k) + (n-k) A(n-1, k-1) shifted by one. Python check: equal to the explicit alternating-sum formula for all n <= 6, k <= n + 2."
+      "justification": "(m - k) truncates to 0 only when k > m; then the factor eulerianNumber m k is 0 anyway (k >= 1 > m >= 0, or m = 0 with k >= 1), so the truncation never changes a value. Rows n = 0..6 match the true Eulerian numbers and permutation excedance counts. Benign."
     },
     {
       "kind": "sign_convention",
       "declaration": "EwTableauxEulerian.betaInv",
-      "justification": "betaInv G = (-1)^|V| chi'_G(1) agrees with Crapo's beta invariant of the cycle matroid only for connected G with at least 2 vertices (e.g. it is -1 on K1 + K2 and 0 on the empty graph). Both theorems that use it are restricted to that regime: C13 assumes G.Connected and adjacency, and in C14 the hypotheses force G - d to be connected with at least 2 vertices (paths through d reroute via t since N(d) is contained in N(t); t and a neighbour of d remain). So the convention cannot produce an unintended statement. The Nat-to-Int cast of bipolarCount is injective and order-preserving."
+      "justification": "(-1)^|V| chi'(1) equals Crapo beta for connected graphs with at least 2 vertices (Python: K2 = 1, K3 = 1, K4 = 2, and equal to bipolar counts on every tested case). It differs on K_1 (-1 vs 0), on disconnected graphs (K2+K1: -1 vs +1) and on the empty graph (0), exactly as the docstring says. C13 assumes G connected with |V| >= 2. In C14 G is connected and G - d is forced connected (any path through d can be rerouted through t because N(d) is a subset of N(t)) with >= 2 vertices (t and a neighbour of d). This was asserted on all 2542+ tested instances. The bad regimes are therefore never reached. Benign."
     }
   ],
-  "shipped_source_files": 8
+  "omitted_internal_footgun_signoffs": 3
 }

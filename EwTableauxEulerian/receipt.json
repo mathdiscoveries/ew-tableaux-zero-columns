@@ -52,14 +52,14 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "EwTableauxEulerian/Sanity.lean",
   "source_files": 8,
-  "sources_sha256": "687c5e0f5db31378105207b6212a4c68e3adab0025ea8194428efe12fd4c0823",
+  "sources_sha256": "9fca60dd8aaa8d43f580f77f8bc7a5541233fae0cdb2c00e63f7e802a5ca3ae9",
   "per_file_sha256": {
     "EwTableauxEulerian.lean": "6214b5423f66771762c495c4b919313aa9c65727c83969e17b0be6d78d1705ed",
     "EwTableauxEulerian/Conjecture53.lean": "827513631ec4ed58fbd18b017414e6aabce596563693982b7e1313d0120af772",
     "EwTableauxEulerian/Defs.lean": "0c60db3efe16687bedcb43f0a3b36cbd5d988cdbad28e4134a453213d34af987",
-    "EwTableauxEulerian/GreeneZaslavsky.lean": "8a0a339c2cabed251411fc2e54c73d04ce0889e31aeffe613254dd816002ec34",
+    "EwTableauxEulerian/GreeneZaslavsky.lean": "925d366536a0428151816db30f0027cb5159eb8d07d86ab8f6518b7c788cd149",
     "EwTableauxEulerian/Psi.lean": "97aee5955b9e3205c7524079bc9e028ec5c709ab6dc8d6ff5fb33e6f070d119c",
-    "EwTableauxEulerian/Sanity.lean": "9dc637d61a5c2f984242022d2ffee654a9778d510208b33b9e0ae7fb75a18cbb",
+    "EwTableauxEulerian/Sanity.lean": "a084065c03d8af0df9c63352eb5f24adc3823ac64a7cc3ddb4bcdd8ee7065c7f",
     "EwTableauxEulerian/SetValuedLaw.lean": "de20282169052e8e885ef5cecaf9e28085293397c7b7725bf584ed4aee8cd3f4",
     "EwTableauxEulerian/Verify.lean": "c4c8c339eb2d215cd345e1288c04cc9858015deb526ef905b5b7e6691a99eedf"
   },
@@ -68,7 +68,7 @@
     "EwTableauxEulerian.lean": "6214b5423f66771762c495c4b919313aa9c65727c83969e17b0be6d78d1705ed",
     "EwTableauxEulerian/Conjecture53.lean": "827513631ec4ed58fbd18b017414e6aabce596563693982b7e1313d0120af772",
     "EwTableauxEulerian/Defs.lean": "0c60db3efe16687bedcb43f0a3b36cbd5d988cdbad28e4134a453213d34af987",
-    "EwTableauxEulerian/GreeneZaslavsky.lean": "8a0a339c2cabed251411fc2e54c73d04ce0889e31aeffe613254dd816002ec34",
+    "EwTableauxEulerian/GreeneZaslavsky.lean": "925d366536a0428151816db30f0027cb5159eb8d07d86ab8f6518b7c788cd149",
     "EwTableauxEulerian/Psi.lean": "97aee5955b9e3205c7524079bc9e028ec5c709ab6dc8d6ff5fb33e6f070d119c",
     "EwTableauxEulerian/SetValuedLaw.lean": "de20282169052e8e885ef5cecaf9e28085293397c7b7725bf584ed4aee8cd3f4",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
@@ -755,8 +755,8 @@
       "unclosed_string": false
     },
     "EwTableauxEulerian/Sanity.lean": {
-      "code_sha256": "455a14488398df5cebcfb46b60cfc62ec4512ad98b35c5f236d72d41042effd4",
-      "code_lines": 422,
+      "code_sha256": "1c0e852fcbd3e4c0d56de3b2604b992ae5bea71186ace03968cc03a2df71f6c1",
+      "code_lines": 826,
       "doc_slots": [
         [
           2,
@@ -796,10 +796,85 @@
         [
           90,
           false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
           "mod_doc"
         ],
         [
-          322,
+          512,
+          false,
+          "mod_doc"
+        ],
+        [
+          527,
+          false,
+          "decl_doc"
+        ],
+        [
+          548,
+          false,
+          "decl_doc"
+        ],
+        [
+          553,
+          false,
+          "decl_doc"
+        ],
+        [
+          568,
+          false,
+          "decl_doc"
+        ],
+        [
+          573,
+          false,
+          "decl_doc"
+        ],
+        [
+          649,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
           false,
           "mod_doc"
         ]
@@ -1086,105 +1161,110 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "EwTableauxEulerian.Sanity.eulerianNumber_values",
-      "EwTableauxEulerian.Sanity.eulerianNumber_neg",
-      "EwTableauxEulerian.Sanity.isCell_positive",
-      "EwTableauxEulerian.Sanity.isCell_negative_row_ge_col",
-      "EwTableauxEulerian.Sanity.rowLt_none_some",
-      "EwTableauxEulerian.Sanity.rowLt_not_some_none",
-      "EwTableauxEulerian.Sanity.card_ewTableau_concrete",
-      "EwTableauxEulerian.Sanity.card_ewTableau_neg",
-      "EwTableauxEulerian.Sanity.card_ewTableauOn_pos",
-      "EwTableauxEulerian.Sanity.card_ewTableauOn_neg",
-      "EwTableauxEulerian.Sanity.cols_pos",
-      "EwTableauxEulerian.Sanity.cols_neg",
-      "EwTableauxEulerian.Sanity.colsWithZero_pos",
-      "EwTableauxEulerian.Sanity.colsWithZero_neg",
-      "EwTableauxEulerian.Sanity.xSet_pos",
-      "EwTableauxEulerian.Sanity.xSet_neg",
-      "EwTableauxEulerian.Sanity.allOneCols_pos",
-      "EwTableauxEulerian.Sanity.allOneCols_neg",
-      "EwTableauxEulerian.Sanity.rowsWithOne_pos",
-      "EwTableauxEulerian.Sanity.rowsWithOne_neg",
-      "EwTableauxEulerian.Sanity.ySet_pos",
-      "EwTableauxEulerian.Sanity.ySet_neg",
-      "EwTableauxEulerian.Sanity.allZeroRows_pos",
-      "EwTableauxEulerian.Sanity.allZeroRows_neg",
-      "EwTableauxEulerian.Sanity.descentBottoms_pos",
-      "EwTableauxEulerian.Sanity.descentBottoms_neg",
-      "EwTableauxEulerian.Sanity.ascentTops_pos",
-      "EwTableauxEulerian.Sanity.ascentTops_neg",
-      "EwTableauxEulerian.Sanity.ascCount_pos",
-      "EwTableauxEulerian.Sanity.ascCount_neg",
-      "EwTableauxEulerian.Sanity.bigDescentBottoms_pos",
-      "EwTableauxEulerian.Sanity.bigDescentBottoms_neg",
-      "EwTableauxEulerian.Sanity.bigDesCount_pos",
-      "EwTableauxEulerian.Sanity.bigDesCount_neg",
-      "EwTableauxEulerian.Sanity.rtlMinima_pos",
-      "EwTableauxEulerian.Sanity.rtlMinima_neg",
-      "EwTableauxEulerian.Sanity.rtlMaxima_pos",
-      "EwTableauxEulerian.Sanity.rtlMaxima_neg",
-      "EwTableauxEulerian.Sanity.defValues_pos",
-      "EwTableauxEulerian.Sanity.defValues_neg",
-      "EwTableauxEulerian.Sanity.defValuesOn_pos",
-      "EwTableauxEulerian.Sanity.defValuesOn_neg",
-      "EwTableauxEulerian.Sanity.excValues_pos",
-      "EwTableauxEulerian.Sanity.excValues_neg",
-      "EwTableauxEulerian.Sanity.excValuesOn_pos",
-      "EwTableauxEulerian.Sanity.excValuesOn_neg",
-      "EwTableauxEulerian.Sanity.fixedPoints_pos",
-      "EwTableauxEulerian.Sanity.fixedPoints_neg",
-      "EwTableauxEulerian.Sanity.fixedPointsOn_pos",
-      "EwTableauxEulerian.Sanity.fixedPointsOn_neg",
-      "EwTableauxEulerian.Sanity.isPsiWord_pos",
-      "EwTableauxEulerian.Sanity.isPsiWord_neg",
-      "EwTableauxEulerian.Sanity.isFoataCut_pos",
-      "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm",
-      "EwTableauxEulerian.Sanity.orientation_pos",
-      "EwTableauxEulerian.Sanity.orientation_neg",
-      "EwTableauxEulerian.Sanity.reachable_pos",
-      "EwTableauxEulerian.Sanity.reachable_neg",
-      "EwTableauxEulerian.Sanity.isAcyclic_pos",
-      "EwTableauxEulerian.Sanity.isAcyclic_neg",
-      "EwTableauxEulerian.Sanity.isSource_pos",
-      "EwTableauxEulerian.Sanity.isSource_neg",
-      "EwTableauxEulerian.Sanity.isSink_pos",
-      "EwTableauxEulerian.Sanity.isSink_neg",
-      "EwTableauxEulerian.Sanity.isBipolar_pos",
-      "EwTableauxEulerian.Sanity.isBipolar_neg",
-      "EwTableauxEulerian.Sanity.chromPoly_pos",
-      "EwTableauxEulerian.Sanity.chromPoly_neg",
-      "EwTableauxEulerian.Sanity.betaInv_pos",
-      "EwTableauxEulerian.Sanity.betaInv_neg",
-      "EwTableauxEulerian.Sanity.bipolarCount_pos",
-      "EwTableauxEulerian.Sanity.bipolarCount_neg",
+      "EwTableauxEulerian.Sanity.ew_set_valued_law_nonvacuous",
+      "EwTableauxEulerian.Sanity.direct_nonadj_dom_P3",
       "EwTableauxEulerian.Sanity.deleteVertex_pos",
-      "EwTableauxEulerian.Sanity.deleteVertex_neg",
-      "EwTableauxEulerian.Sanity.ew_set_valued_law_n3_strict_positive",
       "EwTableauxEulerian.Sanity.card_ewTableau_nonvacuous",
-      "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
-      "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
+      "EwTableauxEulerian.Sanity.isBipolar_neg",
+      "EwTableauxEulerian.Sanity.direct_set_valued_law_n2",
+      "EwTableauxEulerian.Sanity.isPsiWord_pos",
+      "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous",
+      "EwTableauxEulerian.Sanity.rtlMaxima_pos",
+      "EwTableauxEulerian.Sanity.excValuesOn_neg",
+      "EwTableauxEulerian.Sanity.eulerianNumber_neg",
+      "EwTableauxEulerian.Sanity.bipolarCount_neg",
+      "EwTableauxEulerian.Sanity.card_ewTableauOn_neg",
+      "EwTableauxEulerian.Sanity.cols_neg",
+      "EwTableauxEulerian.Sanity.bigDesCount_pos",
+      "EwTableauxEulerian.Sanity.orientation_neg",
       "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous",
-      "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous",
+      "EwTableauxEulerian.Sanity.xSet_neg",
+      "EwTableauxEulerian.Sanity.ew_derangement_count_eq_perm_nonvacuous",
+      "EwTableauxEulerian.Sanity.rowLt_not_some_none",
+      "EwTableauxEulerian.Sanity.ySet_neg",
+      "EwTableauxEulerian.Sanity.ew_count_law_nonvacuous",
+      "EwTableauxEulerian.Sanity.ascentTops_pos",
+      "EwTableauxEulerian.Sanity.defValuesOn_neg",
+      "EwTableauxEulerian.Sanity.excValuesOn_pos",
+      "EwTableauxEulerian.Sanity.isSource_neg",
+      "EwTableauxEulerian.Sanity.betaInv_neg",
+      "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
+      "EwTableauxEulerian.Sanity.card_ewTableauOn_pos",
+      "EwTableauxEulerian.Sanity.allZeroRows_pos",
+      "EwTableauxEulerian.Sanity.bigDescentBottoms_pos",
+      "EwTableauxEulerian.Sanity.reachable_neg",
+      "EwTableauxEulerian.Sanity.allOneCols_neg",
+      "EwTableauxEulerian.Sanity.ascCount_neg",
+      "EwTableauxEulerian.Sanity.card_ewTableau_concrete",
+      "EwTableauxEulerian.Sanity.rowsWithOne_pos",
+      "EwTableauxEulerian.Sanity.rtlMinima_pos",
+      "EwTableauxEulerian.Sanity.ew_perm_word_law_nonvacuous",
+      "EwTableauxEulerian.Sanity.orientation_pos",
+      "EwTableauxEulerian.Sanity.fixedPointsOn_neg",
+      "EwTableauxEulerian.Sanity.descentBottoms_neg",
+      "EwTableauxEulerian.Sanity.excValues_neg",
+      "EwTableauxEulerian.Sanity.direct_bipolar_eq_betaInv_K2",
+      "EwTableauxEulerian.Sanity.bipolarCount_pos",
+      "EwTableauxEulerian.Sanity.isSink_pos",
+      "EwTableauxEulerian.Sanity.direct_perm_excCount_n3",
+      "EwTableauxEulerian.Sanity.ew_set_valued_law_n3_strict_positive",
+      "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
+      "EwTableauxEulerian.Sanity.direct_bipolar_eq_betaInv_K3",
+      "EwTableauxEulerian.Sanity.bigDescentBottoms_neg",
+      "EwTableauxEulerian.Sanity.allOneCols_pos",
       "EwTableauxEulerian.Sanity.tauBij_three_sets_nonvacuous",
       "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
-      "EwTableauxEulerian.Sanity.ew_joint_row_col0_symm_nonvacuous",
-      "EwTableauxEulerian.Sanity.ew_derangement_count_eq_perm_nonvacuous",
-      "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
-      "EwTableauxEulerian.Sanity.ew_set_valued_law_nonvacuous",
-      "EwTableauxEulerian.Sanity.ew_count_law_nonvacuous",
-      "EwTableauxEulerian.Sanity.ew_perm_word_law_nonvacuous",
+      "EwTableauxEulerian.Sanity.rowLt_none_some",
+      "EwTableauxEulerian.Sanity.fixedPointsOn_pos",
+      "EwTableauxEulerian.Sanity.reachable_pos",
+      "EwTableauxEulerian.Sanity.descentBottoms_pos",
+      "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
+      "EwTableauxEulerian.Sanity.ascCount_pos",
+      "EwTableauxEulerian.Sanity.cols_pos",
+      "EwTableauxEulerian.Sanity.bigDesCount_neg",
+      "EwTableauxEulerian.Sanity.betaInv_pos",
+      "EwTableauxEulerian.Sanity.direct_conjecture53_n2",
+      "EwTableauxEulerian.Sanity.defValues_pos",
+      "EwTableauxEulerian.Sanity.card_ewTableau_neg",
+      "EwTableauxEulerian.Sanity.isAcyclic_neg",
+      "EwTableauxEulerian.Sanity.rtlMaxima_neg",
+      "EwTableauxEulerian.Sanity.xSet_pos",
+      "EwTableauxEulerian.Sanity.colsWithZero_pos",
+      "EwTableauxEulerian.Sanity.allZeroRows_neg",
+      "EwTableauxEulerian.Sanity.isBipolar_pos",
+      "EwTableauxEulerian.Sanity.chromPoly_neg",
+      "EwTableauxEulerian.Sanity.ySet_pos",
+      "EwTableauxEulerian.Sanity.isSource_pos",
       "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
-      "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous"
+      "EwTableauxEulerian.Sanity.eulerianNumber_values",
+      "EwTableauxEulerian.Sanity.deleteVertex_neg",
+      "EwTableauxEulerian.Sanity.defValues_neg",
+      "EwTableauxEulerian.Sanity.ascentTops_neg",
+      "EwTableauxEulerian.Sanity.isCell_positive",
+      "EwTableauxEulerian.Sanity.rtlMinima_neg",
+      "EwTableauxEulerian.Sanity.rowsWithOne_neg",
+      "EwTableauxEulerian.Sanity.fixedPoints_neg",
+      "EwTableauxEulerian.Sanity.isSink_neg",
+      "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous",
+      "EwTableauxEulerian.Sanity.chromPoly_pos",
+      "EwTableauxEulerian.Sanity.colsWithZero_neg",
+      "EwTableauxEulerian.Sanity.ew_three_sets_bijection_nonvacuous",
+      "EwTableauxEulerian.Sanity.excValues_pos",
+      "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm",
+      "EwTableauxEulerian.Sanity.isFoataCut_pos",
+      "EwTableauxEulerian.Sanity.isCell_negative_row_ge_col",
+      "EwTableauxEulerian.Sanity.isAcyclic_pos",
+      "EwTableauxEulerian.Sanity.defValuesOn_pos",
+      "EwTableauxEulerian.Sanity.isPsiWord_neg",
+      "EwTableauxEulerian.Sanity.fixedPoints_pos"
     ],
-    "nonvacuous_witnesses": 15,
-    "positive_tests": 56,
-    "negative_tests": 19,
+    "nonvacuous_witnesses": 14,
+    "positive_tests": 44,
+    "negative_tests": 37,
     "errors": []
   },
   "declarations_verified": 163,
   "axioms_stdout_sha256": "e79132ca31bb0cb1e002ecfadc7a3c7bbcfe289541de71fb86e351af27b4d7cf",
-  "axioms_out": "EwTableauxEulerian/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1530,7 +1610,7 @@
       "EwTableauxEulerian.uncutList (EwTableauxEulerian.Conjecture53)"
     ],
     "custom_definition_count": 175,
-    "spec_comparator_checked": 78,
+    "spec_comparator_checked": 67,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1697,6 +1777,45 @@
       "EwTableauxEulerian.instDecidableDeleteVertex",
       "EwTableauxEulerian.deleteVertex"
     ],
+    "domain_model_surface": [
+      "EwTableauxEulerian.EWTableauOn",
+      "EwTableauxEulerian.rowLt",
+      "EwTableauxEulerian.isCell",
+      "EwTableauxEulerian.EWTableau",
+      "EwTableauxEulerian.eulerianNumber",
+      "EwTableauxEulerian.excValues",
+      "EwTableauxEulerian.excValuesOn",
+      "EwTableauxEulerian.EWTableauOn.colsWithZero",
+      "EwTableauxEulerian.EWTableauOn.cols",
+      "EwTableauxEulerian.fixedPoints",
+      "EwTableauxEulerian.fixedPointsOn",
+      "EwTableauxEulerian.EWTableauOn.allOneCols",
+      "EwTableauxEulerian.defValues",
+      "EwTableauxEulerian.defValuesOn",
+      "EwTableauxEulerian.IsFoataCut",
+      "EwTableauxEulerian.rtlMinima",
+      "EwTableauxEulerian.IsPsiWord",
+      "EwTableauxEulerian.descentBottoms",
+      "EwTableauxEulerian.EWTableauOn.allZeroRows",
+      "EwTableauxEulerian.bigDescentBottoms",
+      "EwTableauxEulerian.ascentTops",
+      "EwTableauxEulerian.YSet",
+      "EwTableauxEulerian.EWTableauOn.rowsWithOne",
+      "EwTableauxEulerian.XSet",
+      "EwTableauxEulerian.bigDesCount",
+      "EwTableauxEulerian.ascCount",
+      "EwTableauxEulerian.rtlMaxima",
+      "EwTableauxEulerian.betaInv",
+      "EwTableauxEulerian.chromPoly",
+      "EwTableauxEulerian.bipolarCount",
+      "EwTableauxEulerian.Orientation",
+      "EwTableauxEulerian.Orientation.IsBipolar",
+      "EwTableauxEulerian.Orientation.IsSink",
+      "EwTableauxEulerian.Orientation.IsSource",
+      "EwTableauxEulerian.Orientation.IsAcyclic",
+      "EwTableauxEulerian.Orientation.Reachable",
+      "EwTableauxEulerian.deleteVertex"
+    ],
     "footguns": [
       {
         "file": "Challenge",
@@ -1722,6 +1841,27 @@
         "constants": [],
         "name": "EwTableauxEulerian.Sanity.ew_set_valued_law_nonvacuous",
         "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (A : Finset (Fin n)) (B : Finset (Fin n)) (_ : Disjoint A B), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.bipolarCount",
+          "EwTableauxEulerian.Sanity.p3Graph",
+          "EwTableauxEulerian.Sanity.instDecidableP3Graph",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4",
+          "EwTableauxEulerian.betaInv",
+          "EwTableauxEulerian.deleteVertex",
+          "EwTableauxEulerian.instDecidableDeleteVertex"
+        ],
+        "name": "EwTableauxEulerian.Sanity.direct_nonadj_dom_P3",
+        "statement": "↑(EwTableauxEulerian.bipolarCount EwTableauxEulerian.Sanity.p3Graph ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩) = EwTableauxEulerian.betaInv EwTableauxEulerian.Sanity.p3Graph + EwTableauxEulerian.betaInv (EwTableauxEulerian.deleteVertex EwTableauxEulerian.Sanity.p3Graph ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩)"
       },
       {
         "axioms": [
@@ -1766,6 +1906,25 @@
         ],
         "name": "EwTableauxEulerian.Sanity.isBipolar_neg",
         "statement": "¬EwTableauxEulerian.Sanity.k2Ori.IsBipolar ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.EWTableau",
+          "EwTableauxEulerian.XSet",
+          "EwTableauxEulerian.YSet",
+          "EwTableauxEulerian.EWTableauOn.instFintype",
+          "EwTableauxEulerian.ascentTops",
+          "EwTableauxEulerian.bigDescentBottoms"
+        ],
+        "name": "EwTableauxEulerian.Sanity.direct_set_valued_law_n2",
+        "statement": "Fintype.card { T : EwTableauxEulerian.EWTableau 2 // EwTableauxEulerian.XSet T = {1} ∧ EwTableauxEulerian.YSet T = ∅ } = Fintype.card { s : Equiv.Perm (Fin 2) // EwTableauxEulerian.ascentTops s = {1} ∧ EwTableauxEulerian.bigDescentBottoms s = ∅ }"
       },
       {
         "axioms": [
@@ -1863,7 +2022,7 @@
           "EwTableauxEulerian.EWTableauOn.instFintype"
         ],
         "name": "EwTableauxEulerian.Sanity.card_ewTableauOn_neg",
-        "statement": "Fintype.card (EwTableauxEulerian.EWTableauOn (Fin 3)) ≠ 5"
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableauOn (Fin 2)) ≠ 3"
       },
       {
         "axioms": [
@@ -2092,7 +2251,7 @@
           "EwTableauxEulerian.EWTableauOn.instFintype"
         ],
         "name": "EwTableauxEulerian.Sanity.card_ewTableauOn_pos",
-        "statement": "Fintype.card (EwTableauxEulerian.EWTableauOn (Fin 3)) = 6"
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableauOn (Fin 2)) = 2"
       },
       {
         "axioms": [
@@ -2187,7 +2346,7 @@
           "EwTableauxEulerian.EWTableauOn.instFintype"
         ],
         "name": "EwTableauxEulerian.Sanity.card_ewTableau_concrete",
-        "statement": "Fintype.card (EwTableauxEulerian.EWTableau 3) = 6"
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableau 2) = 2"
       },
       {
         "axioms": [
@@ -2306,6 +2465,23 @@
         "constants": [
           "EwTableauxEulerian.bipolarCount",
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2",
+          "EwTableauxEulerian.betaInv"
+        ],
+        "name": "EwTableauxEulerian.Sanity.direct_bipolar_eq_betaInv_K2",
+        "statement": "↑(EwTableauxEulerian.bipolarCount ⊤ ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩) = EwTableauxEulerian.betaInv ⊤"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.bipolarCount",
+          "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1",
           "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2"
         ],
         "name": "EwTableauxEulerian.Sanity.bipolarCount_pos",
@@ -2326,6 +2502,21 @@
         ],
         "name": "EwTableauxEulerian.Sanity.isSink_pos",
         "statement": "EwTableauxEulerian.Sanity.k2Ori.IsSink ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.excValues",
+          "EwTableauxEulerian.eulerianNumber"
+        ],
+        "name": "EwTableauxEulerian.Sanity.direct_perm_excCount_n3",
+        "statement": "Fintype.card { τ : Equiv.Perm (Fin 3) // (EwTableauxEulerian.excValues τ).card = 0 } = EwTableauxEulerian.eulerianNumber 3 0 ∧ Fintype.card { τ : Equiv.Perm (Fin 3) // (EwTableauxEulerian.excValues τ).card = 1 } = EwTableauxEulerian.eulerianNumber 3 1 ∧ Fintype.card { τ : Equiv.Perm (Fin 3) // (EwTableauxEulerian.excValues τ).card = 2 } = EwTableauxEulerian.eulerianNumber 3 2"
       },
       {
         "axioms": [
@@ -2361,6 +2552,23 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EwTableauxEulerian.bipolarCount",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_4",
+          "EwTableauxEulerian.betaInv"
+        ],
+        "name": "EwTableauxEulerian.Sanity.direct_bipolar_eq_betaInv_K3",
+        "statement": "↑(EwTableauxEulerian.bipolarCount ⊤ ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩) = EwTableauxEulerian.betaInv ⊤"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "EwTableauxEulerian.bigDescentBottoms",
@@ -2385,30 +2593,6 @@
         ],
         "name": "EwTableauxEulerian.Sanity.allOneCols_pos",
         "statement": "⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩ ∈ EwTableauxEulerian.EWTableauOn.allOneCols EwTableauxEulerian.Sanity.sampleTabOne"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "EwTableauxEulerian.EWTableau",
-          "EwTableauxEulerian.Sanity.sampleTab",
-          "EwTableauxEulerian.EWTableauOn.mk",
-          "EwTableauxEulerian.Sanity.sampleTab._proof_5",
-          "EwTableauxEulerian.Sanity.sampleTab._proof_6",
-          "EwTableauxEulerian.Sanity.sampleTab._proof_1",
-          "EwTableauxEulerian.Sanity.sampleTab._proof_2",
-          "EwTableauxEulerian.isCell",
-          "EwTableauxEulerian.rowLt",
-          "EwTableauxEulerian.Sanity.sampleTab._proof_3",
-          "EwTableauxEulerian.Sanity.sampleTab._proof_4"
-        ],
-        "name": "EwTableauxEulerian.Sanity.sampleTab.eq_1",
-        "statement": "EwTableauxEulerian.Sanity.sampleTab = { nonTopRows := {1}, entry := fun (r : Option (Fin 3)) (c : Fin 3) => if r = none ∧ c ≠ 1 then 1 else 0, top_row_ones := ⋯, nonTop_row_has_zero := ⋯, no_forbidden_rect := ⋯, entry_default := ⋯ }"
       },
       {
         "axioms": [
@@ -2480,21 +2664,6 @@
         ],
         "name": "EwTableauxEulerian.Sanity.reachable_pos",
         "statement": "EwTableauxEulerian.Sanity.k2Ori.Reachable ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩ ⟨1, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_2⟩"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "EwTableauxEulerian.ascCount",
-          "EwTableauxEulerian.ascentTops"
-        ],
-        "name": "EwTableauxEulerian.ascCount.eq_1",
-        "statement": "∀ {n : ℕ} (s : Equiv.Perm (Fin n)), EwTableauxEulerian.ascCount s = (EwTableauxEulerian.ascentTops s).card"
       },
       {
         "axioms": [
@@ -2589,6 +2758,23 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "EwTableauxEulerian.EWTableau",
+          "EwTableauxEulerian.EWTableauOn.colsWithZero",
+          "EwTableauxEulerian.EWTableauOn.instFintype",
+          "EwTableauxEulerian.eulerianNumber"
+        ],
+        "name": "EwTableauxEulerian.Sanity.direct_conjecture53_n2",
+        "statement": "Fintype.card { T : EwTableauxEulerian.EWTableau 2 // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = 0 } = EwTableauxEulerian.eulerianNumber 2 0 ∧ Fintype.card { T : EwTableauxEulerian.EWTableau 2 // (EwTableauxEulerian.EWTableauOn.colsWithZero T).card = 1 } = EwTableauxEulerian.eulerianNumber 2 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
           "EwTableauxEulerian.defValues",
           "EwTableauxEulerian.Sanity.samplePerm",
           "EwTableauxEulerian.Sanity.samplePerm._proof_5"
@@ -2609,22 +2795,7 @@
           "EwTableauxEulerian.EWTableauOn.instFintype"
         ],
         "name": "EwTableauxEulerian.Sanity.card_ewTableau_neg",
-        "statement": "Fintype.card (EwTableauxEulerian.EWTableau 3) ≠ 5"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "EwTableauxEulerian.bigDesCount",
-          "EwTableauxEulerian.bigDescentBottoms"
-        ],
-        "name": "EwTableauxEulerian.bigDesCount.eq_1",
-        "statement": "∀ {n : ℕ} (s : Equiv.Perm (Fin n)), EwTableauxEulerian.bigDesCount s = (EwTableauxEulerian.bigDescentBottoms s).card"
+        "statement": "Fintype.card (EwTableauxEulerian.EWTableau 2) ≠ 3"
       },
       {
         "axioms": [
@@ -2769,6 +2940,18 @@
         "statement": "EwTableauxEulerian.Sanity.k2Ori.IsSource ⟨0, EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm._proof_1⟩"
       },
       {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
+        "statement": "∃ (m : ℕ) (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (_ : G.edgeFinset.card = m) (_ : G.Connected) (_ : 2 ≤ Fintype.card V) (u : V) (v : V) (_ : G.Adj u v), True"
+      },
+      {
         "axioms": [],
         "bad_axioms": [],
         "class": "affirmative",
@@ -2794,18 +2977,6 @@
         ],
         "name": "EwTableauxEulerian.Sanity.deleteVertex_neg",
         "statement": "¬(EwTableauxEulerian.deleteVertex ⊤ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩).Adj ⟨⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1⟩ ⟨⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩, EwTableauxEulerian.Sanity.deleteVertex_pos._proof_1⟩"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
-        "statement": "∃ (m : ℕ) (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (_ : G.edgeFinset.card = m) (_ : G.Connected) (_ : 2 ≤ Fintype.card V) (u : V) (v : V) (_ : G.Adj u v), True"
       },
       {
         "axioms": [
@@ -3008,14 +3179,12 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "negative",
+        "class": "affirmative",
         "constants": [
-          "EwTableauxEulerian.isCell",
-          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
-          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
+          "EwTableauxEulerian.IsFoataCut"
         ],
-        "name": "EwTableauxEulerian.Sanity.isCell_negative_row_ge_col",
-        "statement": "¬EwTableauxEulerian.isCell {⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩} (some ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩) ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩"
+        "name": "EwTableauxEulerian.Sanity.isFoataCut_pos",
+        "statement": "EwTableauxEulerian.IsFoataCut (Equiv.refl (Fin 2)) (Equiv.refl (Fin 2))"
       },
       {
         "axioms": [
@@ -3024,12 +3193,14 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
+        "class": "negative",
         "constants": [
-          "EwTableauxEulerian.IsFoataCut"
+          "EwTableauxEulerian.isCell",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_3",
+          "EwTableauxEulerian.Sanity.samplePerm._proof_5"
         ],
-        "name": "EwTableauxEulerian.Sanity.isFoataCut_pos",
-        "statement": "EwTableauxEulerian.IsFoataCut (Equiv.refl (Fin 2)) (Equiv.refl (Fin 2))"
+        "name": "EwTableauxEulerian.Sanity.isCell_negative_row_ge_col",
+        "statement": "¬EwTableauxEulerian.isCell {⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩} (some ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩) ⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩"
       },
       {
         "axioms": [
@@ -3094,6 +3265,93 @@
         "name": "EwTableauxEulerian.Sanity.fixedPoints_pos",
         "statement": "⟨0, EwTableauxEulerian.Sanity.samplePerm._proof_5⟩ ∈ EwTableauxEulerian.fixedPoints (Equiv.swap ⟨1, EwTableauxEulerian.Sanity.samplePerm._proof_3⟩ ⟨2, EwTableauxEulerian.Sanity.samplePerm._proof_4⟩)"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "EwTableauxEulerian.Sanity.allOneCols_pos",
+        "EwTableauxEulerian.Sanity.allZeroRows_pos",
+        "EwTableauxEulerian.Sanity.ascCount_pos",
+        "EwTableauxEulerian.Sanity.ascentTops_pos",
+        "EwTableauxEulerian.Sanity.betaInv_pos",
+        "EwTableauxEulerian.Sanity.bigDesCount_pos",
+        "EwTableauxEulerian.Sanity.bigDescentBottoms_pos",
+        "EwTableauxEulerian.Sanity.bipolarCount_pos",
+        "EwTableauxEulerian.Sanity.card_ewTableauOn_pos",
+        "EwTableauxEulerian.Sanity.card_ewTableau_concrete",
+        "EwTableauxEulerian.Sanity.chromPoly_pos",
+        "EwTableauxEulerian.Sanity.colsWithZero_pos",
+        "EwTableauxEulerian.Sanity.cols_pos",
+        "EwTableauxEulerian.Sanity.defValuesOn_pos",
+        "EwTableauxEulerian.Sanity.defValues_pos",
+        "EwTableauxEulerian.Sanity.deleteVertex_pos",
+        "EwTableauxEulerian.Sanity.descentBottoms_pos",
+        "EwTableauxEulerian.Sanity.direct_bipolar_eq_betaInv_K2",
+        "EwTableauxEulerian.Sanity.direct_bipolar_eq_betaInv_K3",
+        "EwTableauxEulerian.Sanity.direct_conjecture53_n2",
+        "EwTableauxEulerian.Sanity.direct_nonadj_dom_P3",
+        "EwTableauxEulerian.Sanity.direct_perm_excCount_n3",
+        "EwTableauxEulerian.Sanity.direct_set_valued_law_n2",
+        "EwTableauxEulerian.Sanity.eulerianNumber_values",
+        "EwTableauxEulerian.Sanity.ew_set_valued_law_n3_strict_positive",
+        "EwTableauxEulerian.Sanity.excValuesOn_pos",
+        "EwTableauxEulerian.Sanity.excValues_pos",
+        "EwTableauxEulerian.Sanity.fixedPointsOn_pos",
+        "EwTableauxEulerian.Sanity.fixedPoints_pos",
+        "EwTableauxEulerian.Sanity.isAcyclic_pos",
+        "EwTableauxEulerian.Sanity.isBipolar_pos",
+        "EwTableauxEulerian.Sanity.isCell_positive",
+        "EwTableauxEulerian.Sanity.isFoataCut_pos",
+        "EwTableauxEulerian.Sanity.isPsiWord_pos",
+        "EwTableauxEulerian.Sanity.isSink_pos",
+        "EwTableauxEulerian.Sanity.isSource_pos",
+        "EwTableauxEulerian.Sanity.orientation_pos",
+        "EwTableauxEulerian.Sanity.reachable_pos",
+        "EwTableauxEulerian.Sanity.rowLt_none_some",
+        "EwTableauxEulerian.Sanity.rowsWithOne_pos",
+        "EwTableauxEulerian.Sanity.rtlMaxima_pos",
+        "EwTableauxEulerian.Sanity.rtlMinima_pos",
+        "EwTableauxEulerian.Sanity.xSet_pos",
+        "EwTableauxEulerian.Sanity.ySet_pos"
+      ],
+      "negative": [
+        "EwTableauxEulerian.Sanity.allOneCols_neg",
+        "EwTableauxEulerian.Sanity.allZeroRows_neg",
+        "EwTableauxEulerian.Sanity.ascCount_neg",
+        "EwTableauxEulerian.Sanity.ascentTops_neg",
+        "EwTableauxEulerian.Sanity.betaInv_neg",
+        "EwTableauxEulerian.Sanity.bigDesCount_neg",
+        "EwTableauxEulerian.Sanity.bigDescentBottoms_neg",
+        "EwTableauxEulerian.Sanity.bipolarCount_neg",
+        "EwTableauxEulerian.Sanity.card_ewTableauOn_neg",
+        "EwTableauxEulerian.Sanity.card_ewTableau_neg",
+        "EwTableauxEulerian.Sanity.chromPoly_neg",
+        "EwTableauxEulerian.Sanity.colsWithZero_neg",
+        "EwTableauxEulerian.Sanity.cols_neg",
+        "EwTableauxEulerian.Sanity.defValuesOn_neg",
+        "EwTableauxEulerian.Sanity.defValues_neg",
+        "EwTableauxEulerian.Sanity.deleteVertex_neg",
+        "EwTableauxEulerian.Sanity.descentBottoms_neg",
+        "EwTableauxEulerian.Sanity.eulerianNumber_neg",
+        "EwTableauxEulerian.Sanity.excValuesOn_neg",
+        "EwTableauxEulerian.Sanity.excValues_neg",
+        "EwTableauxEulerian.Sanity.fixedPointsOn_neg",
+        "EwTableauxEulerian.Sanity.fixedPoints_neg",
+        "EwTableauxEulerian.Sanity.isAcyclic_neg",
+        "EwTableauxEulerian.Sanity.isBipolar_neg",
+        "EwTableauxEulerian.Sanity.isCell_negative_row_ge_col",
+        "EwTableauxEulerian.Sanity.isFoataCut_negative_wrong_perm",
+        "EwTableauxEulerian.Sanity.isPsiWord_neg",
+        "EwTableauxEulerian.Sanity.isSink_neg",
+        "EwTableauxEulerian.Sanity.isSource_neg",
+        "EwTableauxEulerian.Sanity.orientation_neg",
+        "EwTableauxEulerian.Sanity.reachable_neg",
+        "EwTableauxEulerian.Sanity.rowLt_not_some_none",
+        "EwTableauxEulerian.Sanity.rowsWithOne_neg",
+        "EwTableauxEulerian.Sanity.rtlMaxima_neg",
+        "EwTableauxEulerian.Sanity.rtlMinima_neg",
+        "EwTableauxEulerian.Sanity.xSet_neg",
+        "EwTableauxEulerian.Sanity.ySet_neg"
+      ]
+    }
   }
 }
