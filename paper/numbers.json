@@ -1,0 +1,469 @@
+{
+  "checks": [
+    {
+      "detail": "Python box of Section 1",
+      "name": "box_rises_equal_x",
+      "ok": true
+    },
+    {
+      "detail": "three sets, inverse DE, Eulerian row, n! words",
+      "name": "tableaux_n1",
+      "ok": true
+    },
+    {
+      "detail": "complement translations and the triple law",
+      "name": "complements_n1",
+      "ok": true
+    },
+    {
+      "detail": "three sets, inverse DE, Eulerian row, n! words",
+      "name": "tableaux_n2",
+      "ok": true
+    },
+    {
+      "detail": "complement translations and the triple law",
+      "name": "complements_n2",
+      "ok": true
+    },
+    {
+      "detail": "three sets, inverse DE, Eulerian row, n! words",
+      "name": "tableaux_n3",
+      "ok": true
+    },
+    {
+      "detail": "complement translations and the triple law",
+      "name": "complements_n3",
+      "ok": true
+    },
+    {
+      "detail": "three sets, inverse DE, Eulerian row, n! words",
+      "name": "tableaux_n4",
+      "ok": true
+    },
+    {
+      "detail": "complement translations and the triple law",
+      "name": "complements_n4",
+      "ok": true
+    },
+    {
+      "detail": "three sets, inverse DE, Eulerian row, n! words",
+      "name": "tableaux_n5",
+      "ok": true
+    },
+    {
+      "detail": "complement translations and the triple law",
+      "name": "complements_n5",
+      "ok": true
+    },
+    {
+      "detail": "three sets, inverse DE, Eulerian row, n! words",
+      "name": "tableaux_n6",
+      "ok": true
+    },
+    {
+      "detail": "complement translations and the triple law",
+      "name": "complements_n6",
+      "ok": true
+    },
+    {
+      "detail": "three sets, inverse DE, Eulerian row, n! words",
+      "name": "tableaux_n7",
+      "ok": true
+    },
+    {
+      "detail": "complement translations and the triple law",
+      "name": "complements_n7",
+      "ok": true
+    },
+    {
+      "detail": "three sets, inverse DE, Eulerian row, n! words",
+      "name": "tableaux_n8",
+      "ok": true
+    },
+    {
+      "detail": "complement translations and the triple law",
+      "name": "complements_n8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "matrix_total",
+      "ok": true
+    },
+    {
+      "detail": "word form of the set-valued law at size nine",
+      "name": "word_law_n9",
+      "ok": true
+    },
+    {
+      "detail": "decompositions on all pairs",
+      "name": "steps_n1",
+      "ok": true
+    },
+    {
+      "detail": "decompositions on all pairs",
+      "name": "steps_n2",
+      "ok": true
+    },
+    {
+      "detail": "decompositions on all pairs",
+      "name": "steps_n3",
+      "ok": true
+    },
+    {
+      "detail": "decompositions on all pairs",
+      "name": "steps_n4",
+      "ok": true
+    },
+    {
+      "detail": "decompositions on all pairs",
+      "name": "steps_n5",
+      "ok": true
+    },
+    {
+      "detail": "decompositions on all pairs",
+      "name": "steps_n6",
+      "ok": true
+    },
+    {
+      "detail": "adjacent and dominated formulas",
+      "name": "graphs_m2",
+      "ok": true
+    },
+    {
+      "detail": "adjacent and dominated formulas",
+      "name": "graphs_m3",
+      "ok": true
+    },
+    {
+      "detail": "adjacent and dominated formulas",
+      "name": "graphs_m4",
+      "ok": true
+    },
+    {
+      "detail": "adjacent and dominated formulas",
+      "name": "graphs_m5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "triangle_counterexample",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "class_rows": "\\textbf{3} & $0/5$ & $5/7$ & $6/8$ \\\\\n\\textbf{4} & $0/16$ & $18/21$ & $25/28$ \\\\\n\\textbf{5} & $0/50$ & $58/62$ & $92/97$ \\\\\n\\textbf{6} & $0/154$ & $177/182$ & $326/336$ \\\\\n\\textbf{7} & $0/470$ & $528/534$ & $1148/1168$ \\\\\n\\textbf{8} & $0/1426$ & $1563/1570$ & $4055/4099$ \\\\",
+    "count_matrix": "1 & 0 & 0 & 0 & 0 \\\\ 4 & 12 & 8 & 2 & 0 \\\\ 6 & 32 & 28 & 0 & 0 \\\\ 4 & 22 & 0 & 0 & 0 \\\\ 1 & 0 & 0 & 0 & 0",
+    "eulerian_rows": "\\textit{1} & $1$ & 1 \\\\\n\\textit{2} & $1,\\,1$ & 2 \\\\\n\\textit{3} & $1,\\,4,\\,1$ & 6 \\\\\n\\textit{4} & $1,\\,11,\\,11,\\,1$ & 24 \\\\\n\\textit{5} & $1,\\,26,\\,66,\\,26,\\,1$ & 120 \\\\\n\\textit{6} & $1,\\,57,\\,302,\\,302,\\,57,\\,1$ & 720 \\\\\n\\textit{7} & $1,\\,120,\\,1191,\\,2416,\\,1191,\\,120,\\,1$ & 5040 \\\\\n\\textit{8} & $1,\\,247,\\,4293,\\,15619,\\,15619,\\,4293,\\,247,\\,1$ & 40320 \\\\"
+  },
+  "values": {
+    "added_pairs": {
+      "auxiliary": false,
+      "key": "added_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "364",
+      "tex": "364",
+      "word": "three hundred sixty-four"
+    },
+    "adjacent_pairs": {
+      "auxiliary": false,
+      "key": "adjacent_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "8588",
+      "tex": "8588",
+      "word": "eight thousand five hundred eighty-eight"
+    },
+    "class_first": {
+      "auxiliary": true,
+      "key": "class_first",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "class_last": {
+      "auxiliary": true,
+      "key": "class_last",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "corrections": {
+      "auxiliary": false,
+      "key": "corrections",
+      "note": "",
+      "ratio": null,
+      "raw": "(0, 1, 2, 6, 24, 95)",
+      "tex": "(0, 1, 2, 6, 24, 95)",
+      "word": null
+    },
+    "dominated_pairs": {
+      "auxiliary": false,
+      "key": "dominated_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "2542",
+      "tex": "2542",
+      "word": "two thousand five hundred forty-two"
+    },
+    "ex_fall": {
+      "auxiliary": false,
+      "key": "ex_fall",
+      "note": "",
+      "ratio": null,
+      "raw": "\\{2,3,7\\}",
+      "tex": "\\{2,3,7\\}",
+      "word": null
+    },
+    "ex_fix": {
+      "auxiliary": false,
+      "key": "ex_fix",
+      "note": "",
+      "ratio": null,
+      "raw": "\\{1,6\\}",
+      "tex": "\\{1,6\\}",
+      "word": null
+    },
+    "ex_rise": {
+      "auxiliary": false,
+      "key": "ex_rise",
+      "note": "",
+      "ratio": null,
+      "raw": "\\{4,5,8\\}",
+      "tex": "\\{4,5,8\\}",
+      "word": null
+    },
+    "graph_first": {
+      "auxiliary": false,
+      "key": "graph_first",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "graph_last": {
+      "auxiliary": false,
+      "key": "graph_last",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "graph_orders": {
+      "auxiliary": false,
+      "key": "graph_orders",
+      "note": "",
+      "ratio": null,
+      "raw": "(1, 4, 38, 728)",
+      "tex": "(1, 4, 38, 728)",
+      "word": null
+    },
+    "graph_total": {
+      "auxiliary": false,
+      "key": "graph_total",
+      "note": "",
+      "ratio": null,
+      "raw": "771",
+      "tex": "771",
+      "word": "seven hundred seventy-one"
+    },
+    "main_cert": {
+      "auxiliary": false,
+      "key": "main_cert",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "main_lean": {
+      "auxiliary": false,
+      "key": "main_lean",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "main_pct": {
+      "auxiliary": false,
+      "key": "main_pct",
+      "note": "",
+      "ratio": null,
+      "raw": "100",
+      "tex": "100",
+      "word": "one hundred"
+    },
+    "main_total": {
+      "auxiliary": false,
+      "key": "main_total",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "main_written": {
+      "auxiliary": false,
+      "key": "main_written",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "matrix_size": {
+      "auxiliary": false,
+      "key": "matrix_size",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "point_total": {
+      "auxiliary": false,
+      "key": "point_total",
+      "note": "",
+      "ratio": null,
+      "raw": "46233",
+      "tex": "46{,}233",
+      "word": "forty-six thousand two hundred thirty-three"
+    },
+    "step_first": {
+      "auxiliary": false,
+      "key": "step_first",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "step_last": {
+      "auxiliary": false,
+      "key": "step_last",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "stmt_lean": {
+      "auxiliary": false,
+      "key": "stmt_lean",
+      "note": "",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "stmt_total": {
+      "auxiliary": false,
+      "key": "stmt_total",
+      "note": "",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "sweep_first": {
+      "auxiliary": false,
+      "key": "sweep_first",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "sweep_last": {
+      "auxiliary": false,
+      "key": "sweep_last",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "tri_beta": {
+      "auxiliary": false,
+      "key": "tri_beta",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "tri_count": {
+      "auxiliary": false,
+      "key": "tri_count",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "tri_rest": {
+      "auxiliary": false,
+      "key": "tri_rest",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "triples": {
+      "auxiliary": false,
+      "key": "triples",
+      "note": "",
+      "ratio": null,
+      "raw": "(0, 1, 6, 27, 108, 405)",
+      "tex": "(0, 1, 6, 27, 108, 405)",
+      "word": null
+    },
+    "word_classes": {
+      "auxiliary": false,
+      "key": "word_classes",
+      "note": "",
+      "ratio": null,
+      "raw": "4310",
+      "tex": "4310",
+      "word": "four thousand three hundred ten"
+    },
+    "word_differ": {
+      "auxiliary": false,
+      "key": "word_differ",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "word_perms": {
+      "auxiliary": false,
+      "key": "word_perms",
+      "note": "",
+      "ratio": null,
+      "raw": "362880",
+      "tex": "362{,}880",
+      "word": "three hundred sixty-two thousand eight hundred eighty"
+    },
+    "word_size": {
+      "auxiliary": false,
+      "key": "word_size",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    }
+  }
+}

@@ -1,0 +1,2324 @@
+{
+  "schema_version": 2,
+  "paper_title": "Eulerian zero-columns and a set-valued law for EW-tableaux",
+  "human_referee_status": "pending",
+  "core_definitions": [
+    {
+      "name": "EwTableauxEulerian.EWTableauOn",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"EW-tableau\"",
+      "note": "The Lean structure is stated for any finite linearly ordered label set; the top row is `none`; entries outside the cells are fixed to 0 so that equal fillings are equal structures. Conditions (1), (2) and (3) are the fields top_row_ones, nonTop_row_has_zero and no_forbidden_rect."
+    },
+    {
+      "name": "EwTableauxEulerian.EWTableau",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"EW-tableau\" (size n)",
+      "note": "EWTableauOn on the labels Fin n, that is 0, ..., n-1 for the paper's 1, ..., n."
+    },
+    {
+      "name": "EwTableauxEulerian.isCell",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"EW-tableau\" (cells)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.rowLt",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"EW-tableau\" (order of the rows, top row first)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.EWTableauOn.cols",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"EW-tableau\" (column labels C)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.EWTableauOn.colsWithZero",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Label sets of a tableau\" (X(T))",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.EWTableauOn.allOneCols",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Label sets of a tableau\" (Z(T))",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.EWTableauOn.rowsWithOne",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Label sets of a tableau\" (Y(T))",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.EWTableauOn.allZeroRows",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Label sets of a tableau\" (W(T))",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.XSet",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Label sets of a tableau\" (X(T))",
+      "note": "Abbreviation for colsWithZero on EWTableau n."
+    },
+    {
+      "name": "EwTableauxEulerian.YSet",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Label sets of a tableau\" (Y(T))",
+      "note": "Abbreviation for rowsWithOne on EWTableau n."
+    },
+    {
+      "name": "EwTableauxEulerian.descentBottoms",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (DB)",
+      "note": "Matches the Lean source clause by clause; Lean labels are 0, ..., n-1 where the paper writes 1, ..., n."
+    },
+    {
+      "name": "EwTableauxEulerian.ascentTops",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (AT)",
+      "note": "Matches the Lean source clause by clause; Lean labels are 0, ..., n-1 where the paper writes 1, ..., n."
+    },
+    {
+      "name": "EwTableauxEulerian.bigDescentBottoms",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (BDB)",
+      "note": "The letter b after a letter a with b + 2 <= a, compared as natural numbers."
+    },
+    {
+      "name": "EwTableauxEulerian.rtlMinima",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (RLmin)",
+      "note": "Matches the Lean source clause by clause; Lean labels are 0, ..., n-1 where the paper writes 1, ..., n."
+    },
+    {
+      "name": "EwTableauxEulerian.rtlMaxima",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (RLmax)",
+      "note": "Matches the Lean source clause by clause; Lean labels are 0, ..., n-1 where the paper writes 1, ..., n."
+    },
+    {
+      "name": "EwTableauxEulerian.ascCount",
+      "role": "core",
+      "prose_ref": "Section 1, Corollary \"Count law\" (number of ascents)",
+      "note": "The cardinality of ascentTops."
+    },
+    {
+      "name": "EwTableauxEulerian.bigDesCount",
+      "role": "core",
+      "prose_ref": "Section 1, Corollary \"Count law\" (number of big descents)",
+      "note": "The cardinality of bigDescentBottoms."
+    },
+    {
+      "name": "EwTableauxEulerian.defValuesOn",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (Def)",
+      "note": "The set of y with y < tau^{-1}(y), on any finite linear order."
+    },
+    {
+      "name": "EwTableauxEulerian.defValues",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (Def)",
+      "note": "Abbreviation for defValuesOn on Fin n."
+    },
+    {
+      "name": "EwTableauxEulerian.excValuesOn",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (Exc)",
+      "note": "The set of y with tau^{-1}(y) < y, on any finite linear order."
+    },
+    {
+      "name": "EwTableauxEulerian.excValues",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (Exc)",
+      "note": "Abbreviation for excValuesOn on Fin n."
+    },
+    {
+      "name": "EwTableauxEulerian.fixedPointsOn",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (Fix)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.fixedPoints",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Statistics of permutations\" (Fix)",
+      "note": "Abbreviation for fixedPointsOn on Fin n."
+    },
+    {
+      "name": "EwTableauxEulerian.eulerianNumber",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Eulerian numbers\"",
+      "note": "The four clauses of the recurrence, with natural-number subtraction in the factor (n - k); see the type-trap table."
+    },
+    {
+      "name": "EwTableauxEulerian.freeCols",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The word Psi(T)\" (free columns)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.freeRows",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The word Psi(T)\" (free rows)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.psiStep",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The word Psi(T)\" (one pass, then the rest)",
+      "note": "Writes the free columns in increasing order or the free rows in decreasing order, removes them, and alternates; the recursion stops when a pass is empty."
+    },
+    {
+      "name": "EwTableauxEulerian.psiList",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The word Psi(T)\"",
+      "note": "psiStep started with a pass of columns on all labels."
+    },
+    {
+      "name": "EwTableauxEulerian.psiFun",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The word Psi(T)\"",
+      "note": "The word psiList read as a permutation: position i holds the i-th letter."
+    },
+    {
+      "name": "EwTableauxEulerian.psiInvFun",
+      "role": "core",
+      "prose_ref": "Section 3, Definition \"The tableau T_pi\"",
+      "note": "Row set DB(pi); a cell (r, c) holds 1 exactly when r stands to the left of c in pi."
+    },
+    {
+      "name": "EwTableauxEulerian.Psi",
+      "role": "core",
+      "prose_ref": "Section 3, paragraph after Proposition \"Every word is reached\"",
+      "note": "The equivalence with forward map psiFun and inverse psiInvFun."
+    },
+    {
+      "name": "EwTableauxEulerian.pieceStart",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The cut map F and the map tau\" (pieces)",
+      "note": "First position of the piece that contains a given position."
+    },
+    {
+      "name": "EwTableauxEulerian.pieceEnd",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The cut map F and the map tau\" (pieces)",
+      "note": "Last position of the piece that contains a given position: the next right-to-left minimum at or after it."
+    },
+    {
+      "name": "EwTableauxEulerian.foataPosMap",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The cut map F and the map tau\"",
+      "note": "F on positions: a position holding a right-to-left minimum goes to the first position of its piece, any other position to the next one."
+    },
+    {
+      "name": "EwTableauxEulerian.foataPosInv",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The cut map F and the map tau\"",
+      "note": "The inverse of foataPosMap on positions."
+    },
+    {
+      "name": "EwTableauxEulerian.foataPosEquiv",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The cut map F and the map tau\"",
+      "note": "foataPosMap and foataPosInv as a permutation of the positions."
+    },
+    {
+      "name": "EwTableauxEulerian.foataCutFun",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The cut map F and the map tau\" (F)",
+      "note": "F(pi)(x) = pi(foataPosMap(pi^{-1}(x))): each letter goes to the next letter of its piece, the last letter to the first."
+    },
+    {
+      "name": "EwTableauxEulerian.foataCut",
+      "role": "core",
+      "prose_ref": "Section 3, Lemma \"The cut map is a bijection\"",
+      "note": "foataCutFun as an equivalence."
+    },
+    {
+      "name": "EwTableauxEulerian.tauBij",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"The cut map F and the map tau\" (tau)",
+      "note": "The composite of Psi and foataCut."
+    },
+    {
+      "name": "EwTableauxEulerian.Orientation",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\"",
+      "note": "A Boolean direction for every ordered pair, true only on edges and in exactly one direction of each edge."
+    },
+    {
+      "name": "EwTableauxEulerian.Orientation.Reachable",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\" (directed path)",
+      "note": "A non-empty directed path."
+    },
+    {
+      "name": "EwTableauxEulerian.Orientation.IsAcyclic",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\" (acyclic)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.Orientation.IsSource",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\" (source)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.Orientation.IsSink",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\" (sink)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.Orientation.IsBipolar",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\" (only source u, only sink v)",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.bipolarCount",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\" (U(G; u, v))",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.chromPoly",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\" (chi_G)",
+      "note": "The subset expansion over edge sets, with integer coefficients."
+    },
+    {
+      "name": "EwTableauxEulerian.betaInv",
+      "role": "core",
+      "prose_ref": "Section 2, Definition \"Orientations and the connected beta invariant\" (b(G))",
+      "note": "Signed derivative (-1)^|V| chi'_G(1), agreeing with Crapo's beta invariant on connected graphs with at least two vertices (gives -1 vs Crapo 0 on K_1, and -1 vs +1 on disconnected K_2 u K_1); every theorem invoking betaInv applies it only to connected graphs with at least two vertices."
+    },
+    {
+      "name": "EwTableauxEulerian.deleteVertex",
+      "role": "core",
+      "prose_ref": "Section 3, Lemma \"A source that is not adjacent to the sink\" (G - d)",
+      "note": "The induced graph on the vertices other than the deleted one."
+    },
+    {
+      "name": "EwTableauxEulerian.LabelSub",
+      "role": "core",
+      "prose_ref": "Section 2, last paragraph (label set of EW(C, R))",
+      "note": "The subtype of labels in the union of the two sets."
+    },
+    {
+      "name": "EwTableauxEulerian.rowSub",
+      "role": "core",
+      "prose_ref": "Section 2, last paragraph (row labels of EW(C, R))",
+      "note": "The second set, viewed inside LabelSub."
+    },
+    {
+      "name": "EwTableauxEulerian.derCount",
+      "role": "core",
+      "prose_ref": "Section 3, before Proposition \"Step 2\" (Der(C, R))",
+      "note": "Tableaux on the union with row set R and no all-1 column; the columns are the labels of the union outside R, which is C when the two sets are disjoint, the only case used."
+    },
+    {
+      "name": "EwTableauxEulerian.c1Count",
+      "role": "core",
+      "prose_ref": "Section 3, before Proposition \"Step 2\" (c_1(C, R; d))",
+      "note": "Matches the Lean source clause by clause."
+    },
+    {
+      "name": "EwTableauxEulerian.c2Count",
+      "role": "core",
+      "prose_ref": "Section 3, before Proposition \"Step 2\" (c_2(C, R; d))",
+      "note": "Matches the Lean source clause by clause."
+    }
+  ],
+  "sanity_witnesses": [
+    {
+      "decl": "EwTableauxEulerian.sanity_card_ewTableau_1_2_3_4",
+      "expected_equality": "Fintype.card (EWTableau 1) = 1 ∧ Fintype.card (EWTableau 2) = 2 ∧ Fintype.card (EWTableau 3) = 6 ∧ Fintype.card (EWTableau 4) = 24",
+      "description": "There are 1, 2, 6 and 24 EW-tableaux of sizes 1 to 4"
+    },
+    {
+      "decl": "EwTableauxEulerian.sanity_conjecture53_n3",
+      "expected_equality": "Fintype.card { T : EWTableau 3 // T.colsWithZero.card = 0 } = 1 ∧ Fintype.card { T : EWTableau 3 // T.colsWithZero.card = 1 } = 4 ∧ Fintype.card { T : EWTableau 3 // T.colsWithZero.card = 2 } = 1",
+      "description": "Size 3: the tableaux with 0, 1, 2 columns containing a 0 number 1, 4, 1"
+    },
+    {
+      "decl": "EwTableauxEulerian.sanity_conjecture53_n4",
+      "expected_equality": "Fintype.card { T : EWTableau 4 // T.colsWithZero.card = 0 } = 1 ∧ Fintype.card { T : EWTableau 4 // T.colsWithZero.card = 1 } = 11 ∧ Fintype.card { T : EWTableau 4 // T.colsWithZero.card = 2 } = 11 ∧ Fintype.card { T : EWTableau 4 // T.colsWithZero.card = 3 } = 1",
+      "description": "Size 4: the tableaux with 0, 1, 2, 3 columns containing a 0 number 1, 11, 11, 1"
+    }
+  ],
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "EwTableauxEulerian",
+    "root_module": "EwTableauxEulerian",
+    "verify_file": "EwTableauxEulerian/Verify.lean",
+    "axioms_out": "EwTableauxEulerian/axioms.out",
+    "receipt_json": "EwTableauxEulerian/receipt.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": true,
+    "closure_hashes": {
+      "EwTableauxEulerian.lean": "6214b5423f66771762c495c4b919313aa9c65727c83969e17b0be6d78d1705ed",
+      "EwTableauxEulerian/Conjecture53.lean": "827513631ec4ed58fbd18b017414e6aabce596563693982b7e1313d0120af772",
+      "EwTableauxEulerian/Defs.lean": "0c60db3efe16687bedcb43f0a3b36cbd5d988cdbad28e4134a453213d34af987",
+      "EwTableauxEulerian/GreeneZaslavsky.lean": "925d366536a0428151816db30f0027cb5159eb8d07d86ab8f6518b7c788cd149",
+      "EwTableauxEulerian/Psi.lean": "97aee5955b9e3205c7524079bc9e028ec5c709ab6dc8d6ff5fb33e6f070d119c",
+      "EwTableauxEulerian/SetValuedLaw.lean": "de20282169052e8e885ef5cecaf9e28085293397c7b7725bf584ed4aee8cd3f4"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "715e28d8c755f38f91cb7c69285e1e046644213eec8a71b9f7c5ed752584590b",
+      "lakefile_stanzas": "33dc425abaa73b33dee2fb61f90a6dc08fa258a3bef9eba7743732594ce28c90"
+    },
+    "closure_code_signatures": {
+      "EwTableauxEulerian.lean": {
+        "code_sha256": "d79d338ea1dd02e98500c8fe54a624d67c79982153b2b9c5fb3e2c67ae0e6acc",
+        "code_lines": 6,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EwTableauxEulerian/Conjecture53.lean": {
+        "code_sha256": "a74281185dd3bdb3e98ceaf5d26fe408f25334b4b497c2dd63db00866c35b996",
+        "code_lines": 1787,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            70,
+            false,
+            "mod_doc"
+          ],
+          [
+            77,
+            false,
+            "decl_doc"
+          ],
+          [
+            87,
+            false,
+            "decl_doc"
+          ],
+          [
+            203,
+            false,
+            "decl_doc"
+          ],
+          [
+            216,
+            false,
+            "decl_doc"
+          ],
+          [
+            252,
+            false,
+            "decl_doc"
+          ],
+          [
+            257,
+            false,
+            "decl_doc"
+          ],
+          [
+            263,
+            false,
+            "mod_doc"
+          ],
+          [
+            263,
+            false,
+            "decl_doc"
+          ],
+          [
+            289,
+            false,
+            "decl_doc"
+          ],
+          [
+            395,
+            false,
+            "mod_doc"
+          ],
+          [
+            672,
+            false,
+            "decl_doc"
+          ],
+          [
+            888,
+            false,
+            "decl_doc"
+          ],
+          [
+            892,
+            false,
+            "mod_doc"
+          ],
+          [
+            892,
+            false,
+            "decl_doc"
+          ],
+          [
+            894,
+            false,
+            "decl_doc"
+          ],
+          [
+            902,
+            false,
+            "decl_doc"
+          ],
+          [
+            906,
+            false,
+            "decl_doc"
+          ],
+          [
+            941,
+            false,
+            "decl_doc"
+          ],
+          [
+            954,
+            false,
+            "decl_doc"
+          ],
+          [
+            969,
+            false,
+            "decl_doc"
+          ],
+          [
+            980,
+            false,
+            "mod_doc"
+          ],
+          [
+            980,
+            false,
+            "decl_doc"
+          ],
+          [
+            985,
+            false,
+            "decl_doc"
+          ],
+          [
+            1044,
+            false,
+            "decl_doc"
+          ],
+          [
+            1151,
+            false,
+            "decl_doc"
+          ],
+          [
+            1176,
+            false,
+            "decl_doc"
+          ],
+          [
+            1475,
+            false,
+            "decl_doc"
+          ],
+          [
+            1637,
+            false,
+            "decl_doc"
+          ],
+          [
+            1656,
+            false,
+            "decl_doc"
+          ],
+          [
+            1701,
+            false,
+            "decl_doc"
+          ],
+          [
+            1712,
+            false,
+            "decl_doc"
+          ],
+          [
+            1727,
+            false,
+            "mod_doc"
+          ],
+          [
+            1727,
+            false,
+            "decl_doc"
+          ],
+          [
+            1736,
+            false,
+            "decl_doc"
+          ],
+          [
+            1771,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EwTableauxEulerian/Defs.lean": {
+        "code_sha256": "35a9ad15825341eda752978fee57c80fefdd8f3a9f6378d89bd4d93c99eee7ac",
+        "code_lines": 1161,
+        "doc_slots": [
+          [
+            16,
+            false,
+            "mod_doc"
+          ],
+          [
+            19,
+            false,
+            "mod_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            71,
+            false,
+            "decl_doc"
+          ],
+          [
+            73,
+            false,
+            "decl_doc"
+          ],
+          [
+            75,
+            false,
+            "decl_doc"
+          ],
+          [
+            77,
+            false,
+            "decl_doc"
+          ],
+          [
+            79,
+            false,
+            "decl_doc"
+          ],
+          [
+            91,
+            false,
+            "decl_doc"
+          ],
+          [
+            113,
+            false,
+            "decl_doc"
+          ],
+          [
+            135,
+            false,
+            "decl_doc"
+          ],
+          [
+            171,
+            false,
+            "decl_doc"
+          ],
+          [
+            208,
+            false,
+            "decl_doc"
+          ],
+          [
+            212,
+            false,
+            "mod_doc"
+          ],
+          [
+            212,
+            false,
+            "decl_doc"
+          ],
+          [
+            219,
+            false,
+            "decl_doc"
+          ],
+          [
+            226,
+            false,
+            "decl_doc"
+          ],
+          [
+            239,
+            false,
+            "decl_doc"
+          ],
+          [
+            284,
+            false,
+            "decl_doc"
+          ],
+          [
+            285,
+            false,
+            "decl_doc"
+          ],
+          [
+            287,
+            false,
+            "decl_doc"
+          ],
+          [
+            289,
+            false,
+            "decl_doc"
+          ],
+          [
+            291,
+            false,
+            "decl_doc"
+          ],
+          [
+            352,
+            false,
+            "decl_doc"
+          ],
+          [
+            357,
+            false,
+            "decl_doc"
+          ],
+          [
+            378,
+            false,
+            "decl_doc"
+          ],
+          [
+            554,
+            false,
+            "mod_doc"
+          ],
+          [
+            554,
+            false,
+            "decl_doc"
+          ],
+          [
+            574,
+            false,
+            "decl_doc"
+          ],
+          [
+            745,
+            false,
+            "decl_doc"
+          ],
+          [
+            1001,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EwTableauxEulerian/GreeneZaslavsky.lean": {
+        "code_sha256": "89b371c75fea5e4b2d12cf8ce3de8f6d2481b2b074023605c6ff6ee3ff3686ed",
+        "code_lines": 2487,
+        "doc_slots": [
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            11,
+            false,
+            "mod_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            20,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            147,
+            false,
+            "decl_doc"
+          ],
+          [
+            165,
+            false,
+            "decl_doc"
+          ],
+          [
+            185,
+            false,
+            "mod_doc"
+          ],
+          [
+            185,
+            false,
+            "decl_doc"
+          ],
+          [
+            193,
+            false,
+            "decl_doc"
+          ],
+          [
+            202,
+            false,
+            "decl_doc"
+          ],
+          [
+            210,
+            false,
+            "decl_doc"
+          ],
+          [
+            222,
+            false,
+            "decl_doc"
+          ],
+          [
+            265,
+            false,
+            "decl_doc"
+          ],
+          [
+            349,
+            false,
+            "decl_doc"
+          ],
+          [
+            357,
+            false,
+            "decl_doc"
+          ],
+          [
+            444,
+            false,
+            "decl_doc"
+          ],
+          [
+            524,
+            false,
+            "decl_doc"
+          ],
+          [
+            577,
+            false,
+            "mod_doc"
+          ],
+          [
+            1108,
+            false,
+            "decl_doc"
+          ],
+          [
+            1809,
+            false,
+            "mod_doc"
+          ],
+          [
+            2107,
+            false,
+            "decl_doc"
+          ],
+          [
+            2295,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EwTableauxEulerian/Psi.lean": {
+        "code_sha256": "6b298962e89896b2b3620ccedbf744a283d2fbb6db8c1aafea4d54ad5dc76e34",
+        "code_lines": 1493,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            14,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            19,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "mod_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            141,
+            false,
+            "decl_doc"
+          ],
+          [
+            155,
+            false,
+            "decl_doc"
+          ],
+          [
+            233,
+            false,
+            "decl_doc"
+          ],
+          [
+            256,
+            false,
+            "decl_doc"
+          ],
+          [
+            350,
+            false,
+            "decl_doc"
+          ],
+          [
+            366,
+            false,
+            "mod_doc"
+          ],
+          [
+            505,
+            false,
+            "decl_doc"
+          ],
+          [
+            529,
+            false,
+            "decl_doc"
+          ],
+          [
+            537,
+            false,
+            "mod_doc"
+          ],
+          [
+            772,
+            false,
+            "decl_doc"
+          ],
+          [
+            806,
+            false,
+            "decl_doc"
+          ],
+          [
+            828,
+            false,
+            "mod_doc"
+          ],
+          [
+            828,
+            false,
+            "decl_doc"
+          ],
+          [
+            1338,
+            false,
+            "decl_doc"
+          ],
+          [
+            1343,
+            false,
+            "decl_doc"
+          ],
+          [
+            1345,
+            false,
+            "decl_doc"
+          ],
+          [
+            1348,
+            false,
+            "decl_doc"
+          ],
+          [
+            1352,
+            false,
+            "mod_doc"
+          ],
+          [
+            1352,
+            false,
+            "decl_doc"
+          ],
+          [
+            1410,
+            false,
+            "decl_doc"
+          ],
+          [
+            1421,
+            false,
+            "decl_doc"
+          ],
+          [
+            1440,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "EwTableauxEulerian/SetValuedLaw.lean": {
+        "code_sha256": "f45a6ce35f9ec74102374721b2ace80e9f8e6ed7c11697f2f0cf94b6a70cf270",
+        "code_lines": 2992,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            12,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "decl_doc"
+          ],
+          [
+            33,
+            false,
+            "decl_doc"
+          ],
+          [
+            37,
+            false,
+            "decl_doc"
+          ],
+          [
+            50,
+            false,
+            "decl_doc"
+          ],
+          [
+            69,
+            false,
+            "decl_doc"
+          ],
+          [
+            102,
+            false,
+            "mod_doc"
+          ],
+          [
+            102,
+            false,
+            "decl_doc"
+          ],
+          [
+            160,
+            false,
+            "decl_doc"
+          ],
+          [
+            284,
+            false,
+            "decl_doc"
+          ],
+          [
+            291,
+            false,
+            "decl_doc"
+          ],
+          [
+            429,
+            false,
+            "decl_doc"
+          ],
+          [
+            1027,
+            false,
+            "mod_doc"
+          ],
+          [
+            1027,
+            false,
+            "decl_doc"
+          ],
+          [
+            1053,
+            false,
+            "decl_doc"
+          ],
+          [
+            1109,
+            false,
+            "decl_doc"
+          ],
+          [
+            1128,
+            false,
+            "decl_doc"
+          ],
+          [
+            1202,
+            false,
+            "decl_doc"
+          ],
+          [
+            1279,
+            false,
+            "decl_doc"
+          ],
+          [
+            1422,
+            false,
+            "decl_doc"
+          ],
+          [
+            1431,
+            false,
+            "decl_doc"
+          ],
+          [
+            1469,
+            false,
+            "decl_doc"
+          ],
+          [
+            1471,
+            false,
+            "decl_doc"
+          ],
+          [
+            1526,
+            false,
+            "decl_doc"
+          ],
+          [
+            1832,
+            false,
+            "mod_doc"
+          ],
+          [
+            1832,
+            false,
+            "decl_doc"
+          ],
+          [
+            1834,
+            false,
+            "decl_doc"
+          ],
+          [
+            1863,
+            false,
+            "decl_doc"
+          ],
+          [
+            1937,
+            false,
+            "decl_doc"
+          ],
+          [
+            2012,
+            false,
+            "decl_doc"
+          ],
+          [
+            2354,
+            false,
+            "decl_doc"
+          ],
+          [
+            2372,
+            false,
+            "decl_doc"
+          ],
+          [
+            2665,
+            false,
+            "decl_doc"
+          ],
+          [
+            2853,
+            false,
+            "mod_doc"
+          ],
+          [
+            2853,
+            false,
+            "decl_doc"
+          ],
+          [
+            2867,
+            false,
+            "decl_doc"
+          ],
+          [
+            2913,
+            false,
+            "decl_doc"
+          ],
+          [
+            2930,
+            false,
+            "mod_doc"
+          ],
+          [
+            2954,
+            false,
+            "decl_doc"
+          ],
+          [
+            2970,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
+    }
+  },
+  "theorem_signatures": [
+    {
+      "claim_id": "thm_conj53",
+      "decl": "EwTableauxEulerian.conjecture53_all_n",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural numbers n and k with 1 <= n. The left side counts the EW-tableaux of size n by the number of columns containing a 0; eulerianNumber is defined by its recurrence.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_threesets",
+      "decl": "EwTableauxEulerian.tauBij_three_sets",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number n and any EW-tableau T of size n; there are n! of them (card_ewTableau).",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.tauBij_three_sets_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_setlaw",
+      "decl": "EwTableauxEulerian.ew_set_valued_law",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural number n with 1 <= n; A and B are disjoint sets of labels (subsets of Fin n). The library applies the theorem at n = 3 and n = 4 in its two non-vacuity lemmas.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.ew_set_valued_law_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_countlaw",
+      "decl": "EwTableauxEulerian.ew_count_law",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural numbers n, j and k with 1 <= n. XSet and YSet are the label sets X(T) and Y(T) of Section 2; ascCount and bigDesCount count ascents and big descents.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.ew_count_law_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_eulerian",
+      "decl": "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural numbers n and k. The right side is the recurrence of Section 2, not a closed formula; the left side counts by excedance values.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_rows",
+      "decl": "EwTableauxEulerian.psi_nonTopRows",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number n and any EW-tableau T of size n; nonTopRows is the set R(T) of labels of the rows below the top row.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_cell",
+      "decl": "EwTableauxEulerian.psi_cell_one_iff",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number n and any EW-tableau T of size n; r is in nonTopRows (the label of a row below the top row), c is not in nonTopRows (the label of a column), and r < c.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_psibij",
+      "decl": "EwTableauxEulerian.psiFun_psiInvFun",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number n and any permutation pi of Fin n. psiInvFun is the filling T_pi of Section 3; that it is an EW-tableau is part of its construction.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_zerocols",
+      "decl": "EwTableauxEulerian.psi_colsWithZero_eq",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number n and any EW-tableau T of size n.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_cutexc",
+      "decl": "EwTableauxEulerian.foataCutFun_excValues",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number n and any permutation pi of Fin n.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_cut",
+      "decl": "EwTableauxEulerian.foataCutFun_bijective",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number n.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_excform",
+      "decl": "EwTableauxEulerian.conjecture53_eq_excCount",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural numbers n and k.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_joint",
+      "decl": "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural numbers n, r and c.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_sources",
+      "decl": "EwTableauxEulerian.ew_sources_ordered",
+      "applicability": "instantiable",
+      "assumptions_plain": "T is an EW-tableau on any finite linearly ordered label set; z is in allOneCols (an all-1 column) and w is in allZeroRows (an all-0 row below the top row) of T.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_step2",
+      "decl": "EwTableauxEulerian.ew_count_last_mem_A",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number m, with the labels Fin (m + 1); A and B are disjoint sets of labels, and the largest label, Fin.last m, is in A.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_step3",
+      "decl": "EwTableauxEulerian.perm_count_last_mem_A",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number m, with the labels Fin (m + 1); A and B are disjoint sets of labels, and the largest label, Fin.last m, is in A.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_gz",
+      "decl": "EwTableauxEulerian.greene_zaslavsky_unique_source_sink",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number m; G is a connected simple graph on a finite vertex type with exactly m edges and at least 2 vertices; u and v are adjacent vertices of G. The number of edges is carried as the variable m for the induction; it restricts nothing.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_dom",
+      "decl": "EwTableauxEulerian.unique_source_sink_nonadj_dom",
+      "applicability": "instantiable",
+      "assumptions_plain": "G is a connected simple graph on a finite vertex type; the vertices d and t are different and not adjacent; d has a neighbour; every neighbour of d is a neighbour of t.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_step4",
+      "decl": "EwTableauxEulerian.step4_term_identity",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any natural number m, with the labels Fin (m + 1); A and B are disjoint sets of labels, and the largest label, Fin.last m, is in A; d is a label in neither A nor B.",
+      "witness_status": "not_separately_witnessed",
+      "witness_decl": "",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "cor_wordform",
+      "decl": "EwTableauxEulerian.ew_perm_word_law",
+      "applicability": "instantiable",
+      "assumptions_plain": "Natural number n with 1 <= n; A and B are disjoint sets of labels (subsets of Fin n). rtlMinima and rtlMaxima are the sets of right-to-left minima and maxima of the word.",
+      "witness_status": "pending_replay",
+      "witness_decl": "EwTableauxEulerian.Sanity.ew_perm_word_law_nonvacuous",
+      "carrier_status": "n/a",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber",
+      "trap": "nat_div",
+      "operand_key": "/ (excValues τ)",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.conjecture53_all_n",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.conjecture53_all_n",
+      "trap": "nat_div",
+      "operand_key": "/ T.colsWithZero.card",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.conjecture53_eq_excCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.conjecture53_eq_excCount",
+      "trap": "nat_div",
+      "operand_key": "/ T.colsWithZero.card",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.conjecture53_eq_excCount",
+      "trap": "nat_div",
+      "operand_key": "/ (Finset.univ.filter (fun x => x < τ x))",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_count_last_mem_A",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_count_last_mem_A",
+      "trap": "nat_div",
+      "operand_key": "/ XSet",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
+      "trap": "nat_div",
+      "operand_key": "/ T.nonTopRows.card",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
+      "trap": "nat_div",
+      "operand_key": "/ (defValues τ)",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.perm_count_last_mem_A",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.perm_count_last_mem_A",
+      "trap": "nat_div",
+      "operand_key": "/ ascentTops",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_count_law",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_count_law",
+      "trap": "nat_div",
+      "operand_key": "/ (XSet T)",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_count_law",
+      "trap": "nat_div",
+      "operand_key": "/ ascCount",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_perm_word_law",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_perm_word_law",
+      "trap": "nat_div",
+      "operand_key": "/ Finset.univ",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_perm_word_law",
+      "trap": "nat_div",
+      "operand_key": "/ ascentTops",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_set_valued_law",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_set_valued_law",
+      "trap": "nat_div",
+      "operand_key": "/ XSet",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.ew_set_valued_law",
+      "trap": "nat_div",
+      "operand_key": "/ ascentTops",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.LabelSub",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.LabelSub",
+      "trap": "nat_div",
+      "operand_key": "/ x",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.bipolarCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.bipolarCount",
+      "trap": "nat_div",
+      "operand_key": "/ O.IsBipolar",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.c1Count",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.c1Count",
+      "trap": "nat_div",
+      "operand_key": "/ T0.nonTopRows",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.c2Count",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.c2Count",
+      "trap": "nat_div",
+      "operand_key": "/ T0.nonTopRows",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.deleteVertex",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.deleteVertex",
+      "trap": "nat_div",
+      "operand_key": "/ v",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.derCount",
+      "trap": "nat_div",
+      "operand_key": "/ /",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.derCount",
+      "trap": "nat_div",
+      "operand_key": "/ T.nonTopRows",
+      "guarded_obligation": "None: no division occurs.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The double slash introduces a subtype; this is not division."
+    },
+    {
+      "decl": "EwTableauxEulerian.betaInv",
+      "trap": "real_log_rpow",
+      "operand_key": "^ Fintype.card",
+      "guarded_obligation": "None: natural-number exponent of the integer -1.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number exponent on an integer; this is not Real.rpow."
+    },
+    {
+      "decl": "EwTableauxEulerian.chromPoly",
+      "trap": "real_log_rpow",
+      "operand_key": "^ S.card",
+      "guarded_obligation": "None: natural-number exponent of the integer -1.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number exponent on an integer; this is not Real.rpow."
+    },
+    {
+      "decl": "EwTableauxEulerian.chromPoly",
+      "trap": "real_log_rpow",
+      "operand_key": "^ Nat.card",
+      "guarded_obligation": "None: natural-number exponent of the polynomial variable.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Natural-number exponent on the variable of an integer polynomial; this is not Real.rpow."
+    },
+    {
+      "decl": "EwTableauxEulerian.eulerianNumber",
+      "trap": "nat_sub",
+      "operand_key": "- k",
+      "guarded_obligation": "k <= m whenever the factor A(m, k) is not zero.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "For k > m, A(m,k) vanishes by the excedance count; truncating m-k leaves the product unchanged."
+    },
+    {
+      "decl": "EwTableauxEulerian.foataPosInv",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < j",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The predecessor j - 1 of a position is formed only under the hypothesis 0 < j of the same conditional; otherwise the other branch (pieceEnd) is taken. No truncation occurs."
+    },
+    {
+      "decl": "EwTableauxEulerian.foataPosMap",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The expression n - 1 (the last position) occurs only inside the proof that the successor position exists, where 0 < n holds because a position exists. No truncation occurs."
+    },
+    {
+      "decl": "EwTableauxEulerian.pieceEnd",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < n",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The expression n - 1 is the last position, used in the proof that a right-to-left minimum exists at or after any position; 0 < n holds because a position exists. No truncation occurs."
+    },
+    {
+      "decl": "EwTableauxEulerian.psiStep",
+      "trap": "nat_sub",
+      "operand_key": "- (freeCols T S)",
+      "guarded_obligation": "|freeCols T S| <= |S|",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The subtraction of cardinalities occurs only in the termination proof of the recursion, where the free columns are a subset of S (freeCols_subset), so nothing is truncated; the value of psiStep does not involve it."
+    },
+    {
+      "decl": "EwTableauxEulerian.psiStep",
+      "trap": "nat_sub",
+      "operand_key": "- (freeRows T S)",
+      "guarded_obligation": "|freeRows T S| <= |S|",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "The subtraction of cardinalities occurs only in the termination proof of the recursion, where the free rows are a subset of S (freeRows_subset), so nothing is truncated; the value of psiStep does not involve it."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableFoataLe",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableFoataLe",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for the order foataLe on letters (cycle minimum, then steps after it). Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableIsPreservingPos",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableIsPreservingPos",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for the predicate isPreservingPos on insertion positions. Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.Orientation.instDecidableEq",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableEq",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for equality of orientations (equality of the direction functions). Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.Orientation.instFintype",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instFintype",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype instance for the orientations of a finite graph; Fintype is a subsingleton, so no cardinality depends on the instance chosen."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableRowLt",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableRowLt",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for the order rowLt on row labels. Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableIsCell",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableIsCell",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for the cell predicate isCell. Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.EWTableauOn.instDecidableEq",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableEq",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for equality of tableaux (same row set and same entries). Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.EWTableauOn.instFintype",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instFintype",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Fintype instance for the EW-tableaux on a finite label set; Fintype is a subsingleton, so no cardinality depends on the instance chosen."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableFerrersGraphOn",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableFerrersGraphOn",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for adjacency in the Ferrers graph. Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableDeleteEdge",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableDeleteEdge",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for adjacency in the graph with an edge deleted. Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableAddEdge",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableAddEdge",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for adjacency in the graph with an edge added. Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableDeleteVertex",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableDeleteVertex",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for adjacency in the graph with a vertex deleted. Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.instDecidableContractEdge",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableContractEdge",
+      "guarded_obligation": "None: an instance, not an arithmetic operation.",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Decidability instance for adjacency in the graph with an edge contracted. Instance choice is immaterial."
+    },
+    {
+      "decl": "EwTableauxEulerian.last_mem_rtlMinima",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < n",
+      "category": "scope_limitation",
+      "guard_decl": "",
+      "disposition": "n - 1 occurs inside ⟨n - 1, by omega⟩ : Fin n under the explicit hypothesis hn : 0 < n, so natural subtraction cannot truncate and the theorem applies only to nonempty permutations."
+    },
+    {
+      "decl": "EwTableauxEulerian.mem_ascentTops_iff",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < (π.symm b).val",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "(π.symm b).val - 1 occurs only inside an existential binder ∃ h : 0 < (π.symm b).val, so the predecessor index is strictly positive and never truncates."
+    },
+    {
+      "decl": "EwTableauxEulerian.mem_bigDescentBottoms_iff",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < (π.symm b).val",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "(π.symm b).val - 1 occurs only inside an existential binder ∃ h : 0 < (π.symm b).val, so the predecessor index is strictly positive and never truncates."
+    },
+    {
+      "decl": "EwTableauxEulerian.mem_descentBottoms_iff",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < (π.symm b).val",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "(π.symm b).val - 1 occurs only inside an existential binder ∃ h : 0 < (π.symm b).val, so the predecessor index is strictly positive and never truncates."
+    },
+    {
+      "decl": "EwTableauxEulerian.pieceStart_is_start",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < (pieceStart π i).val",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "(pieceStart π i).val - 1 is explicitly guarded by ∀ h : 0 < (pieceStart π i).val, so natural subtraction cannot truncate."
+    },
+    {
+      "decl": "EwTableauxEulerian.pieceStart_pieceEnd",
+      "trap": "nat_sub",
+      "operand_key": "- 1",
+      "guarded_obligation": "0 < j.val",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "j.val - 1 occurs inside the hypothesis hj : ∀ h0 : 0 < j.val, ..., so natural subtraction is guarded by 0 < j.val and never truncates."
+    }
+  ],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "thm_conj53",
+      "tex_label": "thm:conj53",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every integer n >= 1 and every integer k >= 0, the number of EW-tableaux T of size n with exactly k columns containing a 0, that is, with |X(T)| = k, equals the Eulerian number A(n, k)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.conjecture53_all_n",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_threesets",
+      "tex_label": "thm:threesets",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Let n >= 0 and let tau = F o Psi be the bijection from EW_n to the permutations of [n]. For every EW-tableau T of size n, the set of labels of the rows of T below the top row is the set of values tau(T)(x) with tau(T)(x) < x, the set X(T) is the set of values tau(T)(x) with tau(T)(x) > x, and the set of labels of the columns of T that contain no 0 is the set of fixed points of tau(T)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.tauBij_three_sets",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_setlaw",
+      "tex_label": "thm:setlaw",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "For every integer n >= 1 and all disjoint subsets A and B of [n], the number of EW-tableaux T of size n with X(T) = A and Y(T) = B equals the number of permutations s of [n] whose set of ascent tops is A and whose set of big-descent bottoms is B",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.ew_set_valued_law",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_countlaw",
+      "tex_label": "cor:countlaw",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "For every integer n >= 1 and all integers j, k >= 0, the number of EW-tableaux T of size n with |X(T)| = j and |Y(T)| = k equals the number of permutations of [n] with j ascents and k big descents",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.ew_count_law",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_eulerian",
+      "tex_label": "prop:eulerian",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For all integers n, k >= 0, the number of permutations tau of [n] with |Exc(tau)| = k equals A(n, k), the number defined by the recurrence of Definition 8",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_rows",
+      "tex_label": "lem:rows",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every EW-tableau T of size n, R(T) = DB(Psi(T)): the labels of the rows of T below the top row are the descent bottoms of the word Psi(T)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.psi_nonTopRows",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_cell",
+      "tex_label": "lem:cell",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let T be an EW-tableau of size n, r in R(T) and c not in R(T) with r < c. Then T(r, c) = 1 if and only if r stands to the left of c in the word Psi(T)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.psi_cell_one_iff",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_psibij",
+      "tex_label": "prop:psibij",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every permutation pi of [n], Psi(T_pi) = pi, where T_pi is the EW-tableau of Definition 15",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.psiFun_psiInvFun",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_zerocols",
+      "tex_label": "lem:zerocols",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every EW-tableau T of size n, with pi = Psi(T), X(T) is the set of the labels in [n] that are neither in DB(pi) nor in RLmin(pi)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.psi_colsWithZero_eq",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_cutexc",
+      "tex_label": "lem:cutexc",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every permutation pi of [n], Exc(F(pi)) is the set of the labels in [n] that are neither in DB(pi) nor in RLmin(pi)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.foataCutFun_excValues",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_cut",
+      "tex_label": "lem:cut",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every n >= 0, the cut map F from S_n to S_n is a bijection",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.foataCutFun_bijective",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_excform",
+      "tex_label": "cor:excform",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For all integers n, k >= 0, the number of EW-tableaux T of size n with |X(T)| = k equals the number of permutations tau of [n] with exactly k indices x such that x < tau(x)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.conjecture53_eq_excCount",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_joint",
+      "tex_label": "cor:joint",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For all integers n, r, c >= 0, the number of EW-tableaux T of size n with |R(T)| = r and |X(T)| = c equals the number of permutations tau of [n] with |Def(tau)| = r and |Exc(tau)| = c, where R(T) is the set of labels of the rows of T below the top row",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_sources",
+      "tex_label": "lem:sources",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let T be an EW-tableau on a finite totally ordered set of labels. If z is in Z(T), an all-1 column, and w is in W(T), an all-0 row below the top row, then z < w",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.ew_sources_ordered",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_step2",
+      "tex_label": "prop:step2",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let n >= 1 and let A, B be disjoint subsets of [n] with n in A. Then N(A, B) is the sum, over the labels d of [n] outside A and B, of c_1(A, B; d) + c_2(A, B; d)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.ew_count_last_mem_A",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_step3",
+      "tex_label": "prop:step3",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let n >= 1 and let A, B be disjoint subsets of [n] with n in A, and let A' be A without n. Then P(A, B) is the sum, over the labels d of [n] outside A and B, of Der(A' with d added, B) + Der(A', B with d added) + Der(A', B)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.perm_count_last_mem_A",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_gz",
+      "tex_label": "thm:gz",
+      "in_main": false,
+      "in_abstract": true,
+      "paper_claim": "For every natural number m: let G be a connected finite simple graph with exactly m edges and at least 2 vertices, and let u and v be adjacent vertices of G. Then U(G; u, v) = b(G)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.greene_zaslavsky_unique_source_sink",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_dom",
+      "tex_label": "lem:dom",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let G be a connected finite simple graph, and let d and t be different, non-adjacent vertices such that d has a neighbour and every neighbour of d is a neighbour of t. Then U(G; d, t) = b(G) + b(G - d), where G - d is G with the vertex d deleted",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.unique_source_sink_nonadj_dom",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_step4",
+      "tex_label": "prop:step4",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Let n >= 1, let A, B be disjoint subsets of [n] with n in A, let d be a label of [n] outside A and B, and let A' be A without n. Then c_1(A, B; d) + c_2(A, B; d) = Der(A' with d added, B) + Der(A', B with d added) + Der(A', B)",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.step4_term_identity",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    },
+    {
+      "id": "cor_wordform",
+      "tex_label": "cor:wordform",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "For every integer n >= 1 and all disjoint subsets A, B of [n], the number of permutations pi of [n] such that the labels outside DB(pi) and RLmin(pi) form A and the elements of DB(pi) outside RLmax(pi) form B equals the number of permutations s of [n] with AT(s) = A and BDB(s) = B",
+      "tier": "lean_kernel",
+      "lean_decl": "EwTableauxEulerian.ew_perm_word_law",
+      "partial_lean_decl": "",
+      "assumptions": "Lean 4 kernel; axioms propext, Classical.choice, Quot.sound; definitions of Section 2; hypotheses as stated.",
+      "artifact_ids": []
+    }
+  ],
+  "section5_layout": "full"
+}
