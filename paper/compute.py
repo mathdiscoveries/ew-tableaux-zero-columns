@@ -1,4 +1,4 @@
-"""Hermetic finite checks for the EW-tableau zero-column paper (Draft 4).
+"""Hermetic finite checks for the EW-tableau zero-column paper.
 
 Every computed number printed in Sections 1 and 4 is produced here and
 emitted through `ouropen_emit.Emitter`.  The script reads only its

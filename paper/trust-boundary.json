@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Eulerian zero-columns and a set-valued law for EW-tableaux",
+  "paper_title": "Selig-Smith-Steingrimsson Conj. 53: EW-Tableaux = Eulerian A(n,k)",
   "human_referee_status": "pending",
   "core_definitions": [
     {
@@ -2038,7 +2038,7 @@
       "guarded_obligation": "0 < (π.symm b).val",
       "category": "intended_convention",
       "guard_decl": "",
-      "disposition": "(π.symm b).val - 1 occurs only inside an existential binder ∃ h : 0 < (π.symm b).val, so the predecessor index is strictly positive and never truncates."
+      "disposition": "The ascent test requires 0 < (π.symm b).val. Subtracting 1 from this position is exact and can give index 0, where the preceding letter is compared with b for a strict rise."
     },
     {
       "decl": "EwTableauxEulerian.mem_bigDescentBottoms_iff",
@@ -2047,7 +2047,7 @@
       "guarded_obligation": "0 < (π.symm b).val",
       "category": "intended_convention",
       "guard_decl": "",
-      "disposition": "(π.symm b).val - 1 occurs only inside an existential binder ∃ h : 0 < (π.symm b).val, so the predecessor index is strictly positive and never truncates."
+      "disposition": "For a big descent, h gives 0 < (π.symm b).val. Thus (π.symm b).val - 1 is exact, possibly 0, and indexes the letter whose value must be at least b.val + 2."
     },
     {
       "decl": "EwTableauxEulerian.mem_descentBottoms_iff",
@@ -2056,7 +2056,7 @@
       "guarded_obligation": "0 < (π.symm b).val",
       "category": "intended_convention",
       "guard_decl": "",
-      "disposition": "(π.symm b).val - 1 occurs only inside an existential binder ∃ h : 0 < (π.symm b).val, so the predecessor index is strictly positive and never truncates."
+      "disposition": "The descent test asks whether b is smaller than the preceding letter. Its index (π.symm b).val - 1 is exact because h makes the position of b positive. Position 1 gives predecessor index 0."
     },
     {
       "decl": "EwTableauxEulerian.pieceStart_is_start",
