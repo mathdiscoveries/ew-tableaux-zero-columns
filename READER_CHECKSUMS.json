@@ -1,22 +1,14 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
-    {
-      "path": ".zenodo.json",
-      "source_sha256": "5a50b8175ecf040b5d2785278d500712acd9dbd92bd2c8abde17bdeaf5ce76e5",
-      "source_lines": 58,
-      "reader_sha256": "9da76b58a2f72568d383b8296107133122524d401f2ff8bcbcf47819e2a60dd8",
-      "reader_lines": 63,
-      "summary": "standalone reader metadata export"
-    },
     {
       "path": "Challenge.lean",
       "source_sha256": "2aa1689966e22a708bf068d3549f46e0ec4a0624a9198fbfe7b41632aeddc7a7",
       "source_lines": 379,
       "reader_sha256": "2aa1689966e22a708bf068d3549f46e0ec4a0624a9198fbfe7b41632aeddc7a7",
       "reader_lines": 379,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "89bff9779886e98d855dbf69d51f0eac559c801e9f6b34b4bfa3b6d67428d9ef",
       "dossier_code_sha256": "f685cedceb786f04ea472efb0c6c21d71e3f435d1e1ea99d6138d3bb6423f565",
       "dossier_doc_slots": [
@@ -263,48 +255,43 @@
       "source_lines": 12,
       "reader_sha256": "6214b5423f66771762c495c4b919313aa9c65727c83969e17b0be6d78d1705ed",
       "reader_lines": 12,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "1713a165382906286961c7d4eb8fb0df06ed30b771c4b59f53ac6f2fb0ad2d82",
       "dossier_code_sha256": "d79d338ea1dd02e98500c8fe54a624d67c79982153b2b9c5fb3e2c67ae0e6acc",
       "dossier_doc_slots": []
     },
     {
-      "path": "EwTableauxEulerian/Defs.lean",
-      "source_sha256": "0c60db3efe16687bedcb43f0a3b36cbd5d988cdbad28e4134a453213d34af987",
-      "source_lines": 1316,
-      "reader_sha256": "0c60db3efe16687bedcb43f0a3b36cbd5d988cdbad28e4134a453213d34af987",
-      "reader_lines": 1316,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "6553372b848ee8f0c6af523b881625deb662abc15cf5e82e830aca5173215798",
-      "dossier_code_sha256": "35a9ad15825341eda752978fee57c80fefdd8f3a9f6378d89bd4d93c99eee7ac",
+      "path": "EwTableauxEulerian/Sanity.lean",
+      "source_sha256": "f920984a920561c3dd6198845dc48cbed98c3d11d95a78f156c07ab9ff7245bc",
+      "source_lines": 1030,
+      "reader_sha256": "f920984a920561c3dd6198845dc48cbed98c3d11d95a78f156c07ab9ff7245bc",
+      "reader_lines": 1030,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a084065c03d8af0df9c63352eb5f24adc3823ac64a7cc3ddb4bcdd8ee7065c7f",
+      "dossier_code_sha256": "1c0e852fcbd3e4c0d56de3b2604b992ae5bea71186ace03968cc03a2df71f6c1",
       "dossier_doc_slots": [
         [
-          16,
+          2,
           false,
           "mod_doc"
         ],
         [
-          19,
+          4,
           false,
           "mod_doc"
         ],
         [
-          19,
+          4,
           false,
           "decl_doc"
         ],
         [
-          71,
+          35,
           false,
           "decl_doc"
         ],
         [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          75,
+          70,
           false,
           "decl_doc"
         ],
@@ -314,311 +301,17 @@
           "decl_doc"
         ],
         [
-          79,
+          84,
           false,
           "decl_doc"
         ],
         [
-          91,
+          90,
           false,
           "decl_doc"
         ],
         [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          208,
-          false,
-          "decl_doc"
-        ],
-        [
-          212,
-          false,
-          "mod_doc"
-        ],
-        [
-          212,
-          false,
-          "decl_doc"
-        ],
-        [
-          219,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          239,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          285,
-          false,
-          "decl_doc"
-        ],
-        [
-          287,
-          false,
-          "decl_doc"
-        ],
-        [
-          289,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          352,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          378,
-          false,
-          "decl_doc"
-        ],
-        [
-          554,
-          false,
-          "mod_doc"
-        ],
-        [
-          554,
-          false,
-          "decl_doc"
-        ],
-        [
-          574,
-          false,
-          "decl_doc"
-        ],
-        [
-          745,
-          false,
-          "decl_doc"
-        ],
-        [
-          1001,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "EwTableauxEulerian/GreeneZaslavsky.lean",
-      "source_sha256": "925d366536a0428151816db30f0027cb5159eb8d07d86ab8f6518b7c788cd149",
-      "source_lines": 2609,
-      "reader_sha256": "925d366536a0428151816db30f0027cb5159eb8d07d86ab8f6518b7c788cd149",
-      "reader_lines": 2609,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "64ae1ef318f00de09d5fcbbe48e20cc63a43c641942da0ea93334477f9429263",
-      "dossier_code_sha256": "89b371c75fea5e4b2d12cf8ce3de8f6d2481b2b074023605c6ff6ee3ff3686ed",
-      "dossier_doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "mod_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          265,
-          false,
-          "decl_doc"
-        ],
-        [
-          349,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          444,
-          false,
-          "decl_doc"
-        ],
-        [
-          524,
-          false,
-          "decl_doc"
-        ],
-        [
-          577,
-          false,
-          "mod_doc"
-        ],
-        [
-          1108,
-          false,
-          "decl_doc"
-        ],
-        [
-          1809,
-          false,
-          "mod_doc"
-        ],
-        [
-          2107,
-          false,
-          "decl_doc"
-        ],
-        [
-          2295,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "EwTableauxEulerian/Psi.lean",
-      "source_sha256": "97aee5955b9e3205c7524079bc9e028ec5c709ab6dc8d6ff5fb33e6f070d119c",
-      "source_lines": 1631,
-      "reader_sha256": "97aee5955b9e3205c7524079bc9e028ec5c709ab6dc8d6ff5fb33e6f070d119c",
-      "reader_lines": 1631,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "2237b368fcd543e2dd766dbe339e90bdcab5796595a3236d71a6b7f695fed3cd",
-      "dossier_code_sha256": "6b298962e89896b2b3620ccedbf744a283d2fbb6db8c1aafea4d54ad5dc76e34",
-      "dossier_doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "mod_doc"
-        ],
-        [
-          139,
+          103,
           false,
           "decl_doc"
         ],
@@ -628,361 +321,74 @@
           "decl_doc"
         ],
         [
-          155,
+          176,
           false,
           "decl_doc"
         ],
         [
-          233,
+          182,
           false,
           "decl_doc"
         ],
         [
-          256,
+          187,
           false,
           "decl_doc"
         ],
         [
-          350,
+          192,
           false,
           "decl_doc"
         ],
         [
-          366,
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
           false,
           "mod_doc"
         ],
         [
-          505,
-          false,
-          "decl_doc"
-        ],
-        [
-          529,
-          false,
-          "decl_doc"
-        ],
-        [
-          537,
+          512,
           false,
           "mod_doc"
         ],
         [
-          772,
+          527,
           false,
           "decl_doc"
         ],
         [
-          806,
+          548,
           false,
           "decl_doc"
         ],
         [
-          828,
+          553,
+          false,
+          "decl_doc"
+        ],
+        [
+          568,
+          false,
+          "decl_doc"
+        ],
+        [
+          573,
+          false,
+          "decl_doc"
+        ],
+        [
+          649,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
           false,
           "mod_doc"
-        ],
-        [
-          828,
-          false,
-          "decl_doc"
-        ],
-        [
-          1338,
-          false,
-          "decl_doc"
-        ],
-        [
-          1343,
-          false,
-          "decl_doc"
-        ],
-        [
-          1345,
-          false,
-          "decl_doc"
-        ],
-        [
-          1348,
-          false,
-          "decl_doc"
-        ],
-        [
-          1352,
-          false,
-          "mod_doc"
-        ],
-        [
-          1352,
-          false,
-          "decl_doc"
-        ],
-        [
-          1410,
-          false,
-          "decl_doc"
-        ],
-        [
-          1421,
-          false,
-          "decl_doc"
-        ],
-        [
-          1440,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "EwTableauxEulerian/SetValuedLaw.lean",
-      "source_sha256": "de20282169052e8e885ef5cecaf9e28085293397c7b7725bf584ed4aee8cd3f4",
-      "source_lines": 3170,
-      "reader_sha256": "de20282169052e8e885ef5cecaf9e28085293397c7b7725bf584ed4aee8cd3f4",
-      "reader_lines": 3170,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "11c1a1d96147f0b522b33ac0de03110fba11c4420eea4c3c89c5d238b8652a32",
-      "dossier_code_sha256": "f45a6ce35f9ec74102374721b2ace80e9f8e6ed7c11697f2f0cf94b6a70cf270",
-      "dossier_doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "mod_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          160,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          429,
-          false,
-          "decl_doc"
-        ],
-        [
-          1027,
-          false,
-          "mod_doc"
-        ],
-        [
-          1027,
-          false,
-          "decl_doc"
-        ],
-        [
-          1053,
-          false,
-          "decl_doc"
-        ],
-        [
-          1109,
-          false,
-          "decl_doc"
-        ],
-        [
-          1128,
-          false,
-          "decl_doc"
-        ],
-        [
-          1202,
-          false,
-          "decl_doc"
-        ],
-        [
-          1279,
-          false,
-          "decl_doc"
-        ],
-        [
-          1422,
-          false,
-          "decl_doc"
-        ],
-        [
-          1431,
-          false,
-          "decl_doc"
-        ],
-        [
-          1469,
-          false,
-          "decl_doc"
-        ],
-        [
-          1471,
-          false,
-          "decl_doc"
-        ],
-        [
-          1526,
-          false,
-          "decl_doc"
-        ],
-        [
-          1832,
-          false,
-          "mod_doc"
-        ],
-        [
-          1832,
-          false,
-          "decl_doc"
-        ],
-        [
-          1834,
-          false,
-          "decl_doc"
-        ],
-        [
-          1863,
-          false,
-          "decl_doc"
-        ],
-        [
-          1937,
-          false,
-          "decl_doc"
-        ],
-        [
-          2012,
-          false,
-          "decl_doc"
-        ],
-        [
-          2354,
-          false,
-          "decl_doc"
-        ],
-        [
-          2372,
-          false,
-          "decl_doc"
-        ],
-        [
-          2665,
-          false,
-          "decl_doc"
-        ],
-        [
-          2853,
-          false,
-          "mod_doc"
-        ],
-        [
-          2853,
-          false,
-          "decl_doc"
-        ],
-        [
-          2867,
-          false,
-          "decl_doc"
-        ],
-        [
-          2913,
-          false,
-          "decl_doc"
-        ],
-        [
-          2930,
-          false,
-          "mod_doc"
-        ],
-        [
-          2954,
-          false,
-          "decl_doc"
-        ],
-        [
-          2970,
-          false,
-          "decl_doc"
         ]
       ]
     },
@@ -992,7 +398,7 @@
       "source_lines": 189,
       "reader_sha256": "c4c8c339eb2d215cd345e1288c04cc9858015deb526ef905b5b7e6691a99eedf",
       "reader_lines": 189,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "90538e0f44feb4120a53acd6db5a49238b96949c866db48dcb9bb56ed4956731",
       "dossier_code_sha256": "823f174b003a0d019861a2f7707e0263d97f2a3e394c6bb378c48d4888a0c5f5",
       "dossier_doc_slots": [
@@ -1005,33 +411,33 @@
     },
     {
       "path": "EwTableauxEulerian/fidelity.json",
-      "source_sha256": "3cabe71e411155ab0b0b811c4c2f34999f6d63a7467ce286cb9d83ab0797c5d1",
-      "source_lines": 209,
-      "reader_sha256": "7da0046d67f31f24c2c1ed15cb47e25c7b15c0ac3782d5def19a43fdeba99d60",
-      "reader_lines": 166,
+      "source_sha256": "9336ea210d2575e15cb66d6f79198cb70b675b427c491ca76a7d28f9a4c03d56",
+      "source_lines": 238,
+      "reader_sha256": "151480659053aae855bd3f1b095328e94f0382ac70224ddacd62b2832e2d745b",
+      "reader_lines": 205,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "EwTableauxEulerian/receipt.json",
-      "source_sha256": "69680b67ed5662ae58d81366074a7a912af8aa1f129663ad17fa20eb15b7fb32",
-      "source_lines": 3770,
-      "reader_sha256": "b4b857f9a4acbd5ed23de2a4a4c226f381ca74033c5591361080d9a0bdd37224",
-      "reader_lines": 3357,
+      "source_sha256": "59e7781d16b66077de97a5ceb18f755cae75cfa31a2557423fe83b2e39aa4a12",
+      "source_lines": 3851,
+      "reader_sha256": "cfa324d281fbfa3eaefd4fccb78a759ce22cff72c98ebbf63e1b4903ee04d9bb",
+      "reader_lines": 3365,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "ba60c9fc5821c8bd1eed9d68e223d07b9b7c6e7df3bed5ef50490dce030216ce",
+      "source_sha256": "b1eff2b67161091f6aaa9d904eb6bfc9c0dce8e3ce9add4f286533391285fd1f",
       "source_lines": 30,
-      "reader_sha256": "cd9b3c3ace5be538fa2335ea317c0b2b35fe6c26938fe1b86b1f395709aaa2c7",
+      "reader_sha256": "73c3fe4c365258459a382d4071b157d2edb8545f762e88923c2a43b41cca03de",
       "reader_lines": 30,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "f2fdc4bed54b652113571cdb64881defd9902c1775e280a4ac0e5b92bb83c7e7",
+      "source_sha256": "0157c08e2ffbb3e4219e738a6cfbfb95bfa3ba011f7a8847744cfeeb228796d4",
       "source_lines": 164,
-      "reader_sha256": "dbb9a071bb2edfae156f44fe3d268ade399808c7d857441952968dc3f4efbeae",
+      "reader_sha256": "72ea1278b5ff24c97f90de093c6f0455e3e2004f87cda6bb03e66a5128d71be8",
       "reader_lines": 164,
       "summary": "standalone reader metadata export"
     }

@@ -9,7 +9,7 @@ public import EwTableauxEulerian.Defs
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.List.OfFn
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Push
 
 /-!
 # Direct Bijection `Ψ : EWTableau n ≃ Equiv.Perm (Fin n)` (`EwTableauxEulerian.Psi`)

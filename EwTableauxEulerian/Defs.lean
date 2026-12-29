@@ -20,10 +20,10 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.List.Sort
 public import Mathlib.Logic.Relation
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.SplitIfs
 
 /-!
-# Core Definitions, Ferrers Acyclic Orientations, and Direct Bijection `Ψ` (`EwTableauxEulerian.Defs`)
+# Core Definitions, Ferrers Orientations, and the Unique-Sink Bijection (`EwTableauxEulerian.Defs`)
 
 Foundational definitions and unconditional theorems for Selig–Smith–Steingrímsson
 (Electron. J. Combin. 25(3) (2018) #P3.14):

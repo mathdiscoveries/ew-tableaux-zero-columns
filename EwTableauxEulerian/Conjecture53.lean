@@ -7,9 +7,9 @@ module
 
 public import EwTableauxEulerian.Psi
 public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Order.Interval.Finset.Nat
-
-import Mathlib.Tactic
+public import Mathlib.Tactic.WLOG
 
 /-!
 # Foata's Fundamental Transformation and Proof of Conjecture 53 (`EwTableauxEulerian.Conjecture53`)
@@ -371,9 +371,9 @@ theorem pieceEnd_le_letter {n : ℕ} (π : Equiv.Perm (Fin n)) (j : Fin n) :
   have hele : e ≤ q := pieceEnd_le π hq_mem.1 hq_rtl
   exact hq_ne_e (le_antisymm hq_mem.2 hele)
 
-/-- Foata cycle-cutting step: `foataCutFun π` maps descent bottoms to deficiency values,
-non-descent-bottom non-rtl-minima to excedance values, and non-descent-bottom rtl-minima
-to fixed points. -/
+/-- The deficiency values of `foataCutFun π` are the descent bottoms of `π`.
+The excedance values are the letters that are neither descent bottoms nor right-to-left
+minima, and the fixed points are the right-to-left minima that are not descent bottoms. -/
 theorem foataCutFun_defValues {n : ℕ} (π : Equiv.Perm (Fin n)) :
     defValues (foataCutFun π) = descentBottoms π := by
   ext y
@@ -1215,7 +1215,7 @@ def insertLast {m : ℕ} (σ : Equiv.Perm (Fin m)) (p : Fin (m + 1)) : Equiv.Per
         have : (⟨j.val + 1 - 1, by have := j.isLt; omega⟩ : Fin m) = j := by ext; simp
         rw [this, hj]
 
-/-- Decomposition `S_{m+1} ≃ S_m × Fin (m + 1)` by extracting the position of `Fin.last m`. -/
+/-- `S_m × Fin (m + 1) ≃ S_{m+1}` inserts `Fin.last m` at the prescribed position. -/
 def permSuccEquiv (m : ℕ) : Equiv.Perm (Fin m) × Fin (m + 1) ≃ Equiv.Perm (Fin (m + 1)) where
   toFun := fun ⟨σ, p⟩ => insertLast σ p
   invFun π :=

@@ -8,16 +8,20 @@ module
 public import EwTableauxEulerian
 
 /-!
-# Sanity tests, direct concrete kernel checks, and binder/hypothesis witnesses (`EwTableauxEulerian.Sanity`)
+# Sanity tests, concrete kernel checks, and binder/hypothesis witnesses (`EwTableauxEulerian.Sanity`)
 
 Contains three distinct sections:
 1. Affirmative and negative definition tests covering 100% of the Trusted Definition
-   Surface of `Challenge.lean` (none invoking the compared theorems).
-2. Direct-from-definitions concrete kernel checks (proving small-case instances of
-   `EWTableau` enumeration, Conjecture 53, permutation excedance Eulerian counts,
-   the set-valued `(A, B)` law, the `K_2`/`K_3` bipolar-orientation beta-invariant
-   identity, and the `P_3` nonadjacent dominated-source identity directly from the
-   definitions without invoking the compared theorems).
+   Surface of `Challenge.lean` (including the `EWTableau 2` cardinality test
+   `card_ewTableau_concrete` and the one-sided `n = 3` set-valued-law fiber-positivity
+   check `ew_set_valued_law_n3_strict_positive`; none invoking the compared theorems).
+2. Concrete kernel checks proved without invoking the compared theorems: three
+   evaluated directly from the definitions (Conjecture 53 at `n = 2`, permutation
+   excedance Eulerian counts at `n = 3`, and both sides of the set-valued `(A, B)` law
+   at `n = 2` for `A = {1}` and `B = ∅`) and three graph checks (`K_2`, `K_3`, and `P_3`) that compute the
+   orientation counts directly from the definitions while evaluating the `betaInv`
+   terms via shared library lemmas (`betaInv_two_vertices_adj`, `betaInv_del_contr`,
+   and `betaInv_leaf_eq_zero`).
 3. Kernel-matched `∃ binders, True` declarations required by the automated witness
    matcher (`*_nonvacuous` for all 14 compared theorems in `Challenge.lean` plus
    `tauBij_three_sets`): 8 data-only **binder-inhabitation checks** (showing only
@@ -649,7 +653,7 @@ theorem ew_set_valued_law_n3_strict_positive :
     · simp [sampleTabSetVal]
     · simp [sampleTabSetVal]
 
-/-! ## Direct-from-definitions concrete kernel checks (no compared theorems invoked) -/
+/-! ## Concrete kernel checks (no compared theorems invoked; orientation counts direct, graph betaInv via shared lemmas) -/
 
 private theorem tab2Empty_colsWithZero : tab2Empty.colsWithZero = ∅ := by
   ext c
@@ -719,17 +723,19 @@ theorem direct_set_valued_law_n2 :
     decide
   rw [hlhs, hrhs]
 
-/-- Direct `K_2` check of the bipolar-orientation / beta-invariant identity (`1 = 1`)
-without invoking `greene_zaslavsky_unique_source_sink`. -/
+/-- Concrete `K_2` check of the bipolar-orientation / beta-invariant identity (`1 = 1`),
+computing `bipolarCount` directly from orientations and evaluating `betaInv` via
+`betaInv_pos` / `betaInv_two_vertices_adj`, without invoking `greene_zaslavsky_unique_source_sink`. -/
 theorem direct_bipolar_eq_betaInv_K2 :
     (bipolarCount (⊤ : SimpleGraph (Fin 2)) ⟨0, by decide⟩ ⟨1, by decide⟩ : ℤ) =
       betaInv (⊤ : SimpleGraph (Fin 2)) := by
   rw [bipolarCount_pos, betaInv_pos]
   rfl
 
-/-- Direct `K_3` check of the bipolar-orientation / beta-invariant identity (`1 = 1`)
-from orientation uniqueness and single-step deletion–contraction, without invoking
-`greene_zaslavsky_unique_source_sink`. -/
+/-- Concrete `K_3` check of the bipolar-orientation / beta-invariant identity (`1 = 1`),
+computing `bipolarCount` directly from orientation uniqueness and evaluating `betaInv`
+via shared library lemmas (`betaInv_del_contr`, `betaInv_leaf_eq_zero`,
+`betaInv_two_vertices_adj`), without invoking `greene_zaslavsky_unique_source_sink`. -/
 theorem direct_bipolar_eq_betaInv_K3 :
     (bipolarCount (⊤ : SimpleGraph (Fin 3)) ⟨0, by decide⟩ ⟨2, by decide⟩ : ℤ) =
       betaInv (⊤ : SimpleGraph (Fin 3)) := by
@@ -807,9 +813,10 @@ theorem direct_bipolar_eq_betaInv_K3 :
   rw [hcount, hbeta]
   rfl
 
-/-- Direct `P_3` (`0 - 1 - 2`, `d = 0`, `t = 2`) check of the nonadjacent dominated-source
-identity (`1 = 0 + 1`) from orientation uniqueness and `betaInv` leaf/edge formulas,
-without invoking `unique_source_sink_nonadj_dom`. -/
+/-- Concrete `P_3` (`0 - 1 - 2`, `d = 0`, `t = 2`) check of the nonadjacent dominated-source
+identity (`1 = 0 + 1`), computing `bipolarCount` directly from orientation uniqueness and
+evaluating `betaInv` via shared library lemmas (`betaInv_leaf_eq_zero`,
+`betaInv_two_vertices_adj`), without invoking `unique_source_sink_nonadj_dom`. -/
 theorem direct_nonadj_dom_P3 :
     (bipolarCount p3Graph ⟨0, by decide⟩ ⟨2, by decide⟩ : ℤ) =
       betaInv p3Graph + betaInv (deleteVertex p3Graph ⟨0, by decide⟩) := by

@@ -8,7 +8,7 @@ module
 public import EwTableauxEulerian.Conjecture53
 public import EwTableauxEulerian.GreeneZaslavsky
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Set-Valued `(A, B)` EW-Tableau Law (`EwTableauxEulerian.SetValuedLaw`)
@@ -1577,7 +1577,7 @@ theorem perm_count_last_mem_D {m : ℕ} {A B : Finset (Fin (m + 1))} (hdisj : Di
 private def spliceOut {m : ℕ} (ρ : Equiv.Perm (Fin (m + 1))) : Equiv.Perm (Fin (m + 1)) :=
   (Equiv.swap (ρ.symm (Fin.last m)) (Fin.last m)).trans ρ
 
-/-- Inverse of `spliceOut`: splice `Fin.last m` immediately before `d` in `ρ'`. -/
+/-- For `ρ'` fixing `Fin.last m`, insert that letter before `d` (keep it fixed if `d = Fin.last m`). Recover `ρ` using `ρ' = spliceOut ρ` and `d = ρ (Fin.last m)`. -/
 private def spliceIn {m : ℕ} (d : Fin (m + 1)) (ρ' : Equiv.Perm (Fin (m + 1))) :
     Equiv.Perm (Fin (m + 1)) :=
   (Equiv.swap (ρ'.symm d) (Fin.last m)).trans ρ'
@@ -2488,7 +2488,7 @@ theorem c2Count_eq_bipolarCount {m : ℕ} {C' R' : Finset (Fin (m + 1))} (hdisj 
           · have hr_mem : r'.val ∈ C' ∪ R' := Finset.mem_union_right C' ((mem_rowSub_iff r').mp hcell.2.1)
             simp [hcd, hr_mem] }
 
-/-- Step 4 reduction for `derCount` (3-line corollary of `c2Count_eq_bipolarCount` at `d = Fin.last m`). -/
+/-- Step 4 reduction for `derCount` (corollary of `c2Count_eq_bipolarCount` at `d = Fin.last m`). -/
 theorem derCount_eq_bipolarCount_last {m : ℕ} {C' R' : Finset (Fin (m + 1))} (hdisj : Disjoint C' R')
     (hlastC : Fin.last m ∉ C') (hlastR : Fin.last m ∉ R') :
     derCount C' R' =

@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Eulerian zero-columns and a set-valued law for EW-tableaux",
+  "title": "Selig-Smith-Steingrimsson Conj. 53: EW-Tableaux = Eulerian A(n,k)",
   "description": "Lean 4 + Mathlib formalization (ew-tableaux-zero-columns). Solution.lean and the proved library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally holds 14 sorry specification stubs for Palomar Comparator checking. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -55,6 +55,11 @@
     },
     {
       "identifier": "https://doi.org/10.1007/s00454-004-1135-1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9947-1983-0712251-1",
       "relation": "references",
       "resource_type": "publication-article"
     }

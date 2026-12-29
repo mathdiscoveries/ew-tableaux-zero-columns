@@ -8,11 +8,11 @@ module
 public import EwTableauxEulerian.Defs
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Eval.SMul
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.Fintype.BigOperators
-
-import Mathlib.Tactic
+public import Mathlib.Tactic.Ring
 
 /-!
 # Self-Contained Proof of the Greene–Zaslavsky Bipolar Orientation Formula (`EwTableauxEulerian.GreeneZaslavsky`)
@@ -22,14 +22,14 @@ import Mathlib.Tactic
 - `properColoringCount G k` and Whitney's theorem `chromPoly_eval_nat`,
 - Graph operations `deleteEdge`, `addEdge`, `deleteVertex`, `contractEdge`,
 - Chromatic polynomial deletion-contraction `chromPoly_del_contr`,
-- Crapo's beta invariant `betaInv G := (-1)^|V| * (derivative (chromPoly G)).eval 1`
-  and `betaInv_del_contr`,
+- The signed derivative `betaInv G := (-1)^|V| * (derivative (chromPoly G)).eval 1` and `betaInv_del_contr`,
+  with `betaInv` equal to Crapo's beta invariant on connected finite simple graphs with at least two vertices,
 - Exact bipolar orientation deletion-contraction `bipolarCount_del_contr`,
 - **Bipolar orientation formula (`greene_zaslavsky_unique_source_sink`, credited to Greene and Zaslavsky via Yang 2026, `arXiv:2608.11487v2`, Theorem 3.26)**: for every
   connected finite simple graph `G` with `2 ≤ Fintype.card V` and every adjacent edge
   `G.Adj u v`, `(bipolarCount G u v : ℤ) = betaInv G`,
 - **Non-adjacent dominance lemma (`unique_source_sink_nonadj_dom`)**: for every connected
-  graph `G`, non-adjacent `d ≠ t` with `∃ w, G.Adj d w` and `∀ w, G.Adj d w → G.Adj t w`,
+  finite simple graph `G`, non-adjacent `d ≠ t` with `∃ w, G.Adj d w` and `∀ w, G.Adj d w → G.Adj t w`,
   `(bipolarCount G d t : ℤ) = betaInv G + betaInv (deleteVertex G d)`.
 -/
 
@@ -2411,7 +2411,7 @@ private theorem castOrient_isBipolar_iff {V : Type*} {G₁ G₂ : SimpleGraph V}
   subst h; rfl
 
 /-- **Step 4 General Graph Lemma (`unique_source_sink_nonadj_dom`):**
-If `G` is connected, `d ≠ t` are non-adjacent, `d` has at least one neighbor, and every neighbor
+If `G` is a connected finite simple graph, `d ≠ t` are non-adjacent, `d` has at least one neighbor, and every neighbor
 of `d` is also a neighbor of `t`, then
 `U(G; d, t) = b(G) + b(G - d)`. -/
 theorem unique_source_sink_nonadj_dom {V : Type*} [Fintype V] [DecidableEq V]
