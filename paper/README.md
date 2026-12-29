@@ -18,7 +18,7 @@ Go to the folder of a program and start it there with `python3`. The programs wi
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-28-v8 of the paper.
+These files belong to the edition 2026-12-29-v9 of the paper.
 
 ## Checksums
 
@@ -26,4 +26,4 @@ These files belong to the edition 2026-12-28-v8 of the paper.
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `a3be69a8078707a4d9e50c3066d30309c18ffb8598da714a09d1df8efe223a74`; of this copy: `4160f71df66978ea6c3c3550ddb7795036939bba94a83bc1b6c60958be8cddb6`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
-- `trust-boundary.json`: internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals. SHA-256 of the original: `7d641276811bea1a8e7de77446c810c1574ca443b4142b3cfd786040ba1d4824`; of this copy: `73440e613c9a71ef30ad5c1a581a8cb59835ea2a820c2a08cdb9f90ec426e4ba`.
+- `trust-boundary.json`: internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals. SHA-256 of the original: `e686494c2ab5b70eb520d28c2c6071a0e61e424d53a76d1ebe5bfe9f41791be8`; of this copy: `73440e613c9a71ef30ad5c1a581a8cb59835ea2a820c2a08cdb9f90ec426e4ba`.
