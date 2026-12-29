@@ -1312,7 +1312,7 @@
       "decl": "EwTableauxEulerian.conjecture53_all_n",
       "applicability": "instantiable",
       "assumptions_plain": "Natural numbers n and k with 1 <= n. The left side counts the EW-tableaux of size n by the number of columns containing a 0; eulerianNumber is defined by its recurrence.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.conjecture53_all_n_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1322,7 +1322,7 @@
       "decl": "EwTableauxEulerian.tauBij_three_sets",
       "applicability": "instantiable",
       "assumptions_plain": "Any natural number n and any EW-tableau T of size n; there are n! of them (card_ewTableau).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.tauBij_three_sets_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1332,7 +1332,7 @@
       "decl": "EwTableauxEulerian.ew_set_valued_law",
       "applicability": "instantiable",
       "assumptions_plain": "Natural number n with 1 <= n; A and B are disjoint sets of labels (subsets of Fin n). The library applies the theorem at n = 3 and n = 4 in its two non-vacuity lemmas.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.ew_set_valued_law_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1342,7 +1342,7 @@
       "decl": "EwTableauxEulerian.ew_count_law",
       "applicability": "instantiable",
       "assumptions_plain": "Natural numbers n, j and k with 1 <= n. XSet and YSet are the label sets X(T) and Y(T) of Section 2; ascCount and bigDesCount count ascents and big descents.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.ew_count_law_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1352,7 +1352,7 @@
       "decl": "EwTableauxEulerian.card_perm_excCount_eq_eulerianNumber",
       "applicability": "instantiable",
       "assumptions_plain": "Any natural numbers n and k. The right side is the recurrence of Section 2, not a closed formula; the left side counts by excedance values.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.card_perm_excCount_eq_eulerianNumber_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1422,7 +1422,7 @@
       "decl": "EwTableauxEulerian.conjecture53_eq_excCount",
       "applicability": "instantiable",
       "assumptions_plain": "Any natural numbers n and k.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.conjecture53_eq_excCount_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1432,7 +1432,7 @@
       "decl": "EwTableauxEulerian.ew_joint_row_col0_eq_def_exc",
       "applicability": "instantiable",
       "assumptions_plain": "Any natural numbers n, r and c.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.ew_joint_row_col0_eq_def_exc_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1442,7 +1442,7 @@
       "decl": "EwTableauxEulerian.ew_sources_ordered",
       "applicability": "instantiable",
       "assumptions_plain": "T is an EW-tableau on any finite linearly ordered label set; z is in allOneCols (an all-1 column) and w is in allZeroRows (an all-0 row below the top row) of T.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.ew_sources_ordered_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1472,7 +1472,7 @@
       "decl": "EwTableauxEulerian.greene_zaslavsky_unique_source_sink",
       "applicability": "instantiable",
       "assumptions_plain": "Any natural number m; G is a connected simple graph on a finite vertex type with exactly m edges and at least 2 vertices; u and v are adjacent vertices of G. The number of edges is carried as the variable m for the induction; it restricts nothing.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.greene_zaslavsky_unique_source_sink_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1482,7 +1482,7 @@
       "decl": "EwTableauxEulerian.unique_source_sink_nonadj_dom",
       "applicability": "instantiable",
       "assumptions_plain": "G is a connected simple graph on a finite vertex type; the vertices d and t are different and not adjacent; d has a neighbour; every neighbour of d is a neighbour of t.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.unique_source_sink_nonadj_dom_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -1502,7 +1502,7 @@
       "decl": "EwTableauxEulerian.ew_perm_word_law",
       "applicability": "instantiable",
       "assumptions_plain": "Natural number n with 1 <= n; A and B are disjoint sets of labels (subsets of Fin n). rtlMinima and rtlMaxima are the sets of right-to-left minima and maxima of the word.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "EwTableauxEulerian.Sanity.ew_perm_word_law_nonvacuous",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
