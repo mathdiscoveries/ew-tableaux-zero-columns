@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Selig-Smith-Steingrimsson Conj. 53: EW-Tableaux = Eulerian A(n,k)",
+  "paper_title": "Eulerian enumeration of EW-tableaux by zero-columns",
   "human_referee_status": "pending",
   "core_definitions": [
     {
@@ -364,11 +364,11 @@
     "require_full_verify_coverage": true,
     "closure_hashes": {
       "EwTableauxEulerian.lean": "6214b5423f66771762c495c4b919313aa9c65727c83969e17b0be6d78d1705ed",
-      "EwTableauxEulerian/Conjecture53.lean": "827513631ec4ed58fbd18b017414e6aabce596563693982b7e1313d0120af772",
-      "EwTableauxEulerian/Defs.lean": "0c60db3efe16687bedcb43f0a3b36cbd5d988cdbad28e4134a453213d34af987",
-      "EwTableauxEulerian/GreeneZaslavsky.lean": "925d366536a0428151816db30f0027cb5159eb8d07d86ab8f6518b7c788cd149",
-      "EwTableauxEulerian/Psi.lean": "97aee5955b9e3205c7524079bc9e028ec5c709ab6dc8d6ff5fb33e6f070d119c",
-      "EwTableauxEulerian/SetValuedLaw.lean": "de20282169052e8e885ef5cecaf9e28085293397c7b7725bf584ed4aee8cd3f4"
+      "EwTableauxEulerian/Conjecture53.lean": "4257cac3df9c1645fb5685194f5e2bf67eec1ec5152fcf4b2e2cf30ea6aa8732",
+      "EwTableauxEulerian/Defs.lean": "a05a24ac0a4eeb1aa354e8c77bf1b0a2766cec40206dab7d45e8ed74cd0ad096",
+      "EwTableauxEulerian/GreeneZaslavsky.lean": "56cb10f158c7823645740eaa4f719f96b74c1ee33e2dc578de0c49743c98254e",
+      "EwTableauxEulerian/Psi.lean": "433142f2f61f913dbf03fa75eddde62d7fd69faa2d5eb67e05c7a267e575d9da",
+      "EwTableauxEulerian/SetValuedLaw.lean": "5c8edabfe46dd2af065ae4225ddc60e36926d981952f43405e73a5c519eb182a"
     },
     "config_hashes": {
       "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
@@ -385,211 +385,211 @@
         "unclosed_string": false
       },
       "EwTableauxEulerian/Conjecture53.lean": {
-        "code_sha256": "a74281185dd3bdb3e98ceaf5d26fe408f25334b4b497c2dd63db00866c35b996",
-        "code_lines": 1787,
+        "code_sha256": "6fdd2c1aad4478f29aa9b4350e2235f305c99a4ad9a2364b34a073f20090e11b",
+        "code_lines": 1788,
         "doc_slots": [
           [
-            5,
+            6,
             false,
             "mod_doc"
           ],
           [
-            8,
+            9,
             false,
             "mod_doc"
           ],
           [
-            8,
+            9,
             false,
             "decl_doc"
           ],
           [
-            10,
+            11,
             false,
             "decl_doc"
           ],
           [
-            12,
+            13,
             false,
             "decl_doc"
           ],
           [
-            70,
+            71,
             false,
             "mod_doc"
           ],
           [
-            77,
+            78,
             false,
             "decl_doc"
           ],
           [
-            87,
+            88,
             false,
             "decl_doc"
           ],
           [
-            203,
+            204,
             false,
             "decl_doc"
           ],
           [
-            216,
+            217,
             false,
             "decl_doc"
           ],
           [
-            252,
+            253,
             false,
             "decl_doc"
           ],
           [
-            257,
+            258,
             false,
             "decl_doc"
           ],
           [
-            263,
+            264,
             false,
             "mod_doc"
           ],
           [
-            263,
+            264,
             false,
             "decl_doc"
           ],
           [
-            289,
+            290,
             false,
             "decl_doc"
           ],
           [
-            395,
+            396,
             false,
             "mod_doc"
           ],
           [
-            672,
+            673,
             false,
             "decl_doc"
           ],
           [
-            888,
+            889,
             false,
             "decl_doc"
           ],
           [
-            892,
+            893,
             false,
             "mod_doc"
           ],
           [
-            892,
+            893,
             false,
             "decl_doc"
           ],
           [
-            894,
+            895,
             false,
             "decl_doc"
           ],
           [
-            902,
+            903,
             false,
             "decl_doc"
           ],
           [
-            906,
+            907,
             false,
             "decl_doc"
           ],
           [
-            941,
+            942,
             false,
             "decl_doc"
           ],
           [
-            954,
+            955,
             false,
             "decl_doc"
           ],
           [
-            969,
+            970,
             false,
             "decl_doc"
           ],
           [
-            980,
+            981,
             false,
             "mod_doc"
           ],
           [
-            980,
+            981,
             false,
             "decl_doc"
           ],
           [
-            985,
+            986,
             false,
             "decl_doc"
           ],
           [
-            1044,
+            1045,
             false,
             "decl_doc"
           ],
           [
-            1151,
+            1152,
             false,
             "decl_doc"
           ],
           [
-            1176,
+            1177,
             false,
             "decl_doc"
           ],
           [
-            1475,
+            1476,
             false,
             "decl_doc"
           ],
           [
-            1637,
+            1638,
             false,
             "decl_doc"
           ],
           [
-            1656,
+            1657,
             false,
             "decl_doc"
           ],
           [
-            1701,
+            1702,
             false,
             "decl_doc"
           ],
           [
-            1712,
+            1713,
             false,
             "decl_doc"
           ],
           [
-            1727,
+            1728,
             false,
             "mod_doc"
           ],
           [
-            1727,
+            1728,
             false,
             "decl_doc"
           ],
           [
-            1736,
+            1737,
             false,
             "decl_doc"
           ],
           [
-            1771,
+            1772,
             false,
             "decl_doc"
           ]
@@ -599,7 +599,7 @@
         "unclosed_string": false
       },
       "EwTableauxEulerian/Defs.lean": {
-        "code_sha256": "35a9ad15825341eda752978fee57c80fefdd8f3a9f6378d89bd4d93c99eee7ac",
+        "code_sha256": "4fe101be6a74b765bcc045c9161f9f48210549a3dd58e789bfb450767b3d284a",
         "code_lines": 1161,
         "doc_slots": [
           [
@@ -763,126 +763,126 @@
         "unclosed_string": false
       },
       "EwTableauxEulerian/GreeneZaslavsky.lean": {
-        "code_sha256": "89b371c75fea5e4b2d12cf8ce3de8f6d2481b2b074023605c6ff6ee3ff3686ed",
-        "code_lines": 2487,
+        "code_sha256": "40382cc235debc30bad76744f84cdc5853ab1eb096c250886afc92722a343f54",
+        "code_lines": 2488,
         "doc_slots": [
           [
-            8,
+            9,
             false,
             "mod_doc"
           ],
           [
-            11,
+            12,
             false,
             "mod_doc"
           ],
           [
-            11,
+            12,
             false,
             "decl_doc"
           ],
           [
-            14,
+            15,
             false,
             "decl_doc"
           ],
           [
-            20,
+            21,
             false,
             "decl_doc"
           ],
           [
-            69,
+            70,
             false,
             "decl_doc"
           ],
           [
-            147,
+            148,
             false,
             "decl_doc"
           ],
           [
-            165,
+            166,
             false,
             "decl_doc"
           ],
           [
-            185,
+            186,
             false,
             "mod_doc"
           ],
           [
-            185,
+            186,
             false,
             "decl_doc"
           ],
           [
-            193,
+            194,
             false,
             "decl_doc"
           ],
           [
-            202,
+            203,
             false,
             "decl_doc"
           ],
           [
-            210,
+            211,
             false,
             "decl_doc"
           ],
           [
-            222,
+            223,
             false,
             "decl_doc"
           ],
           [
-            265,
+            266,
             false,
             "decl_doc"
           ],
           [
-            349,
+            350,
             false,
             "decl_doc"
           ],
           [
-            357,
+            358,
             false,
             "decl_doc"
           ],
           [
-            444,
+            445,
             false,
             "decl_doc"
           ],
           [
-            524,
+            525,
             false,
             "decl_doc"
           ],
           [
-            577,
+            578,
             false,
             "mod_doc"
           ],
           [
-            1108,
+            1109,
             false,
             "decl_doc"
           ],
           [
-            1809,
+            1810,
             false,
             "mod_doc"
           ],
           [
-            2107,
+            2108,
             false,
             "decl_doc"
           ],
           [
-            2295,
+            2296,
             false,
             "decl_doc"
           ]
@@ -892,7 +892,7 @@
         "unclosed_string": false
       },
       "EwTableauxEulerian/Psi.lean": {
-        "code_sha256": "6b298962e89896b2b3620ccedbf744a283d2fbb6db8c1aafea4d54ad5dc76e34",
+        "code_sha256": "58ea88b19c7e165fae08981a5c5307661a13909a80aefa32d8735e0c4f8a7e48",
         "code_lines": 1493,
         "doc_slots": [
           [
@@ -1056,7 +1056,7 @@
         "unclosed_string": false
       },
       "EwTableauxEulerian/SetValuedLaw.lean": {
-        "code_sha256": "f45a6ce35f9ec74102374721b2ace80e9f8e6ed7c11697f2f0cf94b6a70cf270",
+        "code_sha256": "e2de3404ab03c163465938ef8a2238ed41799f4a049c08b9d9ea80e9c0656c4b",
         "code_lines": 2992,
         "doc_slots": [
           [
